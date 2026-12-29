@@ -16,6 +16,7 @@
       --green: #34d399;
       --green-dark: #10b981;
       --red: #fb7185;
+      --gold: #fbbf24;
       --text: #e2e8f0;
       --muted: #8b9bb4;
       --radius: 18px;
@@ -42,7 +43,10 @@
       content: '';
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at 50% 25%, rgba(14, 42, 68, 0.85), var(--bg) 68%);
+      background:
+        radial-gradient(circle at 50% 22%, rgba(14, 42, 68, 0.9), var(--bg) 68%),
+        radial-gradient(circle at 12% 78%, rgba(56, 189, 248, 0.10), transparent 45%),
+        radial-gradient(circle at 88% 88%, rgba(52, 211, 153, 0.08), transparent 45%);
       z-index: -1;
       pointer-events: none;
     }
@@ -74,12 +78,10 @@
       border: 3px solid rgba(56, 189, 248, 0.2);
       border-top-color: #38bdf8;
       animation: spin 0.9s linear infinite;
-      box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.45);
     }
 
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
     .loader-text {
       font-size: 13px;
@@ -107,7 +109,8 @@
       padding: 12px 16px;
       background: rgba(7, 12, 20, 0.82);
       backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(56, 189, 248, 0.12);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.14);
+      box-shadow: 0 6px 24px rgba(56, 189, 248, 0.06);
     }
 
     .brand {
@@ -118,14 +121,14 @@
       letter-spacing: 1.5px;
       font-size: 18px;
       color: var(--cyan);
-      text-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
+      text-shadow: 0 0 16px rgba(56, 189, 248, 0.6);
     }
 
     .brand img {
       width: 26px;
       height: 26px;
       object-fit: contain;
-      filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.6));
+      filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.7));
     }
 
     .balance-pill {
@@ -133,12 +136,12 @@
       align-items: center;
       gap: 8px;
       background: rgba(15, 28, 48, 0.9);
-      border: 1px solid rgba(56, 189, 248, 0.3);
+      border: 1px solid rgba(56, 189, 248, 0.35);
       padding: 6px 10px 6px 8px;
       border-radius: 14px;
       font-weight: 700;
       font-size: 15px;
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.12);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.18);
     }
 
     .coin-ico {
@@ -157,7 +160,7 @@
       font-size: 22px;
       font-weight: 800;
       line-height: 1;
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.45);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.6);
       cursor: pointer;
     }
 
@@ -184,6 +187,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      text-shadow: 0 0 16px rgba(56, 189, 248, 0.25);
     }
 
     .card {
@@ -191,7 +195,9 @@
       border: 1px solid var(--card-border);
       border-radius: var(--radius);
       backdrop-filter: blur(14px);
-      box-shadow: 0 0 24px rgba(56, 189, 248, 0.06);
+      box-shadow:
+        0 0 26px rgba(56, 189, 248, 0.10),
+        inset 0 0 22px rgba(56, 189, 248, 0.03);
       padding: 16px;
       margin-bottom: 14px;
     }
@@ -209,9 +215,9 @@
       height: 128px;
       object-fit: contain;
       border-radius: 16px;
-      background: radial-gradient(circle, rgba(56,189,248,0.15), transparent 70%);
+      background: radial-gradient(circle, rgba(56,189,248,0.20), transparent 70%);
       flex-shrink: 0;
-      filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.35));
+      filter: drop-shadow(0 0 16px rgba(56, 189, 248, 0.5));
     }
 
     .case-info h3 {
@@ -251,18 +257,16 @@
       color: #fff;
     }
 
-    .btn:active {
-      transform: scale(0.97);
-    }
+    .btn:active { transform: scale(0.97); }
 
     .btn-cyan {
       background: linear-gradient(135deg, #0ea5e9, #2563eb);
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.45);
     }
 
     .btn-green {
       background: linear-gradient(135deg, var(--green), var(--green-dark));
-      box-shadow: 0 0 22px rgba(52, 211, 153, 0.38);
+      box-shadow: 0 0 24px rgba(52, 211, 153, 0.45);
     }
 
     .btn-green:disabled,
@@ -275,13 +279,12 @@
 
     .btn-ghost {
       background: rgba(30, 48, 74, 0.7);
-      border: 1px solid rgba(56, 189, 248, 0.25);
+      border: 1px solid rgba(56, 189, 248, 0.3);
       color: var(--text);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.08);
     }
 
-    .btn-block {
-      width: 100%;
-    }
+    .btn-block { width: 100%; }
 
     .drop-grid {
       display: grid;
@@ -292,12 +295,13 @@
 
     .drop-item {
       background: rgba(9, 17, 30, 0.8);
-      border: 1px solid rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.18);
       border-radius: 14px;
       padding: 10px;
       display: flex;
       align-items: center;
       gap: 10px;
+      box-shadow: inset 0 0 14px rgba(56, 189, 248, 0.04);
     }
 
     .drop-item img {
@@ -306,14 +310,249 @@
       object-fit: contain;
     }
 
-    .drop-item .name {
-      font-size: 13px;
-      font-weight: 700;
+    .drop-item .name { font-size: 13px; font-weight: 700; }
+    .drop-item .meta { font-size: 11px; color: var(--muted); }
+
+    /* ===== CASE DETAIL (как 2-й скрин) ===== */
+    .case-detail-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
     }
 
-    .drop-item .meta {
-      font-size: 11px;
+    .case-back-btn {
+      background: rgba(15, 28, 48, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #fff;
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.25);
+    }
+
+    .case-detail-top-title {
+      font-size: 16px;
+      font-weight: 800;
       color: var(--muted);
+    }
+
+    .case-detail-hero {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 236px;
+      margin: 2px 0 0;
+    }
+
+    .case-hero-glow {
+      position: absolute;
+      width: 270px;
+      height: 270px;
+      border-radius: 50%;
+      background: radial-gradient(circle,
+        rgba(56, 189, 248, 0.55) 0%,
+        rgba(37, 99, 235, 0.30) 45%,
+        transparent 72%);
+      filter: blur(6px);
+      animation: glowPulse 3.2s ease-in-out infinite;
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+
+    .case-detail-hero img {
+      position: relative;
+      z-index: 2;
+      width: 212px;
+      height: 212px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 24px rgba(56, 189, 248, 0.65));
+    }
+
+    .case-detail-name {
+      text-align: center;
+      font-size: 26px;
+      font-weight: 900;
+      margin: 0 0 14px;
+      text-shadow: 0 0 18px rgba(56, 189, 248, 0.5);
+    }
+
+    .case-mults {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .case-mult {
+      background: rgba(11, 22, 39, 0.7);
+      border: 1px solid rgba(56, 189, 248, 0.16);
+      border-radius: 12px;
+      padding: 10px 6px;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      position: relative;
+      transition: all 0.15s;
+    }
+
+    .case-mult .mult-x { font-size: 15px; font-weight: 900; }
+    .case-mult .mult-price {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--cyan);
+    }
+    .case-mult .mult-price img { width: 16px; height: 16px; object-fit: contain; }
+
+    .case-mult.active {
+      color: #fff;
+      border-color: rgba(56, 189, 248, 0.6);
+      background: rgba(56, 189, 248, 0.12);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.28);
+    }
+
+    .case-mult.active::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 12%;
+      right: 12%;
+      height: 3px;
+      border-radius: 3px;
+      background: linear-gradient(90deg, #38bdf8, #34d399);
+      box-shadow: 0 0 12px #38bdf8;
+    }
+
+    .case-open-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .case-open-main {
+      flex: 1;
+      padding: 16px;
+      font-size: 16px;
+      background: linear-gradient(135deg, #38bdf8, #2563eb 60%, #1d4ed8);
+      border: 1px solid rgba(125, 211, 252, 0.5);
+      box-shadow:
+        0 0 28px rgba(56, 189, 248, 0.55),
+        0 8px 26px rgba(37, 99, 235, 0.38);
+    }
+
+    .case-open-main:disabled {
+      opacity: 0.35;
+      box-shadow: none;
+    }
+
+    .case-fast-btn {
+      width: 78px;
+      border-radius: 14px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      background: rgba(15, 28, 48, 0.85);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .case-fast-btn .bolt { font-size: 18px; line-height: 1; }
+
+    .case-fast-btn.active {
+      color: #fff;
+      border-color: var(--cyan);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.45);
+      background: rgba(56, 189, 248, 0.16);
+    }
+
+    .case-drop-title {
+      margin: 18px 0 8px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      color: var(--muted);
+    }
+
+    .case-drop-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding-bottom: 8px;
+    }
+
+    .case-drop-card {
+      position: relative;
+      background: rgba(11, 20, 34, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.16);
+      border-radius: 14px;
+      padding: 12px 6px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-align: center;
+      box-shadow:
+        inset 0 -18px 24px -20px var(--rar),
+        0 0 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .case-drop-card img {
+      width: 62px;
+      height: 62px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.3));
+    }
+
+    .case-drop-card .cd-name {
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.15;
+      min-height: 26px;
+      display: flex;
+      align-items: center;
+    }
+
+    .case-drop-card .cd-price {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--cyan);
+    }
+
+    .case-drop-card .cd-price img {
+      width: 14px;
+      height: 14px;
+      filter: none;
+    }
+
+    .rar-cube {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      transform: rotate(45deg);
     }
 
     /* UPGRADER */
@@ -355,10 +594,7 @@
       transition: transform 0.2s, background 0.2s;
     }
 
-    .fast-toggle.on .switch {
-      background: rgba(56, 189, 248, 0.35);
-    }
-
+    .fast-toggle.on .switch { background: rgba(56, 189, 248, 0.35); }
     .fast-toggle.on .switch::after {
       transform: translateX(18px);
       background: var(--cyan);
@@ -379,10 +615,10 @@
       border-radius: 50%;
       position: relative;
       background: radial-gradient(circle at 50% 50%, #0c192c 0%, #07101d 78%);
-      border: 3px solid rgba(56, 189, 248, 0.35);
+      border: 3px solid rgba(56, 189, 248, 0.4);
       box-shadow:
-        0 0 0 8px rgba(56, 189, 248, 0.06),
-        0 0 34px rgba(56, 189, 248, 0.22),
+        0 0 0 8px rgba(56, 189, 248, 0.07),
+        0 0 40px rgba(56, 189, 248, 0.28),
         inset 0 0 26px rgba(0, 0, 0, 0.75);
     }
 
@@ -391,14 +627,13 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      transform: rotate(-90deg);
       pointer-events: none;
       z-index: 1;
     }
 
-    #ring-progress {
-      transition: stroke-dasharray 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-      filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.85));
+    #ring-left, #ring-right {
+      transition: stroke-dasharray 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s;
+      filter: drop-shadow(0 0 7px rgba(56, 189, 248, 0.9));
     }
 
     .wheel-rotor {
@@ -411,24 +646,27 @@
     }
 
     .wheel-rotor.spinning {
-      transition: transform 3.2s cubic-bezier(0.12, 0.82, 0.18, 1);
+      transition: transform 4.6s cubic-bezier(0.25, 0.05, 0.2, 1);
     }
 
     .wheel-rotor.fast-spin {
-      transition: transform 1.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+      transition: transform 2.4s cubic-bezier(0.25, 0.05, 0.2, 1);
     }
 
+    /* Золотая стрелка-ромб по центру полоски */
     .wheel-pointer {
       position: absolute;
-      top: -16px;
       left: 50%;
-      transform: translateX(-50%);
-      width: 0;
-      height: 0;
-      border-left: 11px solid transparent;
-      border-right: 11px solid transparent;
-      border-top: 18px solid var(--cyan);
-      filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.95));
+      top: 6%;
+      width: 15px;
+      height: 15px;
+      transform: translate(-50%, -50%) rotate(45deg);
+      background: linear-gradient(135deg, #fef3c7, #fbbf24 45%, #d97706);
+      border: 1px solid #fff7d6;
+      border-radius: 3px;
+      box-shadow:
+        0 0 14px rgba(251, 191, 36, 0.95),
+        0 0 30px rgba(251, 191, 36, 0.55);
     }
 
     .wheel-center {
@@ -440,7 +678,7 @@
       justify-content: center;
       z-index: 5;
       pointer-events: none;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
     }
 
     .chance-num {
@@ -449,6 +687,7 @@
       line-height: 1;
       letter-spacing: -1px;
       font-variant-numeric: tabular-nums;
+      text-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
     }
 
     .chance-label {
@@ -478,6 +717,7 @@
       flex-direction: column;
       justify-content: space-between;
       position: relative;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.07);
     }
 
     .slot-tabs {
@@ -503,7 +743,7 @@
     .slot-tab.active {
       background: linear-gradient(135deg, #0ea5e9, #2563eb);
       color: #fff;
-      box-shadow: 0 0 10px rgba(56, 189, 248, 0.4);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.5);
     }
 
     .slot-body {
@@ -521,27 +761,24 @@
       width: 42px;
       height: 42px;
       border-radius: 12px;
-      border: 1px dashed rgba(56, 189, 248, 0.45);
+      border: 1px dashed rgba(56, 189, 248, 0.5);
       display: flex;
       align-items: center;
       justify-content: center;
       color: var(--cyan);
       font-size: 22px;
       font-weight: 700;
-      background: rgba(56, 189, 248, 0.06);
+      background: rgba(56, 189, 248, 0.07);
+      box-shadow: inset 0 0 12px rgba(56, 189, 248, 0.1);
     }
 
-    .slot-hint {
-      font-size: 11px;
-      color: var(--muted);
-      line-height: 1.25;
-    }
+    .slot-hint { font-size: 11px; color: var(--muted); line-height: 1.25; }
 
     .slot-item-img {
       width: 68px;
       height: 68px;
       object-fit: contain;
-      filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.35));
+      filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.45));
     }
 
     .slot-item-name {
@@ -567,13 +804,13 @@
       color: var(--cyan);
       font-size: 22px;
       font-weight: 900;
-      text-shadow: 0 0 12px var(--cyan);
+      text-shadow: 0 0 14px var(--cyan);
     }
 
     .balance-input {
       width: 100%;
       background: rgba(7, 13, 24, 0.9);
-      border: 1px solid rgba(56, 189, 248, 0.3);
+      border: 1px solid rgba(56, 189, 248, 0.35);
       border-radius: 10px;
       color: #fff;
       font-size: 16px;
@@ -581,6 +818,7 @@
       text-align: center;
       padding: 8px 6px;
       outline: none;
+      box-shadow: inset 0 0 10px rgba(56, 189, 248, 0.1);
     }
 
     .presets {
@@ -591,7 +829,7 @@
     }
 
     .preset-btn {
-      border: 1px solid rgba(56, 189, 248, 0.22);
+      border: 1px solid rgba(56, 189, 248, 0.25);
       background: rgba(13, 25, 42, 0.85);
       color: var(--muted);
       font-size: 11px;
@@ -606,39 +844,27 @@
     .preset-btn:hover {
       color: #fff;
       border-color: var(--cyan);
-      background: rgba(56, 189, 248, 0.18);
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
+      background: rgba(56, 189, 248, 0.2);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.3);
     }
 
     /* FREE TAB */
-    .timer-boxes {
-      display: flex;
-      gap: 8px;
-      margin: 10px 0 14px;
-    }
+    .timer-boxes { display: flex; gap: 8px; margin: 10px 0 14px; }
 
     .timer-box {
       background: rgba(7, 13, 24, 0.85);
-      border: 1px solid rgba(56, 189, 248, 0.22);
+      border: 1px solid rgba(56, 189, 248, 0.25);
       border-radius: 10px;
       padding: 8px 12px;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       font-size: 16px;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.1);
     }
 
     /* PROFILE */
-    .profile-card {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .profile-top {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .profile-card { display: flex; flex-direction: column; gap: 12px; }
+    .profile-top { display: flex; align-items: center; gap: 12px; }
 
     .avatar {
       width: 58px;
@@ -651,7 +877,7 @@
       font-size: 26px;
       font-weight: 800;
       color: #fff;
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.55);
     }
 
     .stats-grid {
@@ -668,17 +894,8 @@
       padding: 12px;
     }
 
-    .stat-val {
-      font-size: 20px;
-      font-weight: 900;
-      color: var(--cyan);
-    }
-
-    .stat-label {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+    .stat-val { font-size: 20px; font-weight: 900; color: var(--cyan); }
+    .stat-label { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
     .inv-grid {
       display: grid;
@@ -688,7 +905,7 @@
 
     .inv-card {
       background: rgba(11, 20, 34, 0.9);
-      border: 1px solid rgba(56, 189, 248, 0.2);
+      border: 1px solid rgba(56, 189, 248, 0.22);
       border-radius: 14px;
       padding: 10px;
       display: flex;
@@ -696,20 +913,12 @@
       align-items: center;
       gap: 6px;
       text-align: center;
+      box-shadow: inset 0 0 16px rgba(56, 189, 248, 0.05);
     }
 
-    .inv-card img {
-      width: 64px;
-      height: 64px;
-      object-fit: contain;
-    }
+    .inv-card img { width: 64px; height: 64px; object-fit: contain; }
 
-    .inv-actions {
-      display: flex;
-      gap: 6px;
-      width: 100%;
-      margin-top: 4px;
-    }
+    .inv-actions { display: flex; gap: 6px; width: 100%; margin-top: 4px; }
 
     .mini-btn {
       flex: 1;
@@ -721,12 +930,12 @@
       cursor: pointer;
       color: #fff;
       background: rgba(56, 189, 248, 0.22);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      border: 1px solid rgba(56, 189, 248, 0.4);
     }
 
     .mini-btn.green {
       background: rgba(52, 211, 153, 0.22);
-      border-color: rgba(52, 211, 153, 0.45);
+      border-color: rgba(52, 211, 153, 0.5);
     }
 
     /* BOTTOM NAV */
@@ -741,9 +950,10 @@
       grid-template-columns: repeat(4, 1fr);
       background: rgba(7, 13, 24, 0.92);
       backdrop-filter: blur(16px);
-      border-top: 1px solid rgba(56, 189, 248, 0.18);
+      border-top: 1px solid rgba(56, 189, 248, 0.2);
       padding: 8px 6px calc(8px + var(--safe-bottom));
       z-index: 50;
+      box-shadow: 0 -8px 26px rgba(56, 189, 248, 0.08);
     }
 
     .nav-btn {
@@ -761,21 +971,14 @@
       position: relative;
     }
 
-    .nav-btn .nav-ico {
-      font-size: 20px;
-      line-height: 1;
-      filter: grayscale(0.5);
-    }
+    .nav-btn .nav-ico { font-size: 20px; line-height: 1; filter: grayscale(0.5); }
 
     .nav-btn.active {
       color: var(--cyan);
-      text-shadow: 0 0 10px rgba(56, 189, 248, 0.6);
+      text-shadow: 0 0 12px rgba(56, 189, 248, 0.7);
     }
 
-    .nav-btn.active .nav-ico {
-      filter: none;
-      transform: scale(1.1);
-    }
+    .nav-btn.active .nav-ico { filter: none; transform: scale(1.1); }
 
     .nav-btn.active::before {
       content: '';
@@ -785,7 +988,7 @@
       height: 3px;
       border-radius: 0 0 4px 4px;
       background: var(--cyan);
-      box-shadow: 0 0 10px var(--cyan);
+      box-shadow: 0 0 12px var(--cyan);
     }
 
     /* MODALS — ЦЕНТР ЭКРАНА */
@@ -801,9 +1004,7 @@
       padding: 16px;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal {
       width: 100%;
@@ -811,10 +1012,12 @@
       max-height: 86vh;
       overflow-y: auto;
       background: #0b1627;
-      border: 1px solid rgba(56, 189, 248, 0.3);
+      border: 1px solid rgba(56, 189, 248, 0.35);
       border-radius: 22px;
       padding: 18px 16px 20px;
-      box-shadow: 0 0 44px rgba(56, 189, 248, 0.22);
+      box-shadow:
+        0 0 48px rgba(56, 189, 248, 0.25),
+        inset 0 0 24px rgba(56, 189, 248, 0.04);
       animation: popIn 0.22s ease;
       margin: 0;
     }
@@ -852,7 +1055,7 @@
 
     .picker-item {
       background: rgba(14, 26, 44, 0.9);
-      border: 1px solid rgba(56, 189, 248, 0.2);
+      border: 1px solid rgba(56, 189, 248, 0.22);
       border-radius: 14px;
       padding: 12px 10px;
       display: flex;
@@ -861,143 +1064,73 @@
       gap: 6px;
       cursor: pointer;
       text-align: center;
+      position: relative;
+      transition: all 0.15s;
     }
 
     .picker-item:hover {
       border-color: var(--cyan);
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.25);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.3);
     }
 
-    .picker-item img {
-      width: 64px;
-      height: 64px;
-      object-fit: contain;
+    .picker-item img { width: 64px; height: 64px; object-fit: contain; }
+
+    .picker-item.locked {
+      opacity: 0.4;
+      filter: grayscale(0.6);
+      cursor: not-allowed;
     }
 
-    /* CASE MODAL CONTENTS */
-    .case-modal-hero {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 6px;
+    .picker-item.locked:hover {
+      border-color: rgba(56, 189, 248, 0.22);
+      box-shadow: none;
     }
 
-    .case-modal-hero img {
-      width: 96px;
-      height: 96px;
-      object-fit: contain;
-      flex-shrink: 0;
-      filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.35));
-    }
-
-    .case-modal-hero .price-tag {
-      margin-bottom: 0;
-    }
-
-    .drop-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin: 14px 0;
-      max-height: 260px;
-      overflow-y: auto;
-      padding-right: 4px;
-    }
-
-    .drop-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: rgba(9, 17, 30, 0.8);
-      border: 1px solid rgba(56, 189, 248, 0.15);
-      border-radius: 12px;
-      padding: 8px 10px;
-    }
-
-    .drop-row img {
-      width: 42px;
-      height: 42px;
-      object-fit: contain;
-      flex-shrink: 0;
-    }
-
-    .drop-row .drop-name {
-      font-size: 13px;
-      font-weight: 800;
-    }
-
-    .drop-row .drop-chance {
-      margin-left: auto;
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--cyan);
-      white-space: nowrap;
-    }
-
-    .modal-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 6px;
-    }
-
-    /* CASE ROULETTE */
-    .roulette-viewport {
-      overflow: hidden;
-      position: relative;
-      height: 120px;
-      background: rgba(5, 10, 18, 0.9);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      border-radius: 14px;
-      margin: 12px 0;
-    }
-
-    .roulette-viewport::before {
-      content: '';
+    .lock-tag {
       position: absolute;
-      left: 50%;
-      top: 0;
-      bottom: 0;
-      width: 2px;
-      background: var(--cyan);
-      box-shadow: 0 0 10px var(--cyan);
-      z-index: 3;
-      transform: translateX(-50%);
+      top: 6px;
+      right: 6px;
+      font-size: 9px;
+      font-weight: 800;
+      color: #fb7185;
+      background: rgba(251, 113, 133, 0.14);
+      border: 1px solid rgba(251, 113, 133, 0.4);
+      padding: 2px 5px;
+      border-radius: 6px;
     }
 
-    .roulette-track {
-      display: flex;
-      align-items: center;
-      height: 100%;
+    /* RESULT CARDS */
+    .res-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
       gap: 10px;
-      padding: 0 10px;
-      will-change: transform;
+      margin-bottom: 12px;
     }
 
-    .roulette-cell {
-      width: 88px;
-      height: 92px;
-      flex-shrink: 0;
-      border-radius: 12px;
-      background: rgba(16, 30, 50, 0.9);
-      border: 1px solid rgba(56, 189, 248, 0.2);
+    .res-card {
+      background: rgba(11, 20, 34, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
       gap: 4px;
+      animation: popCard 0.4s cubic-bezier(0.2, 1.2, 0.3, 1) backwards;
+      box-shadow: inset 0 -18px 24px -20px var(--rar);
     }
 
-    .roulette-cell img {
-      width: 54px;
-      height: 54px;
-      object-fit: contain;
+    .res-card img { width: 70px; height: 70px; object-fit: contain; }
+
+    @keyframes popCard {
+      from { opacity: 0; transform: scale(0.7); }
+      to { opacity: 1; transform: scale(1); }
     }
 
-    .roulette-cell span {
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--cyan);
+    .res-grid.fast .res-card {
+      animation-duration: 0.15s;
+      animation-delay: 0ms !important;
     }
 
     .result-badge {
@@ -1010,12 +1143,19 @@
     .result-win {
       background: rgba(52, 211, 153, 0.14);
       border: 1px solid rgba(52, 211, 153, 0.5);
-      box-shadow: 0 0 26px rgba(52, 211, 153, 0.25);
+      box-shadow: 0 0 28px rgba(52, 211, 153, 0.28);
     }
 
     .result-lose {
       background: rgba(251, 113, 133, 0.12);
       border: 1px solid rgba(251, 113, 133, 0.45);
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px;
     }
 
     .toast {
@@ -1031,27 +1171,23 @@
       font-size: 13px;
       font-weight: 700;
       z-index: 200;
-      box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.4);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s;
       white-space: nowrap;
     }
 
-    .toast.show {
-      opacity: 1;
-    }
+    .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
-<!-- LOADER -->
 <div class="app-loader" id="app-loader">
   <div class="loader-spinner"></div>
   <div class="loader-text">Загрузка Brain X…</div>
 </div>
 
 <div class="app">
-  <!-- TOP BAR -->
   <header class="topbar">
     <div class="brand">
       <span>BRAIN</span>
@@ -1076,7 +1212,7 @@
         <img class="case-hero-img" id="case-hero-img" alt="Noob Case" />
         <div class="case-info">
           <h3>Noob Case</h3>
-          <p>Нажми на кейс — покажем содержимое и сразу откроем.</p>
+          <p>Нажми на кейс — откроется страница с содержимым и открытием.</p>
           <div class="price-tag">
             <img class="coin-ico" id="case-price-coin" alt="X" />
             <span>10 X</span>
@@ -1101,6 +1237,51 @@
     </div>
   </section>
 
+  <!-- VIEW: CASE DETAIL -->
+  <section class="view" id="view-case-detail">
+    <div class="case-detail-top">
+      <button class="case-back-btn" id="btn-case-back">←</button>
+      <span class="case-detail-top-title">Noob Case</span>
+    </div>
+
+    <div class="case-detail-hero">
+      <div class="case-hero-glow"></div>
+      <img id="case-detail-img" alt="Noob Case" />
+    </div>
+
+    <div class="case-detail-name">Noob Case</div>
+
+    <div class="case-mults" id="case-mults">
+      <button class="case-mult active" data-mult="1">
+        <span class="mult-x">×1</span>
+        <span class="mult-price"><img data-asset="coin" alt="" /><span>10 X</span></span>
+      </button>
+      <button class="case-mult" data-mult="3">
+        <span class="mult-x">×3</span>
+        <span class="mult-price"><img data-asset="coin" alt="" /><span>30 X</span></span>
+      </button>
+      <button class="case-mult" data-mult="5">
+        <span class="mult-x">×5</span>
+        <span class="mult-price"><img data-asset="coin" alt="" /><span>50 X</span></span>
+      </button>
+    </div>
+
+    <div class="case-open-row">
+      <button class="btn case-open-main" id="btn-case-open-main">Открыть за 10 X</button>
+      <button class="case-fast-btn" id="case-fast-btn">
+        <span class="bolt">⚡</span>
+        <span>быстро</span>
+      </button>
+    </div>
+
+    <button class="btn btn-ghost btn-block" id="btn-case-open-inv" style="margin-top:10px;">
+      Открыть из инвентаря (0)
+    </button>
+
+    <div class="case-drop-title">ЧТО МОЖЕТ ВЫПАСТЬ</div>
+    <div class="case-drop-grid" id="case-drop-grid"></div>
+  </section>
+
   <!-- VIEW: UPGRADER -->
   <section class="view" id="view-upgrade">
     <div class="upgrader-head">
@@ -1114,7 +1295,7 @@
       </div>
     </div>
 
-    <!-- RING WHEEL -->
+    <!-- RING WHEEL (заполнение снизу вверх + золотая стрелка) -->
     <div class="wheel-wrap">
       <div class="wheel" id="wheel">
         <div class="wheel-rotor" id="wheel-rotor">
@@ -1123,27 +1304,28 @@
 
         <svg class="wheel-ring" viewBox="0 0 300 300" aria-hidden="true">
           <defs>
-            <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+            <linearGradient id="ringGrad" x1="0" y1="1" x2="0" y2="0">
               <stop offset="0%" stop-color="#38bdf8"/>
               <stop offset="100%" stop-color="#34d399"/>
             </linearGradient>
           </defs>
           <circle cx="150" cy="150" r="132" fill="none"
-                  stroke="rgba(56,189,248,0.16)" stroke-width="10"/>
-          <circle id="ring-progress" cx="150" cy="150" r="132" fill="none"
-                  stroke="url(#ringGrad)" stroke-width="10"
-                  stroke-linecap="round"
-                  stroke-dasharray="0 829.38"/>
+                  stroke="rgba(56,189,248,0.14)" stroke-width="10"/>
+          <path id="ring-left" d="M 150 282 A 132 132 0 0 1 150 18"
+                fill="none" stroke="url(#ringGrad)" stroke-width="10"
+                stroke-linecap="round" stroke-dasharray="0 414.69" opacity="0"/>
+          <path id="ring-right" d="M 150 282 A 132 132 0 0 0 150 18"
+                fill="none" stroke="url(#ringGrad)" stroke-width="10"
+                stroke-linecap="round" stroke-dasharray="0 414.69" opacity="0"/>
         </svg>
 
         <div class="wheel-center">
           <div class="chance-num" id="chance-display">—</div>
-          <div class="chance-label">ШАНС</div>
+          <div class="chance-label" id="chance-label">ШАНС</div>
         </div>
       </div>
     </div>
 
-    <!-- SLOTS -->
     <div class="slots-row">
       <div class="slot-card">
         <div class="slot-tabs">
@@ -1277,7 +1459,6 @@
     </div>
   </section>
 
-  <!-- BOTTOM NAV -->
   <nav class="bottom-nav">
     <button class="nav-btn active" data-tab="cases">
       <span class="nav-ico">📦</span>
@@ -1298,7 +1479,6 @@
   </nav>
 </div>
 
-<!-- UNIVERSAL MODAL -->
 <div class="modal-backdrop" id="modal-backdrop">
   <div class="modal" id="modal-content"></div>
 </div>
@@ -1307,7 +1487,7 @@
 
 <script>
   // =======================
-  // ASSETS & SVG FALLBACKS
+  // ASSETS & FALLBACKS
   // =======================
   const ASSET_PATHS = {
     coin: 'assets/coin.png',
@@ -1370,9 +1550,14 @@
     el.src = ASSET_PATHS[key];
   }
 
-  // =======================
+  function hydrateImgs(root) {
+    if (!root) return;
+    root.querySelectorAll('img[data-asset]').forEach(img => {
+      setImg(img, img.dataset.asset);
+    });
+  }
+
   // PRELOAD
-  // =======================
   (function preloadAssets() {
     const loader = document.getElementById('app-loader');
     const keys = Object.keys(ASSET_PATHS);
@@ -1413,6 +1598,7 @@
   ];
 
   const CASE_PRICE = 10;
+  const CASE_MULTS = [1, 3, 5];
 
   const DROP_TABLE = [
     { itemId: 'coins_2', weight: 35 },
@@ -1446,12 +1632,18 @@
   };
 
   let state = loadState();
+
   let upgradeUI = {
     leftTab: 'inventory',
     leftItem: null,
     target: null,
     fast: false,
     busy: false
+  };
+
+  let caseDetail = {
+    mult: 1,
+    fast: false
   };
 
   function loadState() {
@@ -1469,14 +1661,9 @@
     localStorage.setItem('brainx_state_v1', JSON.stringify(state));
   }
 
-  // =======================
   // TELEGRAM & HAPTICS
-  // =======================
   const tg = window.Telegram?.WebApp;
-  if (tg) {
-    tg.ready();
-    tg.expand();
-  }
+  if (tg) { tg.ready(); tg.expand(); }
 
   function haptic(type = 'light') {
     try {
@@ -1496,16 +1683,32 @@
     el._t = setTimeout(() => el.classList.remove('show'), 2000);
   }
 
-  // =======================
   // INIT STATIC IMAGES
-  // =======================
   ['brand-coin', 'header-coin', 'case-price-coin', 'profile-coin'].forEach(id => {
     setImg(document.getElementById(id), 'coin');
   });
   setImg(document.getElementById('case-hero-img'), 'noobCase');
+  setImg(document.getElementById('case-detail-img'), 'noobCase');
 
   // =======================
-  // RENDER TOP / GLOBAL
+  // NAVIGATION
+  // =======================
+  function setView(viewId, navTab) {
+    document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === viewId));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === navTab));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tab = btn.dataset.tab;
+      setView('view-' + tab, tab);
+      haptic('light');
+    });
+  });
+
+  // =======================
+  // GLOBAL RENDER
   // =======================
   function renderGlobal() {
     document.getElementById('balance-text').textContent = state.balance;
@@ -1538,6 +1741,14 @@
 
     renderInventory();
     renderHistory();
+    renderCaseDetail();
+  }
+
+  function rarityOf(def) {
+    if (def.price >= 50) return '#fbbf24';
+    if (def.price >= 10) return '#a78bfa';
+    if (def.price >= 5) return '#38bdf8';
+    return '#94a3b8';
   }
 
   function renderDropPreview() {
@@ -1560,20 +1771,7 @@
   }
 
   // =======================
-  // NAVIGATION
-  // =======================
-  document.querySelectorAll('.nav-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const tab = btn.dataset.tab;
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b === btn));
-      document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + tab));
-      haptic('light');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-  });
-
-  // =======================
-  // MODAL HELPERS (ЦЕНТР ЭКРАНА)
+  // MODAL HELPERS
   // =======================
   function setModalHTML(title, bodyHtml) {
     const content = document.getElementById('modal-content');
@@ -1585,6 +1783,7 @@
       ${bodyHtml}
     `;
     content.scrollTop = 0;
+    hydrateImgs(content);
     const closeBtn = document.getElementById('modal-close-x');
     if (closeBtn) closeBtn.addEventListener('click', closeModal);
     return content;
@@ -1605,8 +1804,84 @@
   });
 
   // =======================
-  // CASES TAB
+  // CASE DETAIL PAGE
   // =======================
+  function openCaseDetail() {
+    setView('view-case-detail', 'cases');
+    renderCaseDetail();
+  }
+
+  document.getElementById('case-hero-click').addEventListener('click', openCaseDetail);
+  document.getElementById('btn-open-case').addEventListener('click', (e) => {
+    e.stopPropagation();
+    openCaseDetail();
+  });
+
+  document.getElementById('btn-case-back').addEventListener('click', () => {
+    setView('view-cases', 'cases');
+  });
+
+  function initCaseDropGrid() {
+    const grid = document.getElementById('case-drop-grid');
+    grid.innerHTML = DROP_TABLE.map(row => {
+      const def = ITEM_DEFS[row.itemId];
+      const rar = rarityOf(def);
+      return `
+        <div class="case-drop-card" style="--rar:${rar}">
+          <div class="rar-cube" style="background:${rar};box-shadow:0 0 10px ${rar}"></div>
+          <img data-asset="${def.asset}" alt="" />
+          <div class="cd-name">${def.name}</div>
+          <div class="cd-price"><img data-asset="coin" alt="" /> ${def.price} X</div>
+        </div>
+      `;
+    }).join('');
+    hydrateImgs(grid);
+  }
+
+  function renderCaseDetail() {
+    // Мультипликаторы
+    document.querySelectorAll('#case-mults .case-mult').forEach(btn => {
+      const m = Number(btn.dataset.mult);
+      btn.classList.toggle('active', m === caseDetail.mult);
+      const priceSpan = btn.querySelector('.mult-price span');
+      if (priceSpan) priceSpan.textContent = (CASE_PRICE * m) + ' X';
+    });
+
+    const cost = CASE_PRICE * caseDetail.mult;
+    const mainBtn = document.getElementById('btn-case-open-main');
+    mainBtn.textContent = `Открыть за ${cost} X`;
+    mainBtn.disabled = state.balance < cost;
+
+    const invBtn = document.getElementById('btn-case-open-inv');
+    invBtn.textContent = `Открыть из инвентаря (${state.cases})`;
+    invBtn.disabled = state.cases < caseDetail.mult;
+
+    const fastBtn = document.getElementById('case-fast-btn');
+    fastBtn.classList.toggle('active', caseDetail.fast);
+  }
+
+  document.querySelectorAll('#case-mults .case-mult').forEach(btn => {
+    btn.addEventListener('click', () => {
+      caseDetail.mult = Number(btn.dataset.mult);
+      haptic('light');
+      renderCaseDetail();
+    });
+  });
+
+  document.getElementById('case-fast-btn').addEventListener('click', () => {
+    caseDetail.fast = !caseDetail.fast;
+    haptic('light');
+    renderCaseDetail();
+  });
+
+  document.getElementById('btn-case-open-main').addEventListener('click', () => {
+    openCasesFromDetail(caseDetail.mult, false);
+  });
+
+  document.getElementById('btn-case-open-inv').addEventListener('click', () => {
+    openCasesFromDetail(caseDetail.mult, true);
+  });
+
   function buyCaseToInventory() {
     if (state.balance < CASE_PRICE) {
       haptic('error');
@@ -1625,142 +1900,6 @@
 
   document.getElementById('btn-buy-case').addEventListener('click', buyCaseToInventory);
 
-  document.getElementById('btn-open-case').addEventListener('click', (e) => {
-    e.stopPropagation();
-    openCaseModal();
-  });
-
-  document.getElementById('case-hero-click').addEventListener('click', openCaseModal);
-
-  function caseContentsBody() {
-    const totalWeight = DROP_TABLE.reduce((s, d) => s + d.weight, 0);
-    const rows = DROP_TABLE.map(row => {
-      const def = ITEM_DEFS[row.itemId];
-      const pct = Math.round((row.weight / totalWeight) * 100);
-      return `
-        <div class="drop-row">
-          <img data-asset="${def.asset}" alt="" />
-          <div>
-            <div class="drop-name">${def.name}</div>
-            <div style="font-size:11px;color:var(--muted);">${def.price} X</div>
-          </div>
-          <div class="drop-chance">${pct}%</div>
-        </div>
-      `;
-    }).join('');
-
-    return `
-      <div class="case-modal-hero">
-        <img id="case-modal-img" alt="Noob Case" />
-        <div>
-          <div style="font-size:20px;font-weight:900;margin-bottom:4px;">Noob Case</div>
-          <div class="price-tag">
-            <img class="coin-ico" id="case-modal-coin" alt="X" />
-            <span>${CASE_PRICE} X</span>
-          </div>
-          <div style="font-size:12px;color:var(--muted);">В инвентаре: <b style="color:var(--cyan);">${state.cases}</b></div>
-        </div>
-      </div>
-
-      <div style="font-size:12px;color:var(--muted);margin-top:6px;">Внутри кейса:</div>
-      <div class="drop-list">${rows}</div>
-
-      <div class="modal-actions">
-        <button class="btn btn-green" id="btn-case-open-buy" ${state.balance < CASE_PRICE ? 'disabled' : ''}>
-          Открыть сразу за ${CASE_PRICE} X
-        </button>
-        <button class="btn btn-cyan" id="btn-case-open-inv" ${state.cases <= 0 ? 'disabled' : ''}>
-          Открыть из инвентаря (${state.cases})
-        </button>
-        <button class="btn btn-ghost" id="btn-case-buy-inv" ${state.balance < CASE_PRICE ? 'disabled' : ''}>
-          Купить в инвентарь за ${CASE_PRICE} X
-        </button>
-      </div>
-    `;
-  }
-
-  function openCaseModal() {
-    openModalCentered('Noob Case', caseContentsBody());
-
-    setImg(document.getElementById('case-modal-img'), 'noobCase');
-    setImg(document.getElementById('case-modal-coin'), 'coin');
-    document.querySelectorAll('#modal-content .drop-row img').forEach(img => {
-      setImg(img, img.dataset.asset);
-    });
-
-    const btnOpenBuy = document.getElementById('btn-case-open-buy');
-    const btnOpenInv = document.getElementById('btn-case-open-inv');
-    const btnBuyInv = document.getElementById('btn-case-buy-inv');
-
-    if (btnOpenBuy) {
-      btnOpenBuy.addEventListener('click', () => {
-        if (state.balance < CASE_PRICE) {
-          toast('Недостаточно X');
-          haptic('error');
-          return;
-        }
-        state.balance -= CASE_PRICE;
-        addHistory(`Куплен и открыт Noob Case за ${CASE_PRICE} X`);
-        saveState();
-        renderGlobal();
-        startCaseRoulette();
-      });
-    }
-
-    if (btnOpenInv) {
-      btnOpenInv.addEventListener('click', () => {
-        if (state.cases <= 0) {
-          toast('Нет кейсов в инвентаре');
-          haptic('error');
-          return;
-        }
-        state.cases -= 1;
-        addHistory('Открыт Noob Case из инвентаря');
-        saveState();
-        renderGlobal();
-        startCaseRoulette();
-      });
-    }
-
-    if (btnBuyInv) {
-      btnBuyInv.addEventListener('click', () => {
-        if (buyCaseToInventory()) {
-          setModalHTML('Noob Case', caseContentsBody());
-          setImg(document.getElementById('case-modal-img'), 'noobCase');
-          setImg(document.getElementById('case-modal-coin'), 'coin');
-          document.querySelectorAll('#modal-content .drop-row img').forEach(img => {
-            setImg(img, img.dataset.asset);
-          });
-          bindCaseModalButtons();
-        }
-      });
-    }
-  }
-
-  function bindCaseModalButtons() {
-    const btnOpenBuy = document.getElementById('btn-case-open-buy');
-    const btnOpenInv = document.getElementById('btn-case-open-inv');
-    const btnBuyInv = document.getElementById('btn-case-buy-inv');
-
-    if (btnOpenBuy) btnOpenBuy.addEventListener('click', () => {
-      if (state.balance < CASE_PRICE) { toast('Недостаточно X'); haptic('error'); return; }
-      state.balance -= CASE_PRICE;
-      addHistory(`Куплен и открыт Noob Case за ${CASE_PRICE} X`);
-      saveState(); renderGlobal(); startCaseRoulette();
-    });
-    if (btnOpenInv) btnOpenInv.addEventListener('click', () => {
-      if (state.cases <= 0) { toast('Нет кейсов в инвентаре'); haptic('error'); return; }
-      state.cases -= 1;
-      addHistory('Открыт Noob Case из инвентаря');
-      saveState(); renderGlobal(); startCaseRoulette();
-    });
-    if (btnBuyInv) btnBuyInv.addEventListener('click', () => {
-      if (buyCaseToInventory()) {
-        openCaseModal();
-      }
-    });
-  }
-
   function pickWeightedDrop() {
     const total = DROP_TABLE.reduce((s, d) => s + d.weight, 0);
     let r = Math.random() * total;
@@ -1771,88 +1910,78 @@
     return DROP_TABLE[0].itemId;
   }
 
-  function startCaseRoulette() {
-    const wonId = pickWeightedDrop();
+  function openCasesFromDetail(count, fromInventory) {
+    const cost = CASE_PRICE * count;
 
-    const strip = [];
-    for (let i = 0; i < 28; i++) {
-      strip.push(DROP_TABLE[Math.floor(Math.random() * DROP_TABLE.length)].itemId);
+    if (fromInventory) {
+      if (state.cases < count) {
+        toast(`Нужно ${count} кейс(ов) в инвентаре`);
+        haptic('error');
+        return;
+      }
+      state.cases -= count;
+      addHistory(`Открыто ${count} Noob Case из инвентаря`);
+    } else {
+      if (state.balance < cost) {
+        toast(`Недостаточно X (нужно ${cost} X)`);
+        haptic('error');
+        return;
+      }
+      state.balance -= cost;
+      addHistory(`Куплено и открыто ${count} Noob Case за ${cost} X`);
     }
-    const winIndex = 21;
-    strip[winIndex] = wonId;
 
-    setModalHTML('Открытие Noob Case', `
-      <div class="roulette-viewport">
-        <div class="roulette-track" id="roulette-track"></div>
-      </div>
-      <div id="case-result-area" style="text-align:center;color:var(--muted);font-size:13px;padding:8px 0;">Крутим…</div>
-    `);
-
-    const track = document.getElementById('roulette-track');
-    const frag = document.createDocumentFragment();
-    strip.forEach(id => {
-      const def = ITEM_DEFS[id];
-      const cell = document.createElement('div');
-      cell.className = 'roulette-cell';
-      const img = document.createElement('img');
-      setImg(img, def.asset);
-      const sp = document.createElement('span');
-      sp.textContent = def.price + ' X';
-      cell.appendChild(img);
-      cell.appendChild(sp);
-      frag.appendChild(cell);
-    });
-    track.appendChild(frag);
-
-    requestAnimationFrame(() => {
-      const viewportW = track.parentElement.clientWidth;
-      const cellW = 98;
-      const targetX = winIndex * cellW - viewportW / 2 + 44;
-      track.style.transition = 'transform 2.2s cubic-bezier(0.15, 0.85, 0.2, 1)';
-      track.style.transform = `translateX(${-Math.max(0, targetX)}px)`;
-    });
-
-    setTimeout(() => {
+    const results = [];
+    for (let i = 0; i < count; i++) {
+      const wonId = pickWeightedDrop();
       grantItem(wonId, 'Кейс');
-      state.stats.casesOpened += 1;
       updateBestDrop(wonId);
-      saveState();
-      renderGlobal();
-      haptic('success');
-      showCaseResult(wonId);
-    }, 2300);
+      results.push(wonId);
+    }
+
+    state.stats.casesOpened += count;
+    saveState();
+    renderGlobal();
+    haptic('success');
+    showCaseResults(results, count);
   }
 
-  function showCaseResult(wonId) {
-    const def = ITEM_DEFS[wonId];
-    setModalHTML('Результат', `
-      <div class="result-badge result-win">
-        <div style="font-size:12px;color:var(--green);font-weight:800;letter-spacing:1px;">ВЫПАЛО</div>
-        <div style="font-size:22px;font-weight:900;margin:4px 0;">${def.name}</div>
-        <div style="color:var(--cyan);font-weight:800;">${def.price} X</div>
-      </div>
-      <div class="modal-actions" style="margin-top:14px;">
-        <button class="btn btn-green" id="btn-case-again" ${state.balance < CASE_PRICE ? 'disabled' : ''}>
-          Открыть ещё за ${CASE_PRICE} X
+  function showCaseResults(results, count) {
+    const cards = results.map((id, i) => {
+      const def = ITEM_DEFS[id];
+      const rar = rarityOf(def);
+      return `
+        <div class="res-card" style="--rar:${rar};animation-delay:${caseDetail.fast ? 0 : i * 90}ms">
+          <img data-asset="${def.asset}" alt="" />
+          <div style="font-weight:800;font-size:12px;">${def.name}</div>
+          <div style="font-size:11px;font-weight:800;color:var(--cyan);">${def.price} X</div>
+        </div>
+      `;
+    }).join('');
+
+    const cost = CASE_PRICE * count;
+    const canAgain = state.balance >= cost;
+
+    openModalCentered('Выпало', `
+      <div class="res-grid ${caseDetail.fast ? 'fast' : ''}">${cards}</div>
+      <div class="modal-actions">
+        <button class="btn btn-green" id="res-again" ${canAgain ? '' : 'disabled'}>
+          Открыть ещё ×${count} за ${cost} X
         </button>
-        <button class="btn btn-ghost" id="btn-case-done">Забрать</button>
+        <button class="btn btn-ghost" id="res-done">Забрать</button>
       </div>
     `);
 
-    const againBtn = document.getElementById('btn-case-again');
-    const doneBtn = document.getElementById('btn-case-done');
+    const againBtn = document.getElementById('res-again');
+    const doneBtn = document.getElementById('res-done');
 
     if (againBtn) againBtn.addEventListener('click', () => {
-      if (state.balance < CASE_PRICE) {
+      if (state.balance < cost) {
         toast('Недостаточно X');
         haptic('error');
         return;
       }
-      state.balance -= CASE_PRICE;
-      addHistory(`Куплен и открыт Noob Case за ${CASE_PRICE} X`);
-      saveState();
-      renderGlobal();
-      startCaseRoulette();
+      openCasesFromDetail(count, false);
     });
 
     if (doneBtn) doneBtn.addEventListener('click', closeModal);
@@ -1863,7 +1992,10 @@
     if (def.kind === 'coins') {
       state.balance += def.amount;
     } else {
-      state.inventory.push({ uid: 'u' + Date.now() + Math.random().toString(36).slice(2, 6), itemId });
+      state.inventory.push({
+        uid: 'u' + Date.now() + Math.random().toString(36).slice(2, 6),
+        itemId
+      });
     }
     addHistory(`${source}: получено ${def.name} (${def.price} X)`);
   }
@@ -1879,40 +2011,47 @@
   // UPGRADER LOGIC
   // =======================
   const chanceDisplay = document.getElementById('chance-display');
+  const chanceLabel = document.getElementById('chance-label');
   const btnUpgrade = document.getElementById('btn-do-upgrade');
   const leftBody = document.getElementById('left-slot-body');
   const rightBody = document.getElementById('right-slot-body');
 
-  const ringProgressEl = document.getElementById('ring-progress');
+  const ringLeft = document.getElementById('ring-left');
+  const ringRight = document.getElementById('ring-right');
   const rotorEl = document.getElementById('wheel-rotor');
-  const RING_R = 132;
-  const RING_C = 2 * Math.PI * RING_R;
+  const HALF_C = Math.PI * 132; // 414.69 — длина полуокружности
   let rotorAngle = 0;
 
   function updateRing(chance) {
-    if (!ringProgressEl) return;
-    const len = Math.max(0, Math.min(100, chance)) / 100 * RING_C;
-    ringProgressEl.style.strokeDasharray = `${len} ${RING_C}`;
+    const len = Math.max(0, Math.min(100, chance)) / 100 * HALF_C;
+    const arr = `${len} ${HALF_C}`;
+    [ringLeft, ringRight].forEach(el => {
+      if (!el) return;
+      el.style.strokeDasharray = arr;
+      el.style.opacity = len > 0.4 ? '1' : '0';
+    });
   }
 
   function spinWheel(fast, chance, done) {
-    const turns = fast ? 3 : 6;
-    const duration = fast ? 1600 : 3200;
+    const turns = fast ? 4 : 7;
+    const duration = fast ? 2400 : 4600;
 
     const win = Math.random() * 100 < chance;
-    const arc = chance * 3.6;
+    const a = chance * 1.8; // половина угла заполненной зоны вокруг низа (90°)
 
-    let targetMod;
+    let theta;
     if (win) {
-      const pad = Math.min(2, arc * 0.12);
-      targetMod = pad + Math.random() * Math.max(0.01, arc - pad * 2);
+      const margin = Math.min(1, a * 0.15);
+      theta = 90 + (Math.random() * 2 - 1) * Math.max(0, a - margin);
     } else {
-      targetMod = arc + Math.random() * (360 - arc);
-      if (targetMod >= 360) targetMod -= 360;
+      const remain = 360 - 2 * a;
+      theta = 90 + a + Math.random() * remain;
     }
+    theta = ((theta % 360) + 360) % 360;
 
+    const targetDelta = ((theta - 270) % 360 + 360) % 360;
     const currentMod = ((rotorAngle % 360) + 360) % 360;
-    const deltaMod = ((targetMod - currentMod) % 360 + 360) % 360;
+    const deltaMod = ((targetDelta - currentMod) % 360 + 360) % 360;
     const finalAngle = rotorAngle + turns * 360 + deltaMod;
 
     rotorEl.classList.remove('spinning', 'fast-spin');
@@ -1922,7 +2061,7 @@
     rotorEl.style.transform = `rotate(${finalAngle}deg)`;
     rotorAngle = finalAngle;
 
-    setTimeout(() => done(win), duration + 80);
+    setTimeout(() => done(win), duration + 140);
   }
 
   function getLeftValue() {
@@ -1944,6 +2083,7 @@
     const l = getLeftValue();
     const r = getTargetValue();
     if (l <= 0 || r <= 0) return 0;
+    if (r < l) return 0; // цель дешевле ставки запрещена
     const raw = (l / r) * 100 * (1 - HOUSE_EDGE);
     return Math.max(1, Math.min(92, Math.round(raw * 10) / 10));
   }
@@ -2010,6 +2150,18 @@
   }
 
   function refreshChanceOnly() {
+    const l = getLeftValue();
+    const r = getTargetValue();
+
+    if (l > 0 && r > 0 && r < l) {
+      updateRing(0);
+      chanceDisplay.textContent = '—';
+      chanceLabel.textContent = 'ЦЕЛЬ МЕНЬШЕ';
+      btnUpgrade.disabled = true;
+      return;
+    }
+
+    chanceLabel.textContent = 'ШАНС';
     const ch = calcChance();
     updateRing(ch);
 
@@ -2062,8 +2214,6 @@
     openModalCentered('Выбрать предмет', `<div class="picker-grid">${gridHtml}</div>`);
 
     document.querySelectorAll('#modal-content .picker-item').forEach(el => {
-      const img = el.querySelector('img');
-      setImg(img, img.dataset.asset);
       el.addEventListener('click', () => {
         const uid = el.dataset.uid;
         const found = state.inventory.find(i => i.uid === uid);
@@ -2077,20 +2227,28 @@
   }
 
   function openTargetPicker() {
-    const html = TARGETS.map(def => `
-      <div class="picker-item" data-target-id="${def.id}">
-        <img data-asset="${def.asset}" alt="" />
-        <div style="font-weight:800;font-size:13px;">${def.name}</div>
-        <div style="color:var(--cyan);font-size:12px;font-weight:700;">${def.price} X</div>
-      </div>
-    `).join('');
+    const leftVal = getLeftValue();
+    const html = TARGETS.map(def => {
+      const locked = leftVal > 0 && def.price < leftVal;
+      return `
+        <div class="picker-item ${locked ? 'locked' : ''}" data-target-id="${def.id}" ${locked ? 'data-locked="1"' : ''}>
+          <img data-asset="${def.asset}" alt="" />
+          <div style="font-weight:800;font-size:13px;">${def.name}</div>
+          <div style="color:var(--cyan);font-size:12px;font-weight:700;">${def.price} X</div>
+          ${locked ? '<div class="lock-tag">Меньше ставки</div>' : ''}
+        </div>
+      `;
+    }).join('');
 
     openModalCentered('Выбрать цель', `<div class="picker-grid">${html}</div>`);
 
     document.querySelectorAll('#modal-content .picker-item').forEach(el => {
-      const img = el.querySelector('img');
-      setImg(img, img.dataset.asset);
       el.addEventListener('click', () => {
+        if (el.dataset.locked) {
+          toast('Цель не может быть дешевле ставки');
+          haptic('error');
+          return;
+        }
         const id = el.dataset.targetId;
         upgradeUI.target = { kind: 'item', itemId: id };
         closeModal();
@@ -2142,9 +2300,9 @@
     openModalCentered('Как работает апгрейдер', `
       <div style="font-size:13px;line-height:1.55;color:var(--muted);">
         <p style="margin-top:0;">1. Выбери <b>1 предмет</b> из инвентаря или ставку с баланса.</p>
-        <p>2. Выбери <b>цель</b> справа.</p>
-        <p>3. Шанс = <b>цена входа / цена цели × (1 − комиссия 8%)</b>. Круговая полоска заполняется ровно на этот процент.</p>
-        <p>4. Нажми <b>ПРОКАЧАТЬ</b>. Стрелка остановится в случайной точке: попала в заполненный сектор — победа, иначе — проигрыш. Вероятность попадания равна показанному шансу.</p>
+        <p>2. Выбери <b>цель</b> справа. Цель <b>не может быть дешевле</b> ставки.</p>
+        <p>3. Шанс = <b>цена входа / цена цели × (1 − комиссия 8%)</b>. Полоска заполняется снизу вверх ровно на этот процент.</p>
+        <p>4. Нажми <b>ПРОКАЧАТЬ</b>. Золотая стрелка остановится в случайной точке: попала в заполненную зону — победа, иначе — проигрыш. Вероятность равна показанному шансу.</p>
       </div>
     `);
   });
@@ -2154,6 +2312,11 @@
     const chance = calcChance();
     const leftVal = getLeftValue();
     if (leftVal <= 0 || !upgradeUI.target || chance <= 0) return;
+    if (getTargetValue() < leftVal) {
+      toast('Цель не может быть дешевле ставки');
+      haptic('error');
+      return;
+    }
 
     if (upgradeUI.leftItem.source === 'inv') {
       const idx = state.inventory.findIndex(i => i.uid === upgradeUI.leftItem.uid);
@@ -2285,7 +2448,7 @@
       `;
       grid.appendChild(c);
       setImg(document.getElementById('inv-case-img'), 'noobCase');
-      document.getElementById('inv-open-case').addEventListener('click', openCaseModal);
+      document.getElementById('inv-open-case').addEventListener('click', openCaseDetail);
     }
 
     if (state.inventory.length === 0 && state.cases === 0) {
@@ -2376,6 +2539,7 @@
   // =======================
   // BOOT
   // =======================
+  initCaseDropGrid();
   renderDropPreview();
   renderGlobal();
   updateRing(0);
