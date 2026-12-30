@@ -8,15 +8,15 @@
   <style>
     :root {
       --bg: #070c14;
-      --card: rgba(13, 23, 38, 0.82);
+      --card: rgba(13, 23, 38, 0.84);
       --cyan: #38bdf8;
       --cyan-rgb: 56, 189, 248;
-      --blue: #3b82f6;
+      --blue: #2563eb;
       --green: #34d399;
       --green-dark: #10b981;
       --red: #fb7185;
       --gold: #fbbf24;
-      --card-border: rgba(var(--cyan-rgb), 0.22);
+      --card-border: rgba(var(--cyan-rgb), 0.24);
       --text: #e2e8f0;
       --muted: #8b9bb4;
       --radius: 18px;
@@ -44,7 +44,7 @@
       position: fixed;
       inset: 0;
       background:
-        radial-gradient(circle at 50% 22%, rgba(var(--cyan-rgb), 0.16), var(--bg) 62%),
+        radial-gradient(circle at 50% 20%, rgba(var(--cyan-rgb), 0.16), var(--bg) 62%),
         radial-gradient(circle at 12% 78%, rgba(var(--cyan-rgb), 0.08), transparent 45%),
         radial-gradient(circle at 88% 88%, rgba(var(--cyan-rgb), 0.06), transparent 45%);
       z-index: -1;
@@ -105,7 +105,7 @@
       align-items: center;
       justify-content: space-between;
       padding: 12px 16px;
-      background: rgba(7, 12, 20, 0.82);
+      background: rgba(7, 12, 20, 0.84);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid rgba(var(--cyan-rgb), 0.14);
       box-shadow: 0 6px 24px rgba(var(--cyan-rgb), 0.06);
@@ -197,6 +197,7 @@
       margin-bottom: 14px;
     }
 
+    /* CASES LIST */
     .case-hero {
       display: flex;
       gap: 14px;
@@ -205,24 +206,24 @@
     }
 
     .case-hero-img {
-      width: 128px;
-      height: 128px;
+      width: 112px;
+      height: 112px;
       object-fit: contain;
       border-radius: 16px;
-      background: radial-gradient(circle, rgba(var(--cyan-rgb), 0.20), transparent 70%);
+      background: rgba(0,0,0,0.25);
       flex-shrink: 0;
-      filter: drop-shadow(0 0 16px rgba(var(--cyan-rgb), 0.5));
+      filter: drop-shadow(0 0 14px rgba(var(--cyan-rgb), 0.5));
     }
 
-    .case-info h3 { margin: 0 0 4px; font-size: 20px; font-weight: 800; }
-    .case-info p { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+    .case-info h3 { margin: 0 0 4px; font-size: 19px; font-weight: 800; }
+    .case-info p { margin: 0 0 10px; font-size: 12px; color: var(--muted); }
 
     .price-tag {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       font-weight: 800;
-      font-size: 18px;
+      font-size: 17px;
       color: var(--cyan);
       margin-bottom: 10px;
     }
@@ -302,20 +303,20 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      height: 236px;
+      height: 230px;
       margin: 2px 0 0;
     }
 
     .case-hero-glow {
       position: absolute;
-      width: 270px;
-      height: 270px;
+      width: 260px;
+      height: 260px;
       border-radius: 50%;
       background: radial-gradient(circle,
         rgba(var(--cyan-rgb), 0.55) 0%,
         rgba(var(--cyan-rgb), 0.30) 45%,
         transparent 72%);
-      filter: blur(6px);
+      filter: blur(8px);
       animation: glowPulse 3.2s ease-in-out infinite;
     }
 
@@ -327,9 +328,10 @@
     .case-detail-hero img {
       position: relative;
       z-index: 2;
-      width: 212px;
-      height: 212px;
+      width: 210px;
+      height: 210px;
       object-fit: contain;
+      border-radius: 22px;
       filter: drop-shadow(0 0 24px rgba(var(--cyan-rgb), 0.65));
     }
 
@@ -440,7 +442,7 @@
       background: rgba(var(--cyan-rgb), 0.16);
     }
 
-    /* BEST DROP BLOCK */
+    /* BEST DROP BLOCK — ИСПРАВЛЕН */
     .best-drop-title {
       margin: 18px 0 8px;
       font-size: 12px;
@@ -457,13 +459,14 @@
       gap: 14px;
       padding: 14px;
       border-radius: 18px;
-      background: linear-gradient(135deg, rgba(251, 191, 36, 0.10), rgba(var(--cyan-rgb), 0.06));
-      border: 1px solid rgba(251, 191, 36, 0.45);
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.12), rgba(var(--cyan-rgb), 0.07));
+      border: 1px solid rgba(251, 191, 36, 0.5);
       box-shadow:
-        0 0 26px rgba(251, 191, 36, 0.22),
+        0 0 28px rgba(251, 191, 36, 0.24),
         inset 0 0 22px rgba(251, 191, 36, 0.06);
       cursor: pointer;
       overflow: hidden;
+      min-height: 116px;
     }
 
     .best-drop-card:active { transform: scale(0.98); }
@@ -486,15 +489,17 @@
       object-fit: contain;
       position: relative;
       z-index: 2;
-      filter: drop-shadow(0 0 14px rgba(251, 191, 36, 0.6));
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 14px rgba(251, 191, 36, 0.65));
     }
 
-    .best-info { position: relative; z-index: 2; }
+    .best-info { position: relative; z-index: 2; min-width: 0; }
 
     .best-name {
       font-size: 18px;
       font-weight: 900;
       color: #fef3c7;
+      line-height: 1.15;
     }
 
     .best-price {
@@ -540,14 +545,14 @@
 
     .case-drop-card {
       position: relative;
-      background: rgba(11, 20, 34, 0.85);
-      border: 1px solid rgba(var(--cyan-rgb), 0.16);
+      background: rgba(11, 20, 34, 0.88);
+      border: 1px solid rgba(var(--cyan-rgb), 0.18);
       border-radius: 14px;
-      padding: 12px 6px 8px;
+      padding: 10px 6px 8px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
       text-align: center;
       box-shadow:
         inset 0 -18px 24px -20px var(--rar),
@@ -562,12 +567,13 @@
     }
 
     .case-drop-card .cd-name {
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 800;
       line-height: 1.15;
-      min-height: 26px;
+      min-height: 24px;
       display: flex;
       align-items: center;
+      justify-content: center;
     }
 
     .case-drop-card .cd-price {
@@ -589,8 +595,8 @@
       position: absolute;
       top: 6px;
       right: 6px;
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
       border-radius: 3px;
       transform: rotate(45deg);
     }
@@ -751,7 +757,7 @@
       border: 1px solid var(--card-border);
       border-radius: 16px;
       padding: 10px;
-      min-height: 172px;
+      min-height: 176px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -847,7 +853,7 @@
     }
 
     .bet-value {
-      font-size: 20px;
+      font-size: 22px;
       font-weight: 900;
       color: var(--cyan);
       text-shadow: 0 0 12px rgba(var(--cyan-rgb), 0.5);
@@ -1087,6 +1093,7 @@
       box-shadow: 0 0 14px rgba(var(--cyan-rgb), 0.35);
     }
 
+    /* BOTTOM NAV */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -1096,7 +1103,7 @@
       max-width: 480px;
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      background: rgba(7, 13, 24, 0.92);
+      background: rgba(7, 13, 24, 0.93);
       backdrop-filter: blur(16px);
       border-top: 1px solid rgba(var(--cyan-rgb), 0.2);
       padding: 8px 4px calc(8px + var(--safe-bottom));
@@ -1139,6 +1146,7 @@
       box-shadow: 0 0 12px var(--cyan);
     }
 
+    /* MODALS */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1390,6 +1398,28 @@
     }
 
     .toast.show { opacity: 1; }
+
+    /* ОБРАБОТКА ФОНОВ КАРТИНОК */
+    .img-dark-bg {
+      mix-blend-mode: screen;
+    }
+
+    .img-white-bg {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 3px;
+      object-fit: contain;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Для мелких монет/иконок белый фон не делаем */
+    .coin-ico.img-white-bg,
+    .brand img.img-white-bg {
+      background: transparent;
+      padding: 0;
+      box-shadow: none;
+      border-radius: 0;
+    }
   </style>
 </head>
 <body>
@@ -1414,54 +1444,38 @@
     </div>
   </header>
 
-  <!-- CASES -->
+  <!-- VIEW: CASES -->
   <section class="view active" id="view-cases">
     <div class="section-title" data-i18n="cases_title">Кейсы</div>
-
-    <div class="card">
-      <div class="case-hero" id="case-hero-click">
-        <img class="case-hero-img" id="case-hero-img" alt="Noob Case" />
-        <div class="case-info">
-          <h3>Noob Case</h3>
-          <p data-i18n="case_desc">Нажми на кейс — откроется страница с содержимым и открытием.</p>
-          <div class="price-tag">
-            <img class="coin-ico" id="case-price-coin" alt="X" />
-            <span>10 X</span>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-            <button class="btn btn-green" id="btn-open-case" data-i18n="open_btn">Открыть</button>
-          </div>
-        </div>
-      </div>
-    </div>
+    <div id="cases-list"></div>
   </section>
 
-  <!-- CASE DETAIL -->
+  <!-- VIEW: CASE DETAIL -->
   <section class="view" id="view-case-detail">
     <div class="case-detail-top">
       <button class="case-back-btn" id="btn-case-back">←</button>
-      <span class="case-detail-top-title">Noob Case</span>
+      <span class="case-detail-top-title" id="case-detail-top-title">Noob Case</span>
     </div>
 
     <div class="case-detail-hero">
       <div class="case-hero-glow"></div>
-      <img id="case-detail-img" alt="Noob Case" />
+      <img id="case-detail-img" alt="" />
     </div>
 
-    <div class="case-detail-name">Noob Case</div>
+    <div class="case-detail-name" id="case-detail-name">Noob Case</div>
 
     <div class="case-mults" id="case-mults">
       <button class="case-mult active" data-mult="1">
         <span class="mult-x">×1</span>
-        <span class="mult-price"><img data-asset="coin" alt="" /><span>10 X</span></span>
+        <span class="mult-price"><img data-coin="1" alt="" /><span>10 X</span></span>
       </button>
       <button class="case-mult" data-mult="3">
         <span class="mult-x">×3</span>
-        <span class="mult-price"><img data-asset="coin" alt="" /><span>30 X</span></span>
+        <span class="mult-price"><img data-coin="1" alt="" /><span>30 X</span></span>
       </button>
       <button class="case-mult" data-mult="5">
         <span class="mult-x">×5</span>
-        <span class="mult-price"><img data-asset="coin" alt="" /><span>50 X</span></span>
+        <span class="mult-price"><img data-coin="1" alt="" /><span>50 X</span></span>
       </button>
     </div>
 
@@ -1477,14 +1491,17 @@
       Открыть из инвентаря (0)
     </button>
 
+    <!-- BEST DROP — ИСПРАВЛЕНО -->
     <div class="best-drop-title" data-i18n="best_title">ЛУЧШЕЕ ЧТО МОЖЕТ ВЫПАСТЬ</div>
     <div class="best-drop-card" id="best-drop-case-click">
       <div class="best-glow"></div>
-      <img data-asset="garama" alt="Garama" />
+      <img id="best-drop-img-detail" alt="Best drop" />
       <div class="best-info">
-        <div class="best-name">Garama</div>
-        <div class="best-price"><img data-asset="coin" alt="" /> 50 X</div>
-        <div class="best-chance" id="best-drop-chance">Шанс: ~1%</div>
+        <div class="best-name" id="best-drop-name-detail">—</div>
+        <div class="best-price" id="best-drop-price-detail">
+          <img data-coin="1" alt="" /> <span>0 X</span>
+        </div>
+        <div class="best-chance" id="best-drop-chance">Шанс: —</div>
         <div class="best-hint" data-i18n="best_hint">Нажми, чтобы открыть кейс</div>
       </div>
     </div>
@@ -1493,7 +1510,7 @@
     <div class="case-drop-grid" id="case-drop-grid"></div>
   </section>
 
-  <!-- UPGRADER -->
+  <!-- VIEW: UPGRADER -->
   <section class="view" id="view-upgrade">
     <div class="upgrader-head">
       <div class="section-title" style="margin:0;">
@@ -1573,7 +1590,7 @@
     </div>
   </section>
 
-  <!-- FREE -->
+  <!-- VIEW: FREE -->
   <section class="view" id="view-free">
     <div class="section-title" data-i18n="free_title">Бесплатно</div>
 
@@ -1596,7 +1613,7 @@
     </div>
   </section>
 
-  <!-- PROFILE -->
+  <!-- VIEW: PROFILE -->
   <section class="view" id="view-profile">
     <div class="section-title" data-i18n="profile_title">Профиль</div>
 
@@ -1669,7 +1686,7 @@
     </div>
   </section>
 
-  <!-- SETTINGS -->
+  <!-- VIEW: SETTINGS -->
   <section class="view" id="view-settings">
     <div class="section-title" data-i18n="settings_title">Настройки</div>
 
@@ -1736,88 +1753,109 @@
   // =======================
   // ASSETS
   // =======================
-  const ASSET_PATHS = {
-    coin: 'assets/coin.png',
-    noobCase: 'assets/noob_case.png',
-    p67: 'assets/67.png',
-    lagrande: 'assets/lagrande.png',
-    garama: 'assets/garama.png'
+  const ASSETS = {
+    coin: { primary: 'assets/coin.png', darkBg: true, fallback: svgCoin() },
+    noob_case: { primary: 'assets/noob_case.png', darkBg: false, fallback: svgCase('NOOB', '#facc15') },
+    baf_case: { primary: 'assets/baf_case.png', darkBg: false, fallback: svgCase('BAF', '#fb923c') },
+    dragon_case: { primary: 'assets/Dragon_case.png', darkBg: false, fallback: svgCase('DRAGON', '#f97316') },
+    aqua_case: { primary: 'assets/aqua_case.png', darkBg: false, fallback: svgCase('AQUA', '#38bdf8') },
+
+    spinny_hammy: { primary: 'assets/Spinny_Hammy.png', darkBg: false, fallback: svgItem('Spinny Hammy', '#fbbf24') },
+    p67: { primary: 'assets/67.png', darkBg: true, fallback: svgItem('67', '#38bdf8') },
+    peschito: { primary: 'assets/Peschito_Machito.png', darkBg: false, fallback: svgItem('Peschito', '#f472b6') },
+    tang: { primary: 'assets/Tang.png', darkBg: false, fallback: svgItem('Tang', '#fb923c') },
+    lagrande: { primary: 'assets/lagrande.png', darkBg: true, fallback: svgItem('Lagrande', '#f59e0b') },
+    tictac: { primary: 'assets/Tictac_Sahur.png', darkBg: false, fallback: svgItem('Tictac', '#fca5a5') },
+    los_combinas: { primary: 'assets/Los_Combinasionas.png', alts: ['assets/Los_Combinas.png'], darkBg: false, fallback: svgItem('Los Combinas', '#a3e635') },
+    money_puggy: { primary: 'assets/Money_Money_Puggy.png', darkBg: false, fallback: svgItem('Money Puggy', '#86efac') },
+    nuclearo: { primary: 'assets/Nuclearo_Dinossauro.png', alts: ['assets/Nuclearo_Dinosauro.png', 'assets/Nuclearo_Dinosaurio.png'], darkBg: false, fallback: svgItem('Nuclearo', '#fdba74') },
+    ketupat: { primary: 'assets/Ketupat.png', darkBg: false, fallback: svgItem('Ketupat', '#bef264') },
+    orcaledon: { primary: 'assets/Orcaledon.png', darkBg: false, fallback: svgItem('Orcaledon', '#94a3b8') },
+    lavadorito: { primary: 'assets/Lavadorito_Spinito.png', darkBg: false, fallback: svgItem('Lavadorito', '#e2e8f0') },
+    ketchuru: { primary: 'assets/Ketchuru.png', darkBg: false, fallback: svgItem('Ketchuru', '#f87171') },
+    garama: { primary: 'assets/garama.png', darkBg: true, fallback: svgItem('Garama', '#facc15') },
+    cash_or_card: { primary: 'assets/Cash_or_Card.png', darkBg: false, fallback: svgItem('Cash or Card', '#4ade80') },
+    pizza_ranch: { primary: 'assets/Pizza_and_Ranch.png', darkBg: false, fallback: svgItem('Pizza', '#fbbf24') },
+    burguro: { primary: 'assets/Burguro_And_Fryuro.png', darkBg: false, fallback: svgItem('Burguro', '#f59e0b') },
+    tralaledon: { primary: 'assets/Tralaledon.png', darkBg: false, fallback: svgItem('Tralaledon', '#38bdf8') },
+    capitano_moby: { primary: 'assets/Capitano_Moby.png', alts: ['assets/Capitan_Moby.png'], darkBg: false, fallback: svgItem('Capitano Moby', '#f97316') },
+    pretzo_robo: { primary: 'assets/Pretzo_Robo.png', darkBg: false, fallback: svgItem('Pretzo Robo', '#fb923c') },
+    fragola: { primary: 'assets/Fragola_La_La.png', darkBg: false, fallback: svgItem('Fragola', '#f87171') },
+    cerberus: { primary: 'assets/Cerberus.png', darkBg: false, fallback: svgItem('Cerberus', '#ef4444') },
+    hydra: { primary: 'assets/Hydra_Serpent.png', darkBg: false, fallback: svgItem('Hydra', '#22c55e') },
+    dragon_cannelloni: { primary: 'assets/Dragon_Cannelloni.png', darkBg: false, fallback: svgItem('Cannelloni', '#facc15') },
+    dragon_aquanini: { primary: 'assets/Dragon_aquanini.png', darkBg: false, fallback: svgItem('Aquanini', '#38bdf8') }
   };
 
-  const FALLBACKS = {
-    coin: 'data:image/svg+xml;utf8,' + encodeURIComponent(`
+  function svgCoin() {
+    return 'data:image/svg+xml;utf8,' + encodeURIComponent(`
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
         <defs><radialGradient id="g" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#7dd3fc"/><stop offset="60%" stop-color="#2563eb"/><stop offset="100%" stop-color="#1e3a8a"/></radialGradient></defs>
         <circle cx="50" cy="50" r="44" fill="url(#g)" stroke="#38bdf8" stroke-width="5"/>
         <text x="50" y="64" text-anchor="middle" font-size="44" font-weight="900" fill="#e0f2fe" font-family="Arial">X</text>
-      </svg>`),
-    noobCase: 'data:image/svg+xml;utf8,' + encodeURIComponent(`
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-        <rect x="18" y="50" width="84" height="52" rx="10" fill="#2563eb" stroke="#facc15" stroke-width="6"/>
-        <rect x="24" y="26" width="72" height="28" rx="8" fill="#38bdf8" stroke="#facc15" stroke-width="5"/>
-        <rect x="42" y="58" width="36" height="26" rx="4" fill="#facc15"/>
-        <text x="60" y="76" text-anchor="middle" font-size="13" font-weight="900" fill="#1e3a8a" font-family="Arial">NOOB</text>
-      </svg>`),
-    p67: 'data:image/svg+xml;utf8,' + encodeURIComponent(`
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-        <rect x="28" y="16" width="64" height="44" rx="10" fill="#38bdf8" stroke="#0284c7" stroke-width="5"/>
-        <circle cx="46" cy="38" r="10" fill="#fff"/><circle cx="46" cy="38" r="5" fill="#0f172a"/>
-        <circle cx="74" cy="38" r="10" fill="#fff"/><circle cx="74" cy="38" r="5" fill="#0f172a"/>
-        <rect x="34" y="62" width="16" height="36" rx="4" fill="#38bdf8"/>
-        <rect x="70" y="62" width="16" height="36" rx="4" fill="#38bdf8"/>
-        <rect x="22" y="92" width="32" height="14" rx="4" fill="#e2e8f0"/>
-        <rect x="66" y="92" width="32" height="14" rx="4" fill="#e2e8f0"/>
-      </svg>`),
-    lagrande: 'data:image/svg+xml;utf8,' + encodeURIComponent(`
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-        <rect x="16" y="42" width="44" height="26" rx="8" fill="#38bdf8"/>
-        <rect x="58" y="26" width="32" height="54" rx="8" fill="#f59e0b"/>
-        <circle cx="74" cy="18" r="12" fill="#cbd5e1" stroke="#64748b" stroke-width="3"/>
-        <rect x="36" y="76" width="22" height="30" rx="4" fill="#38bdf8"/>
-        <rect x="66" y="76" width="18" height="30" rx="4" fill="#f59e0b"/>
-      </svg>`),
-    garama: 'data:image/svg+xml;utf8,' + encodeURIComponent(`
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-        <rect x="14" y="30" width="42" height="48" rx="6" fill="#cbd5e1" stroke="#94a3b8" stroke-width="4"/>
-        <rect x="64" y="30" width="42" height="48" rx="6" fill="#facc15" stroke="#d97706" stroke-width="4"/>
-        <rect x="20" y="80" width="16" height="26" rx="3" fill="#e2e8f0"/>
-        <rect x="36" y="80" width="16" height="26" rx="3" fill="#e2e8f0"/>
-        <rect x="68" y="80" width="16" height="26" rx="3" fill="#fde68a"/>
-        <rect x="84" y="80" width="16" height="26" rx="3" fill="#fde68a"/>
-      </svg>`)
-  };
-
-  function setImg(el, key) {
-    if (!el) return;
-    el.decoding = 'async';
-    el.onerror = () => {
-      el.onerror = null;
-      el.src = FALLBACKS[key];
-    };
-    el.src = ASSET_PATHS[key];
+      </svg>`);
   }
 
-  function hydrateImgs(root) {
+  function svgCase(label, color) {
+    return 'data:image/svg+xml;utf8,' + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+        <rect x="18" y="48" width="84" height="54" rx="10" fill="#1e3a8a" stroke="${color}" stroke-width="6"/>
+        <rect x="24" y="24" width="72" height="28" rx="8" fill="#0ea5e9" stroke="${color}" stroke-width="5"/>
+        <text x="60" y="80" text-anchor="middle" font-size="14" font-weight="900" fill="${color}" font-family="Arial">${label}</text>
+      </svg>`);
+  }
+
+  function svgItem(label, color) {
+    return 'data:image/svg+xml;utf8,' + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+        <rect x="14" y="14" width="92" height="92" rx="18" fill="#0f172a" stroke="${color}" stroke-width="5"/>
+        <text x="60" y="64" text-anchor="middle" font-size="14" font-weight="900" fill="${color}" font-family="Arial">${label.slice(0,8)}</text>
+      </svg>`);
+  }
+
+  function setImg(el, key) {
+    if (!el || !ASSETS[key]) return;
+    const info = ASSETS[key];
+    el.decoding = 'async';
+    el.classList.remove('img-dark-bg', 'img-white-bg');
+    if (info.darkBg) el.classList.add('img-dark-bg');
+    else el.classList.add('img-white-bg');
+
+    const candidates = [info.primary, ...(info.alts || []), info.fallback];
+    let idx = 0;
+    el.onerror = () => {
+      idx++;
+      if (idx < candidates.length) {
+        el.src = candidates[idx];
+      } else {
+        el.onerror = null;
+      }
+    };
+    el.src = candidates[0];
+  }
+
+  function hydrateCoins(root) {
     if (!root) return;
-    root.querySelectorAll('img[data-asset]').forEach(img => {
-      setImg(img, img.dataset.asset);
+    root.querySelectorAll('img[data-coin="1"], img.coin-ico, #brand-coin').forEach(img => {
+      setImg(img, 'coin');
     });
   }
 
+  // PRELOAD
   (function preloadAssets() {
     const loader = document.getElementById('app-loader');
-    const keys = Object.keys(ASSET_PATHS);
+    const keys = Object.keys(ASSETS).slice(0, 12); // основные, чтобы не ждать 30 картинок
     const promises = keys.map(key => new Promise(resolve => {
+      const info = ASSETS[key];
       const img = new Image();
-      img.decoding = 'async';
       img.onload = () => resolve();
       img.onerror = () => resolve();
-      img.src = ASSET_PATHS[key];
+      img.src = info.primary;
     }));
 
     Promise.race([
       Promise.all(promises),
-      new Promise(resolve => setTimeout(resolve, 2500))
+      new Promise(resolve => setTimeout(resolve, 2000))
     ]).then(() => {
       loader.classList.add('hidden');
       setTimeout(() => loader.remove(), 500);
@@ -1829,107 +1867,47 @@
   // =======================
   const I18N = {
     ru: {
-      nav_cases: 'Кейсы',
-      nav_upgrade: 'Апгрейд',
-      nav_free: 'Бесплатно',
-      nav_profile: 'Профиль',
-      nav_settings: 'Настройки',
-
+      nav_cases: 'Кейсы', nav_upgrade: 'Апгрейд', nav_free: 'Бесплатно', nav_profile: 'Профиль', nav_settings: 'Настройки',
       cases_title: 'Кейсы',
-      case_desc: 'Нажми на кейс — откроется страница с содержимым и открытием.',
+      case_desc: 'Нажми, чтобы открыть кейс',
       open_btn: 'Открыть',
-
-      fast: 'быстро',
-      fast_toggle: 'Быстро',
+      fast: 'быстро', fast_toggle: 'Быстро',
       best_title: 'ЛУЧШЕЕ ЧТО МОЖЕТ ВЫПАСТЬ',
-      best_chance: 'Шанс: ~{p}%',
-      best_hint: 'Нажми, чтобы открыть кейс',
+      best_chance: 'Шанс: ~{p}%', best_hint: 'Нажми, чтобы открыть кейс',
       drops_title: 'ЧТО МОЖЕТ ВЫПАСТЬ',
-      open_for: 'Открыть за {n} X',
-      open_inv: 'Открыть из инвентаря ({n})',
-
-      upgrad_title: 'Апгрейдер',
-      chance: 'ШАНС',
-      chance_low: 'ЦЕЛЬ МЕНЬШЕ',
-      inv_tab: 'Инвентарь',
-      bal_tab: 'Баланс',
-      pick_from_inv: 'Выбрать из инвентаря',
-      target_word: 'ЦЕЛЬ',
-      pick_target: 'Выбрать цель',
-      upgrade_btn: 'ПРОКАЧАТЬ',
-      balance_label: 'Баланс: {n} X',
-      pick_item_title: 'Выбрать предмет',
-      pick_target_title: 'Выбрать цель',
-      below_bet: 'Меньше ставки',
-      hard: 'СЛОЖНЫЙ',
+      open_for: 'Открыть за {n} X', open_inv: 'Открыть из инвентаря ({n})',
+      upgrad_title: 'Апгрейдер', chance: 'ШАНС', chance_low: 'ЦЕЛЬ МЕНЬШЕ',
+      inv_tab: 'Инвентарь', bal_tab: 'Баланс',
+      pick_from_inv: 'Выбрать из инвентаря', target_word: 'ЦЕЛЬ', pick_target: 'Выбрать цель',
+      upgrade_btn: 'ПРОКАЧАТЬ', balance_label: 'Баланс: {n} X',
+      pick_item_title: 'Выбрать предмет', pick_target_title: 'Выбрать цель',
+      below_bet: 'Меньше ставки', hard: 'СЛОЖНЫЙ',
       help_title: 'Как работает апгрейдер',
-      help_body: '<p style="margin-top:0;">1. Выбери <b>1 предмет</b> из инвентаря или ставку с баланса.</p><p>2. Выбери <b>цель</b> справа. Цель <b>не может быть дешевле</b> ставки.</p><p>3. Шанс = <b>цена входа / цена цели × (1 − комиссия 8%)</b>. Для Garama шанс дополнительно снижен. Полоска заполняется снизу вверх ровно на этот процент.</p><p>4. Нажми <b>ПРОКАЧАТЬ</b>. Золотая стрелка остановится в случайной точке: попала в заполненную зону — победа, иначе — проигрыш. Вероятность равна показанному шансу.</p>',
-
-      free_title: 'Бесплатно',
-      next_free: 'БЛИЖАЙШЕЕ БЕСПЛАТНОЕ',
-      free_case: 'Бесплатный кейс',
-      opens_in: 'Откроется через:',
-      claim_free: 'Забрать бесплатный кейс',
-      week_wheel: 'Колесо недели',
-      week_wheel_desc: 'Пополни на 100 X до понедельника',
+      help_body: '<p style="margin-top:0;">1. Выбери <b>1 предмет</b> из инвентаря или ставку с баланса.</p><p>2. Выбери <b>цель</b> справа. Цель <b>не может быть дешевле</b> ставки.</p><p>3. Шанс = <b>цена входа / цена цели × (1 − комиссия 8%)</b>. Для Garama шанс дополнительно снижен. Полоска заполняется снизу вверх ровно на этот процент.</p><p>4. Нажми <b>ПРОКАЧАТЬ</b>. Золотая стрелка остановится в случайной точке: попала в заполненную зону — победа, иначе — проигрыш.</p>',
+      free_title: 'Бесплатно', next_free: 'БЛИЖАЙШЕЕ БЕСПЛАТНОЕ', free_case: 'Бесплатный кейс', opens_in: 'Откроется через:',
+      claim_free: 'Забрать бесплатный кейс', week_wheel: 'Колесо недели', week_wheel_desc: 'Пополни на 100 X до понедельника',
       spin_demo: 'Крутить демо-колесо (+5 X)',
-
-      profile_title: 'Профиль',
-      balance: 'Баланс',
-      withdraw: 'Вывести',
-      topup: 'Пополнить',
-      best_drop: 'ЛУЧШИЙ ДРОП',
-      stat_cases: 'кейсов открыто',
-      stat_upgrades: 'апгрейдов',
-      stat_items: 'предметов в инвентаре',
-      stat_withdrawn: 'выведено',
-      inv_tab2: 'Инвентарь',
-      hist_tab: 'История',
-      hist_empty: 'История пока пуста',
-      inv_empty: 'Инвентарь пуст',
-      sell: 'Продать',
-      price_label: 'Цена: {n} X',
-      case_name_count: 'Noob Case ×{n}',
-
-      settings_title: 'Настройки',
-      neon_color: 'Цвет неона',
-      bg_color: 'Фон',
-      language: 'Язык',
-      reset: 'Сбросить настройки',
-      custom: 'Свой цвет',
-
-      result_title: 'Результат',
-      case_open_title: 'Открытие Noob Case',
-      spinning: 'Крутим…',
-      opening_i: 'Открываем {i} из {n}…',
-      dropped: 'ВЫПАЛО',
-      again_btn: 'Открыть ещё ×{n} за {m} X',
-      take_btn: 'Забрать',
-
-      win_title: 'Апгрейд успешен!',
-      lose_title: 'Не повезло',
-      win_text: 'Предмет получен в инвентарь',
-      lose_text: 'Предмет сгорел',
-      chance_was: 'Шанс был {n}%',
-      ok_btn: 'Понятно',
-
-      toast_no_x: 'Недостаточно X (нужно {n} X)',
-      toast_no_x_short: 'Недостаточно X',
-      toast_free_not_ready: 'Бесплатный кейс ещё не готов',
-      toast_free_added: 'Бесплатный Noob Case добавлен в инвентарь',
-      toast_demo_topup: '+50 X (демо)',
-      toast_wheel: '+5 X на баланс',
-      toast_sold: 'Продано: +{n} X',
-      toast_target_low: 'Цель не может быть дешевле ставки',
-      toast_no_cases: 'Нужно {n} кейс(ов) в инвентаре',
-      toast_min_withdraw: 'Минимум {n} X для вывода',
-      toast_withdraw: 'Выведено {n} X (демо)',
-      toast_pick_first: 'Сначала выбери предмет или ставку',
-      toast_inv_empty: 'Инвентарь пуст — открой кейс',
-      toast_item_not_found: 'Предмет не найден',
-
-      hist_open_inv: 'Открыто {n} Noob Case из инвентаря',
-      hist_open_buy: 'Куплено и открыто {n} Noob Case за {m} X',
+      profile_title: 'Профиль', balance: 'Баланс', withdraw: 'Вывести', topup: 'Пополнить', best_drop: 'ЛУЧШИЙ ДРОП',
+      stat_cases: 'кейсов открыто', stat_upgrades: 'апгрейдов', stat_items: 'предметов в инвентаре', stat_withdrawn: 'выведено',
+      inv_tab2: 'Инвентарь', hist_tab: 'История', hist_empty: 'История пока пуста', inv_empty: 'Инвентарь пуст',
+      sell: 'Продать', price_label: 'Цена: {n} X', case_name_count: '{name} ×{n}',
+      settings_title: 'Настройки', neon_color: 'Цвет неона', bg_color: 'Фон', language: 'Язык',
+      reset: 'Сбросить настройки', custom: 'Свой цвет',
+      result_title: 'Результат', case_open_title: 'Открытие кейса',
+      spinning: 'Крутим…', opening_i: 'Открываем {i} из {n}…',
+      again_btn: 'Открыть ещё ×{n} за {m} X', take_btn: 'Забрать',
+      win_title: 'Апгрейд успешен!', lose_title: 'Не повезло',
+      win_text: 'Предмет получен в инвентарь', lose_text: 'Предмет сгорел',
+      chance_was: 'Шанс был {n}%', ok_btn: 'Понятно',
+      toast_no_x: 'Недостаточно X (нужно {n} X)', toast_no_x_short: 'Недостаточно X',
+      toast_free_not_ready: 'Бесплатный кейс ещё не готов', toast_free_added: 'Бесплатный Noob Case добавлен в инвентарь',
+      toast_demo_topup: '+50 X (демо)', toast_wheel: '+5 X на баланс',
+      toast_sold: 'Продано: +{n} X', toast_target_low: 'Цель не может быть дешевле ставки',
+      toast_no_cases: 'Нужно {n} кейс(ов) в инвентаре', toast_min_withdraw: 'Минимум {n} X для вывода',
+      toast_withdraw: 'Выведено {n} X (демо)', toast_pick_first: 'Сначала выбери предмет или ставку',
+      toast_inv_empty: 'Инвентарь пуст — открой кейс', toast_item_not_found: 'Предмет не найден',
+      hist_open_inv: 'Открыто {n} {name} из инвентаря',
+      hist_open_buy: 'Куплено и открыто {n} {name} за {m} X',
       hist_case_item: 'Кейс: получено {name} ({p} X)',
       hist_win_coins: 'Апгрейд WIN: +{n} X (шанс {c}%)',
       hist_win_item: 'Апгрейд WIN (шанс {c}%): получено {name} ({p} X)',
@@ -1942,107 +1920,47 @@
       hist_wheel: 'Демо-колесо: +5 X'
     },
     en: {
-      nav_cases: 'Cases',
-      nav_upgrade: 'Upgrade',
-      nav_free: 'Free',
-      nav_profile: 'Profile',
-      nav_settings: 'Settings',
-
+      nav_cases: 'Cases', nav_upgrade: 'Upgrade', nav_free: 'Free', nav_profile: 'Profile', nav_settings: 'Settings',
       cases_title: 'Cases',
-      case_desc: 'Tap the case to open its contents page.',
+      case_desc: 'Tap to open case',
       open_btn: 'Open',
-
-      fast: 'fast',
-      fast_toggle: 'Fast',
+      fast: 'fast', fast_toggle: 'Fast',
       best_title: 'BEST POSSIBLE DROP',
-      best_chance: 'Chance: ~{p}%',
-      best_hint: 'Tap to open the case',
+      best_chance: 'Chance: ~{p}%', best_hint: 'Tap to open the case',
       drops_title: 'POSSIBLE DROPS',
-      open_for: 'Open for {n} X',
-      open_inv: 'Open from inventory ({n})',
-
-      upgrad_title: 'Upgrader',
-      chance: 'CHANCE',
-      chance_low: 'TARGET TOO LOW',
-      inv_tab: 'Inventory',
-      bal_tab: 'Balance',
-      pick_from_inv: 'Pick from inventory',
-      target_word: 'TARGET',
-      pick_target: 'Pick target',
-      upgrade_btn: 'UPGRADE',
-      balance_label: 'Balance: {n} X',
-      pick_item_title: 'Pick item',
-      pick_target_title: 'Pick target',
-      below_bet: 'Below bet',
-      hard: 'HARD',
+      open_for: 'Open for {n} X', open_inv: 'Open from inventory ({n})',
+      upgrad_title: 'Upgrader', chance: 'CHANCE', chance_low: 'TARGET TOO LOW',
+      inv_tab: 'Inventory', bal_tab: 'Balance',
+      pick_from_inv: 'Pick from inventory', target_word: 'TARGET', pick_target: 'Pick target',
+      upgrade_btn: 'UPGRADE', balance_label: 'Balance: {n} X',
+      pick_item_title: 'Pick item', pick_target_title: 'Pick target',
+      below_bet: 'Below bet', hard: 'HARD',
       help_title: 'How the upgrader works',
-      help_body: '<p style="margin-top:0;">1. Pick <b>1 item</b> from inventory or a bet from balance.</p><p>2. Pick a <b>target</b> on the right. The target <b>cannot be cheaper</b> than the bet.</p><p>3. Chance = <b>bet price / target price × (1 − 8% fee)</b>. Garama has an extra reduced chance. The ring fills from the bottom up to that percent.</p><p>4. Press <b>UPGRADE</b>. The golden pointer stops at a random angle: inside the filled zone — win, otherwise — lose. Probability equals the shown chance.</p>',
-
-      free_title: 'Free',
-      next_free: 'NEXT FREE',
-      free_case: 'Free case',
-      opens_in: 'Opens in:',
-      claim_free: 'Claim free case',
-      week_wheel: 'Weekly wheel',
-      week_wheel_desc: 'Top up 100 X before Monday',
+      help_body: '<p style="margin-top:0;">1. Pick <b>1 item</b> from inventory or a bet from balance.</p><p>2. Pick a <b>target</b> on the right. Target <b>cannot be cheaper</b> than bet.</p><p>3. Chance = <b>bet / target × (1 − 8% fee)</b>. Garama has extra reduced chance. Ring fills bottom-up.</p><p>4. Press <b>UPGRADE</b>. Golden pointer stops randomly.</p>',
+      free_title: 'Free', next_free: 'NEXT FREE', free_case: 'Free case', opens_in: 'Opens in:',
+      claim_free: 'Claim free case', week_wheel: 'Weekly wheel', week_wheel_desc: 'Top up 100 X before Monday',
       spin_demo: 'Spin demo wheel (+5 X)',
-
-      profile_title: 'Profile',
-      balance: 'Balance',
-      withdraw: 'Withdraw',
-      topup: 'Top up',
-      best_drop: 'BEST DROP',
-      stat_cases: 'cases opened',
-      stat_upgrades: 'upgrades',
-      stat_items: 'items in inventory',
-      stat_withdrawn: 'withdrawn',
-      inv_tab2: 'Inventory',
-      hist_tab: 'History',
-      hist_empty: 'History is empty',
-      inv_empty: 'Inventory is empty',
-      sell: 'Sell',
-      price_label: 'Price: {n} X',
-      case_name_count: 'Noob Case ×{n}',
-
-      settings_title: 'Settings',
-      neon_color: 'Neon color',
-      bg_color: 'Background',
-      language: 'Language',
-      reset: 'Reset settings',
-      custom: 'Custom color',
-
-      result_title: 'Result',
-      case_open_title: 'Opening Noob Case',
-      spinning: 'Spinning…',
-      opening_i: 'Opening {i} of {n}…',
-      dropped: 'DROPPED',
-      again_btn: 'Open again ×{n} for {m} X',
-      take_btn: 'Take',
-
-      win_title: 'Upgrade succeeded!',
-      lose_title: 'No luck',
-      win_text: 'Item added to inventory',
-      lose_text: 'Item burned',
-      chance_was: 'Chance was {n}%',
-      ok_btn: 'Got it',
-
-      toast_no_x: 'Not enough X (need {n} X)',
-      toast_no_x_short: 'Not enough X',
-      toast_free_not_ready: 'Free case is not ready yet',
-      toast_free_added: 'Free Noob Case added to inventory',
-      toast_demo_topup: '+50 X (demo)',
-      toast_wheel: '+5 X to balance',
-      toast_sold: 'Sold: +{n} X',
-      toast_target_low: 'Target cannot be cheaper than bet',
-      toast_no_cases: 'Need {n} case(s) in inventory',
-      toast_min_withdraw: 'Minimum {n} X to withdraw',
-      toast_withdraw: 'Withdrawn {n} X (demo)',
-      toast_pick_first: 'Pick an item or bet first',
-      toast_inv_empty: 'Inventory is empty — open a case',
-      toast_item_not_found: 'Item not found',
-
-      hist_open_inv: 'Opened {n} Noob Case from inventory',
-      hist_open_buy: 'Bought and opened {n} Noob Case for {m} X',
+      profile_title: 'Profile', balance: 'Balance', withdraw: 'Withdraw', topup: 'Top up', best_drop: 'BEST DROP',
+      stat_cases: 'cases opened', stat_upgrades: 'upgrades', stat_items: 'items in inventory', stat_withdrawn: 'withdrawn',
+      inv_tab2: 'Inventory', hist_tab: 'History', hist_empty: 'History is empty', inv_empty: 'Inventory is empty',
+      sell: 'Sell', price_label: 'Price: {n} X', case_name_count: '{name} ×{n}',
+      settings_title: 'Settings', neon_color: 'Neon color', bg_color: 'Background', language: 'Language',
+      reset: 'Reset settings', custom: 'Custom color',
+      result_title: 'Result', case_open_title: 'Opening case',
+      spinning: 'Spinning…', opening_i: 'Opening {i} of {n}…',
+      again_btn: 'Open again ×{n} for {m} X', take_btn: 'Take',
+      win_title: 'Upgrade succeeded!', lose_title: 'No luck',
+      win_text: 'Item added to inventory', lose_text: 'Item burned',
+      chance_was: 'Chance was {n}%', ok_btn: 'Got it',
+      toast_no_x: 'Not enough X (need {n} X)', toast_no_x_short: 'Not enough X',
+      toast_free_not_ready: 'Free case is not ready yet', toast_free_added: 'Free Noob Case added to inventory',
+      toast_demo_topup: '+50 X (demo)', toast_wheel: '+5 X to balance',
+      toast_sold: 'Sold: +{n} X', toast_target_low: 'Target cannot be cheaper than bet',
+      toast_no_cases: 'Need {n} case(s) in inventory', toast_min_withdraw: 'Minimum {n} X to withdraw',
+      toast_withdraw: 'Withdrawn {n} X (demo)', toast_pick_first: 'Pick an item or bet first',
+      toast_inv_empty: 'Inventory is empty — open a case', toast_item_not_found: 'Item not found',
+      hist_open_inv: 'Opened {n} {name} from inventory',
+      hist_open_buy: 'Bought and opened {n} {name} for {m} X',
       hist_case_item: 'Case: got {name} ({p} X)',
       hist_win_coins: 'Upgrade WIN: +{n} X (chance {c}%)',
       hist_win_item: 'Upgrade WIN (chance {c}%): got {name} ({p} X)',
@@ -2126,72 +2044,147 @@
   }
 
   // =======================
-  // GAME DATA
+  // GAME DATA — 25 БРЕЙНРОТОВ + МОНЕТЫ
   // =======================
   const ITEM_DEFS = {
+    // Монеты
     coins_2: { id: 'coins_2', name: '2 X', price: 2, asset: 'coin', kind: 'coins', amount: 2 },
     coins_5: { id: 'coins_5', name: '5 X', price: 5, asset: 'coin', kind: 'coins', amount: 5 },
+    coins_7: { id: 'coins_7', name: '7 X', price: 7, asset: 'coin', kind: 'coins', amount: 7 },
+    coins_10: { id: 'coins_10', name: '10 X', price: 10, asset: 'coin', kind: 'coins', amount: 10 },
+    coins_25: { id: 'coins_25', name: '25 X', price: 25, asset: 'coin', kind: 'coins', amount: 25 },
+    coins_50: { id: 'coins_50', name: '50 X', price: 50, asset: 'coin', kind: 'coins', amount: 50 },
+    coins_100: { id: 'coins_100', name: '100 X', price: 100, asset: 'coin', kind: 'coins', amount: 100 },
+    coins_250: { id: 'coins_250', name: '250 X', price: 250, asset: 'coin', kind: 'coins', amount: 250 },
+
+    // Брейнроты (25)
+    spinny_hammy: { id: 'spinny_hammy', name: 'Spinny Hammy', price: 6, asset: 'spinny_hammy', kind: 'item' },
     p67: { id: 'p67', name: '67', price: 7, asset: 'p67', kind: 'item' },
+    peschito: { id: 'peschito', name: 'Peschito Machito', price: 7, asset: 'peschito', kind: 'item' },
+    tang: { id: 'tang', name: 'Tang', price: 8, asset: 'tang', kind: 'item' },
     lagrande: { id: 'lagrande', name: 'Lagrande', price: 10, asset: 'lagrande', kind: 'item' },
-    garama: { id: 'garama', name: 'Garama', price: 50, asset: 'garama', kind: 'item' }
+    tictac: { id: 'tictac', name: 'Tictac Sahur', price: 12, asset: 'tictac', kind: 'item' },
+    los_combinas: { id: 'los_combinas', name: 'Los Combinas', price: 14, asset: 'los_combinas', kind: 'item' },
+    money_puggy: { id: 'money_puggy', name: 'Money Money Puggy', price: 14, asset: 'money_puggy', kind: 'item' },
+    nuclearo: { id: 'nuclearo', name: 'Nuclearo Dinossauro', price: 15, asset: 'nuclearo', kind: 'item' },
+    ketupat: { id: 'ketupat', name: 'Ketupat', price: 28, asset: 'ketupat', kind: 'item' },
+    orcaledon: { id: 'orcaledon', name: 'Orcaledon', price: 28, asset: 'orcaledon', kind: 'item' },
+    lavadorito: { id: 'lavadorito', name: 'Lavadorito Spinito', price: 31, asset: 'lavadorito', kind: 'item' },
+    ketchuru: { id: 'ketchuru', name: 'Ketchuru', price: 49, asset: 'ketchuru', kind: 'item' },
+    garama: { id: 'garama', name: 'Garama', price: 50, asset: 'garama', kind: 'item' },
+    cash_or_card: { id: 'cash_or_card', name: 'Cash or Card', price: 62, asset: 'cash_or_card', kind: 'item' },
+    pizza_ranch: { id: 'pizza_ranch', name: 'Pizza and Ranch', price: 80, asset: 'pizza_ranch', kind: 'item' },
+    burguro: { id: 'burguro', name: 'Burguro And Fryuro', price: 103, asset: 'burguro', kind: 'item' },
+    tralaledon: { id: 'tralaledon', name: 'Tralaledon', price: 116, asset: 'tralaledon', kind: 'item' },
+    capitano_moby: { id: 'capitano_moby', name: 'Capitano Moby', price: 125, asset: 'capitano_moby', kind: 'item' },
+    pretzo_robo: { id: 'pretzo_robo', name: 'Pretzo Robo', price: 180, asset: 'pretzo_robo', kind: 'item' },
+    fragola: { id: 'fragola', name: 'Fragola La La', price: 201, asset: 'fragola', kind: 'item' },
+    cerberus: { id: 'cerberus', name: 'Cerberus', price: 215, asset: 'cerberus', kind: 'item' },
+    hydra: { id: 'hydra', name: 'Hydra Serpent', price: 327, asset: 'hydra', kind: 'item' },
+    dragon_cannelloni: { id: 'dragon_cannelloni', name: 'Dragon Cannelloni', price: 1071, asset: 'dragon_cannelloni', kind: 'item' },
+    dragon_aquanini: { id: 'dragon_aquanini', name: 'Dragon Aquanini', price: 4699, asset: 'dragon_aquanini', kind: 'item' }
   };
 
-  const TARGETS = [
-    ITEM_DEFS.coins_2,
-    ITEM_DEFS.coins_5,
-    ITEM_DEFS.p67,
-    ITEM_DEFS.lagrande,
-    ITEM_DEFS.garama
-  ];
+  const BRAINROT_IDS = Object.keys(ITEM_DEFS).filter(k => ITEM_DEFS[k].kind === 'item');
 
-  const CASE_PRICE = 10;
+  const TARGETS = BRAINROT_IDS.map(id => ITEM_DEFS[id]);
 
-  const DROP_TABLE = [
-    { itemId: 'coins_2', weight: 35 },
-    { itemId: 'coins_5', weight: 30 },
-    { itemId: 'p67', weight: 20 },
-    { itemId: 'lagrande', weight: 11 },
-    { itemId: 'garama', weight: 1 }
-  ];
+  // =======================
+  // 4 КЕЙСА И ИХ ДРОПЫ
+  // =======================
+  const CASES = {
+    noob: {
+      id: 'noob', name: 'Noob Case', price: 10, asset: 'noob_case',
+      drops: [
+        { itemId: 'spinny_hammy', weight: 24 },
+        { itemId: 'p67', weight: 20 },
+        { itemId: 'lagrande', weight: 16 },
+        { itemId: 'coins_2', weight: 12 },
+        { itemId: 'coins_5', weight: 9 },
+        { itemId: 'ketupat', weight: 6 },
+        { itemId: 'lavadorito', weight: 4 },
+        { itemId: 'ketchuru', weight: 2.5 },
+        { itemId: 'garama', weight: 1.2 },
+        { itemId: 'burguro', weight: 0.7 },
+        { itemId: 'capitano_moby', weight: 0.3 }
+      ]
+    },
+    baf: {
+      id: 'baf', name: 'BAF Case', price: 70, asset: 'baf_case',
+      drops: [
+        { itemId: 'spinny_hammy', weight: 20 },
+        { itemId: 'peschito', weight: 18 },
+        { itemId: 'tang', weight: 16 },
+        { itemId: 'lagrande', weight: 14 },
+        { itemId: 'coins_5', weight: 8 },
+        { itemId: 'coins_7', weight: 6 },
+        { itemId: 'coins_10', weight: 5 },
+        { itemId: 'orcaledon', weight: 6 },
+        { itemId: 'cash_or_card', weight: 3.5 },
+        { itemId: 'pretzo_robo', weight: 1.8 },
+        { itemId: 'fragola', weight: 0.8 }
+      ]
+    },
+    dragon: {
+      id: 'dragon', name: 'Dragon Case', price: 500, asset: 'dragon_case',
+      drops: [
+        { itemId: 'tictac', weight: 20 },
+        { itemId: 'los_combinas', weight: 18 },
+        { itemId: 'money_puggy', weight: 16 },
+        { itemId: 'nuclearo', weight: 14 },
+        { itemId: 'coins_10', weight: 8 },
+        { itemId: 'coins_25', weight: 6 },
+        { itemId: 'coins_50', weight: 4 },
+        { itemId: 'pizza_ranch', weight: 7 },
+        { itemId: 'burguro', weight: 4 },
+        { itemId: 'cerberus', weight: 2 },
+        { itemId: 'dragon_cannelloni', weight: 0.5 }
+      ]
+    },
+    aqua: {
+      id: 'aqua', name: 'Aqua Case', price: 785, asset: 'aqua_case',
+      drops: [
+        { itemId: 'ketupat', weight: 18 },
+        { itemId: 'orcaledon', weight: 16 },
+        { itemId: 'ketchuru', weight: 15 },
+        { itemId: 'garama', weight: 12 },
+        { itemId: 'coins_50', weight: 8 },
+        { itemId: 'coins_100', weight: 6 },
+        { itemId: 'coins_250', weight: 4 },
+        { itemId: 'tralaledon', weight: 8 },
+        { itemId: 'capitano_moby', weight: 5 },
+        { itemId: 'hydra', weight: 2.5 },
+        { itemId: 'dragon_aquanini', weight: 0.2 }
+      ]
+    }
+  };
 
   const HOUSE_EDGE = 0.08;
   const MIN_WITHDRAW = 50;
 
+  // =======================
+  // STATE
+  // =======================
   const DEFAULT_STATE = {
-    balance: 60,
-    cases: 1,
+    balance: 100,
+    caseInventory: { noob: 1, baf: 0, dragon: 0, aqua: 0 },
     inventory: [
       { uid: 'u1', itemId: 'p67' },
       { uid: 'u2', itemId: 'lagrande' }
     ],
     history: [],
-    stats: {
-      casesOpened: 0,
-      upgrades: 0,
-      withdrawn: 0
-    },
+    stats: { casesOpened: 0, upgrades: 0, withdrawn: 0 },
     bestDrop: null,
     freeReadyAt: Date.now() + 3 * 3600 * 1000 + 47 * 60 * 1000
   };
 
   let state = loadState();
-
-  let upgradeUI = {
-    leftTab: 'inventory',
-    leftItem: null,
-    target: null,
-    fast: false,
-    busy: false
-  };
-
-  let caseDetail = {
-    mult: 1,
-    fast: false
-  };
+  let upgradeUI = { leftTab: 'inventory', leftItem: null, target: null, fast: false, busy: false };
+  let caseDetail = { caseId: 'noob', mult: 1, fast: false };
 
   function loadState() {
     try {
-      const raw = localStorage.getItem('brainx_state_v1');
+      const raw = localStorage.getItem('brainx_state_v2');
       if (!raw) return structuredClone(DEFAULT_STATE);
       const parsed = JSON.parse(raw);
       return { ...structuredClone(DEFAULT_STATE), ...parsed };
@@ -2201,7 +2194,7 @@
   }
 
   function saveState() {
-    localStorage.setItem('brainx_state_v1', JSON.stringify(state));
+    localStorage.setItem('brainx_state_v2', JSON.stringify(state));
   }
 
   // =======================
@@ -2229,15 +2222,6 @@
   }
 
   // =======================
-  // INIT STATIC IMAGES
-  // =======================
-  ['brand-coin', 'header-coin', 'case-price-coin', 'profile-coin'].forEach(id => {
-    setImg(document.getElementById(id), 'coin');
-  });
-  setImg(document.getElementById('case-hero-img'), 'noobCase');
-  setImg(document.getElementById('case-detail-img'), 'noobCase');
-
-  // =======================
   // NAVIGATION
   // =======================
   function setView(viewId, navTab) {
@@ -2255,141 +2239,151 @@
   });
 
   // =======================
-  // RENDER GLOBAL
+  // CASES LIST
   // =======================
-  function renderGlobal() {
-    document.getElementById('balance-text').textContent = state.balance;
-    document.getElementById('profile-balance').textContent = state.balance;
+  function renderCasesList() {
+    const box = document.getElementById('cases-list');
+    box.innerHTML = Object.values(CASES).map(c => {
+      const best = getBestDropForCase(c.id);
+      return `
+        <div class="card" data-case-card="${c.id}">
+          <div class="case-hero" data-case-open="${c.id}">
+            <img class="case-hero-img" data-asset="${c.asset}" alt="${c.name}" />
+            <div class="case-info">
+              <h3>${c.name}</h3>
+              <p>${t('case_desc')}</p>
+              <div class="price-tag">
+                <img class="coin-ico" data-coin="1" alt="X" />
+                <span>${c.price} X</span>
+              </div>
+              <div>
+                <button class="btn btn-green" data-case-open-btn="${c.id}">${t('open_btn')}</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
 
-    if (tg?.initDataUnsafe?.user) {
-      const u = tg.initDataUnsafe.user;
-      const name = u.username ? '@' + u.username : (u.first_name || 'Player');
-      document.getElementById('user-name').textContent = name;
-      document.getElementById('avatar-letter').textContent = (u.first_name || 'P')[0].toUpperCase();
-      document.getElementById('user-id').textContent = 'BX' + u.id;
+    box.querySelectorAll('img[data-asset]').forEach(img => {
+      setImg(img, img.dataset.asset);
+    });
+    hydrateCoins(box);
+
+    box.querySelectorAll('[data-case-open], [data-case-open-btn]').forEach(el => {
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const id = el.dataset.caseOpen || el.dataset.caseOpenBtn;
+        openCaseDetail(id);
+      });
+    });
+  }
+
+  function getBestDropForCase(caseId) {
+    const c = CASES[caseId];
+    if (!c) return null;
+    let bestRow = c.drops[0];
+    for (const row of c.drops) {
+      const def = ITEM_DEFS[row.itemId];
+      const bestDef = ITEM_DEFS[bestRow.itemId];
+      if (def && bestDef && def.price > bestDef.price) bestRow = row;
     }
-
-    document.getElementById('stat-cases').textContent = state.stats.casesOpened;
-    document.getElementById('stat-upgrades').textContent = state.stats.upgrades;
-    document.getElementById('stat-items').textContent = state.inventory.length + state.cases;
-    document.getElementById('stat-withdrawn').textContent = state.stats.withdrawn + ' X';
-
-    const bestCard = document.getElementById('best-drop-card');
-    if (state.bestDrop) {
-      const def = ITEM_DEFS[state.bestDrop.itemId];
-      bestCard.style.display = 'block';
-      setImg(document.getElementById('best-drop-img'), def.asset);
-      document.getElementById('best-drop-name').textContent = def.name;
-      document.getElementById('best-drop-price').textContent = def.price + ' X';
-    } else {
-      bestCard.style.display = 'none';
-    }
-
-    renderInventory();
-    renderHistory();
-    renderCaseDetail();
+    const totalW = c.drops.reduce((s, d) => s + d.weight, 0);
+    const def = ITEM_DEFS[bestRow.itemId];
+    return {
+      def,
+      weight: bestRow.weight,
+      totalW,
+      chancePct: totalW > 0 ? (bestRow.weight / totalW) * 100 : 0
+    };
   }
-
-  function rarityOf(def) {
-    if (def.price >= 50) return '#fbbf24';
-    if (def.price >= 10) return '#a78bfa';
-    if (def.price >= 5) return '#38bdf8';
-    return '#94a3b8';
-  }
-
-  // =======================
-  // MODAL HELPERS
-  // =======================
-  function setModalHTML(title, bodyHtml) {
-    const content = document.getElementById('modal-content');
-    content.innerHTML = `
-      <div class="modal-head">
-        <span>${title}</span>
-        <button class="close-btn" id="modal-close-x">×</button>
-      </div>
-      ${bodyHtml}
-    `;
-    content.scrollTop = 0;
-    hydrateImgs(content);
-    const closeBtn = document.getElementById('modal-close-x');
-    if (closeBtn) closeBtn.addEventListener('click', closeModal);
-    return content;
-  }
-
-  function openModalCentered(title, bodyHtml) {
-    const backdrop = document.getElementById('modal-backdrop');
-    setModalHTML(title, bodyHtml);
-    backdrop.classList.add('open');
-  }
-
-  function closeModal() {
-    document.getElementById('modal-backdrop').classList.remove('open');
-  }
-
-  document.getElementById('modal-backdrop').addEventListener('click', e => {
-    if (e.target.id === 'modal-backdrop') closeModal();
-  });
 
   // =======================
   // CASE DETAIL
   // =======================
-  function openCaseDetail() {
+  function openCaseDetail(caseId) {
+    caseDetail.caseId = caseId;
+    caseDetail.mult = 1;
     setView('view-case-detail', 'cases');
     renderCaseDetail();
   }
-
-  document.getElementById('case-hero-click').addEventListener('click', openCaseDetail);
-  document.getElementById('btn-open-case').addEventListener('click', (e) => {
-    e.stopPropagation();
-    openCaseDetail();
-  });
 
   document.getElementById('btn-case-back').addEventListener('click', () => {
     setView('view-cases', 'cases');
   });
 
-  function initCaseDropGrid() {
+  function renderCaseDetail() {
+    const c = CASES[caseDetail.caseId] || CASES.noob;
+
+    document.getElementById('case-detail-top-title').textContent = c.name;
+    document.getElementById('case-detail-name').textContent = c.name;
+
+    const heroImg = document.getElementById('case-detail-img');
+    setImg(heroImg, c.asset);
+
+    // Мультипликаторы
+    document.querySelectorAll('#case-mults .case-mult').forEach(btn => {
+      const m = Number(btn.dataset.mult);
+      btn.classList.toggle('active', m === caseDetail.mult);
+      const priceSpan = btn.querySelector('.mult-price span');
+      if (priceSpan) priceSpan.textContent = (c.price * m) + ' X';
+    });
+    hydrateCoins(document.getElementById('case-mults'));
+
+    const cost = c.price * caseDetail.mult;
+    const mainBtn = document.getElementById('btn-case-open-main');
+    mainBtn.textContent = t('open_for', { n: cost });
+    mainBtn.disabled = state.balance < cost;
+
+    const invCount = state.caseInventory[c.id] || 0;
+    const invBtn = document.getElementById('btn-case-open-inv');
+    invBtn.textContent = t('open_inv', { n: invCount });
+    invBtn.disabled = invCount < caseDetail.mult;
+
+    const fastBtn = document.getElementById('case-fast-btn');
+    fastBtn.classList.toggle('active', caseDetail.fast);
+
+    // BEST DROP — ИСПРАВЛЕНО: динамически для каждого кейса
+    const best = getBestDropForCase(c.id);
+    const bestImg = document.getElementById('best-drop-img-detail');
+    const bestName = document.getElementById('best-drop-name-detail');
+    const bestPrice = document.getElementById('best-drop-price-detail');
+    const bestChance = document.getElementById('best-drop-chance');
+
+    if (best && best.def) {
+      setImg(bestImg, best.def.asset);
+      bestImg.style.display = 'block';
+      bestName.textContent = best.def.name;
+      const pct = best.chancePct.toFixed(1).replace('.', lang === 'ru' ? ',' : '.');
+      bestPrice.innerHTML = `<img class="coin-ico" data-coin="1" alt="X" /> <span>${best.def.price} X</span>`;
+      hydrateCoins(bestPrice);
+      bestChance.textContent = t('best_chance', { p: pct });
+    } else {
+      bestImg.style.display = 'none';
+      bestName.textContent = '—';
+      bestPrice.textContent = '—';
+      bestChance.textContent = '—';
+    }
+
+    // Drops grid
     const grid = document.getElementById('case-drop-grid');
-    grid.innerHTML = DROP_TABLE.map(row => {
+    grid.innerHTML = c.drops.map(row => {
       const def = ITEM_DEFS[row.itemId];
       const rar = rarityOf(def);
       return `
         <div class="case-drop-card" style="--rar:${rar}">
           <div class="rar-cube" style="background:${rar};box-shadow:0 0 10px ${rar}"></div>
-          <img data-asset="${def.asset}" alt="" />
+          <img data-asset="${def.asset}" alt="${def.name}" />
           <div class="cd-name">${def.name}</div>
-          <div class="cd-price"><img data-asset="coin" alt="" /> ${def.price} X</div>
+          <div class="cd-price"><img data-coin="1" alt="X" /> ${def.price} X</div>
         </div>
       `;
     }).join('');
-    hydrateImgs(grid);
-  }
 
-  function renderCaseDetail() {
-    document.querySelectorAll('#case-mults .case-mult').forEach(btn => {
-      const m = Number(btn.dataset.mult);
-      btn.classList.toggle('active', m === caseDetail.mult);
-      const priceSpan = btn.querySelector('.mult-price span');
-      if (priceSpan) priceSpan.textContent = (CASE_PRICE * m) + ' X';
+    grid.querySelectorAll('img[data-asset]').forEach(img => {
+      setImg(img, img.dataset.asset);
     });
-
-    const cost = CASE_PRICE * caseDetail.mult;
-    const mainBtn = document.getElementById('btn-case-open-main');
-    mainBtn.textContent = t('open_for', { n: cost });
-    mainBtn.disabled = state.balance < cost;
-
-    const invBtn = document.getElementById('btn-case-open-inv');
-    invBtn.textContent = t('open_inv', { n: state.cases });
-    invBtn.disabled = state.cases < caseDetail.mult;
-
-    const fastBtn = document.getElementById('case-fast-btn');
-    fastBtn.classList.toggle('active', caseDetail.fast);
-
-    const totalW = DROP_TABLE.reduce((s, d) => s + d.weight, 0);
-    const garamaW = DROP_TABLE.find(d => d.itemId === 'garama')?.weight || 0;
-    const pct = ((garamaW / totalW) * 100).toFixed(1).replace('.', lang === 'ru' ? ',' : '.');
-    const chanceEl = document.getElementById('best-drop-chance');
-    if (chanceEl) chanceEl.textContent = t('best_chance', { p: pct });
+    hydrateCoins(grid);
   }
 
   document.querySelectorAll('#case-mults .case-mult').forEach(btn => {
@@ -2407,38 +2401,52 @@
   });
 
   document.getElementById('btn-case-open-main').addEventListener('click', () => {
-    openCasesFromDetail(caseDetail.mult, false);
+    openCasesFromCase(caseDetail.caseId, caseDetail.mult, false);
   });
 
   document.getElementById('btn-case-open-inv').addEventListener('click', () => {
-    openCasesFromDetail(caseDetail.mult, true);
+    openCasesFromCase(caseDetail.caseId, caseDetail.mult, true);
   });
 
   document.getElementById('best-drop-case-click').addEventListener('click', () => {
-    openCasesFromDetail(caseDetail.mult, false);
+    openCasesFromCase(caseDetail.caseId, caseDetail.mult, false);
   });
 
-  function pickWeightedDrop() {
-    const total = DROP_TABLE.reduce((s, d) => s + d.weight, 0);
+  function rarityOf(def) {
+    if (def.price >= 1000) return '#f43f5e';
+    if (def.price >= 200) return '#fbbf24';
+    if (def.price >= 80) return '#a78bfa';
+    if (def.price >= 28) return '#38bdf8';
+    return '#94a3b8';
+  }
+
+  // =======================
+  // CASE OPENING & ROULETTE
+  // =======================
+  function pickWeightedDrop(caseId) {
+    const c = CASES[caseId];
+    const total = c.drops.reduce((s, d) => s + d.weight, 0);
     let r = Math.random() * total;
-    for (const row of DROP_TABLE) {
+    for (const row of c.drops) {
       r -= row.weight;
       if (r <= 0) return row.itemId;
     }
-    return DROP_TABLE[0].itemId;
+    return c.drops[0].itemId;
   }
 
-  function openCasesFromDetail(count, fromInventory) {
-    const cost = CASE_PRICE * count;
+  function openCasesFromCase(caseId, count, fromInventory) {
+    const c = CASES[caseId];
+    const cost = c.price * count;
 
     if (fromInventory) {
-      if (state.cases < count) {
+      const have = state.caseInventory[caseId] || 0;
+      if (have < count) {
         toast(t('toast_no_cases', { n: count }));
         haptic('error');
         return;
       }
-      state.cases -= count;
-      addHistory(t('hist_open_inv', { n: count }));
+      state.caseInventory[caseId] = have - count;
+      addHistory(t('hist_open_inv', { n: count, name: c.name }));
     } else {
       if (state.balance < cost) {
         toast(t('toast_no_x', { n: cost }));
@@ -2446,12 +2454,12 @@
         return;
       }
       state.balance -= cost;
-      addHistory(t('hist_open_buy', { n: count, m: cost }));
+      addHistory(t('hist_open_buy', { n: count, name: c.name, m: cost }));
     }
 
     const results = [];
     for (let i = 0; i < count; i++) {
-      const wonId = pickWeightedDrop();
+      const wonId = pickWeightedDrop(caseId);
       const def = grantItem(wonId);
       addHistory(t('hist_case_item', { name: def.name, p: def.price }));
       updateBestDrop(wonId);
@@ -2462,10 +2470,11 @@
     saveState();
     renderGlobal();
     haptic('success');
-    runCaseRouletteSequence(results);
+    runCaseRouletteSequence(caseId, results);
   }
 
-  async function runCaseRouletteSequence(results) {
+  async function runCaseRouletteSequence(caseId, results) {
+    const c = CASES[caseId];
     const fast = caseDetail.fast;
     const dur = fast ? 900 : 1800;
 
@@ -2493,7 +2502,7 @@
       track.innerHTML = '';
       const strip = [];
       for (let j = 0; j < 28; j++) {
-        strip.push(DROP_TABLE[Math.floor(Math.random() * DROP_TABLE.length)].itemId);
+        strip.push(c.drops[Math.floor(Math.random() * c.drops.length)].itemId);
       }
       const winIndex = 21;
       strip[winIndex] = results[i];
@@ -2527,16 +2536,17 @@
       await new Promise(r => setTimeout(r, dur + 70));
     }
 
-    showCaseResults(results);
+    showCaseResults(caseId, results);
   }
 
-  function showCaseResults(results) {
+  function showCaseResults(caseId, results) {
+    const c = CASES[caseId];
     const cards = results.map((id, i) => {
       const def = ITEM_DEFS[id];
       const rar = rarityOf(def);
       return `
         <div class="res-card" style="--rar:${rar};animation-delay:${i * 90}ms">
-          <img data-asset="${def.asset}" alt="" />
+          <img data-asset="${def.asset}" alt="${def.name}" />
           <div style="font-weight:800;font-size:12px;">${def.name}</div>
           <div style="font-size:11px;font-weight:800;color:var(--cyan);">${def.price} X</div>
         </div>
@@ -2544,7 +2554,7 @@
     }).join('');
 
     const count = results.length;
-    const cost = CASE_PRICE * count;
+    const cost = c.price * count;
     const canAgain = state.balance >= cost;
 
     openModalCentered(t('result_title'), `
@@ -2557,6 +2567,10 @@
       </div>
     `);
 
+    document.querySelectorAll('#modal-content .res-card img').forEach(img => {
+      setImg(img, img.dataset.asset);
+    });
+
     const againBtn = document.getElementById('res-again');
     const doneBtn = document.getElementById('res-done');
 
@@ -2566,7 +2580,7 @@
         haptic('error');
         return;
       }
-      openCasesFromDetail(count, false);
+      openCasesFromCase(caseId, count, false);
     });
 
     if (doneBtn) doneBtn.addEventListener('click', closeModal);
@@ -2587,6 +2601,7 @@
 
   function updateBestDrop(itemId) {
     const def = ITEM_DEFS[itemId];
+    if (!def || def.kind === 'coins') return;
     if (!state.bestDrop || def.price > ITEM_DEFS[state.bestDrop.itemId].price) {
       state.bestDrop = { itemId };
     }
@@ -2671,11 +2686,9 @@
     if (r < l) return 0;
 
     let raw = (l / r) * 100 * (1 - HOUSE_EDGE);
-
     if (upgradeUI.target?.kind === 'item' && upgradeUI.target.itemId === 'garama') {
       raw *= 0.45;
     }
-
     return Math.max(1, Math.min(92, Math.round(raw * 10) / 10));
   }
 
@@ -2700,7 +2713,6 @@
         `;
       }
     } else {
-      // Balance tab: slider
       const bal = state.balance;
       const maxBet = Math.max(1, bal);
       let cur = upgradeUI.leftItem?.source === 'balance' ? upgradeUI.leftItem.amount : Math.min(10, maxBet);
@@ -2806,7 +2818,7 @@
       const def = ITEM_DEFS[inv.itemId];
       return `
         <div class="picker-item" data-uid="${inv.uid}">
-          <img data-asset="${def.asset}" alt="" />
+          <img data-asset="${def.asset}" alt="${def.name}" />
           <div style="font-weight:800;font-size:13px;">${def.name}</div>
           <div style="color:var(--cyan);font-size:12px;font-weight:700;">${def.price} X</div>
         </div>
@@ -2815,7 +2827,10 @@
 
     openModalCentered(t('pick_item_title'), `<div class="picker-grid">${gridHtml}</div>`);
 
-    document.querySelectorAll('#modal-content .picker-item').forEach(el => {
+    const content = document.getElementById('modal-content');
+    content.querySelectorAll('img[data-asset]').forEach(img => setImg(img, img.dataset.asset));
+
+    content.querySelectorAll('.picker-item').forEach(el => {
       el.addEventListener('click', () => {
         const uid = el.dataset.uid;
         const found = state.inventory.find(i => i.uid === uid);
@@ -2835,8 +2850,8 @@
       const isRare = def.id === 'garama';
       return `
         <div class="picker-item ${locked ? 'locked' : ''}" data-target-id="${def.id}" ${locked ? 'data-locked="1"' : ''}>
-          <img data-asset="${def.asset}" alt="" />
-          <div style="font-weight:800;font-size:13px;">${def.name}</div>
+          <img data-asset="${def.asset}" alt="${def.name}" />
+          <div style="font-weight:800;font-size:12px;">${def.name}</div>
           <div style="color:var(--cyan);font-size:12px;font-weight:700;">${def.price} X</div>
           ${locked ? `<div class="lock-tag">${t('below_bet')}</div>` : (isRare ? `<div class="rare-tag">${t('hard')}</div>` : '')}
         </div>
@@ -2845,7 +2860,10 @@
 
     openModalCentered(t('pick_target_title'), `<div class="picker-grid">${html}</div>`);
 
-    document.querySelectorAll('#modal-content .picker-item').forEach(el => {
+    const content = document.getElementById('modal-content');
+    content.querySelectorAll('img[data-asset]').forEach(img => setImg(img, img.dataset.asset));
+
+    content.querySelectorAll('.picker-item').forEach(el => {
       el.addEventListener('click', () => {
         if (el.dataset.locked) {
           toast(t('toast_target_low'));
@@ -2998,7 +3016,7 @@
       haptic('error');
       return;
     }
-    state.cases += 1;
+    state.caseInventory.noob = (state.caseInventory.noob || 0) + 1;
     state.freeReadyAt = Date.now() + 3 * 3600 * 1000;
     addHistory(t('hist_free'));
     saveState();
@@ -3025,6 +3043,7 @@
     document.getElementById('tab-inv-btn').className = 'btn btn-cyan';
     document.getElementById('tab-hist-btn').className = 'btn btn-ghost';
   });
+
   document.getElementById('tab-hist-btn').addEventListener('click', () => {
     document.getElementById('inventory-section').style.display = 'none';
     document.getElementById('history-section').style.display = 'block';
@@ -3036,23 +3055,26 @@
     const grid = document.getElementById('inventory-grid');
     grid.innerHTML = '';
 
-    if (state.cases > 0) {
-      const c = document.createElement('div');
-      c.className = 'inv-card';
-      c.innerHTML = `
-        <img id="inv-case-img" alt="" />
-        <div style="font-weight:800;font-size:13px;">${t('case_name_count', { n: state.cases })}</div>
-        <div style="font-size:11px;color:var(--muted);">${t('price_label', { n: CASE_PRICE })}</div>
-        <div class="inv-actions">
-          <button class="mini-btn green" id="inv-open-case">${t('open_btn')}</button>
-        </div>
-      `;
-      grid.appendChild(c);
-      setImg(document.getElementById('inv-case-img'), 'noobCase');
-      document.getElementById('inv-open-case').addEventListener('click', openCaseDetail);
-    }
+    Object.values(CASES).forEach(c => {
+      const count = state.caseInventory[c.id] || 0;
+      if (count > 0) {
+        const card = document.createElement('div');
+        card.className = 'inv-card';
+        card.innerHTML = `
+          <img data-asset="${c.asset}" alt="" />
+          <div style="font-weight:800;font-size:13px;">${t('case_name_count', { name: c.name, n: count })}</div>
+          <div style="font-size:11px;color:var(--muted);">${t('price_label', { n: c.price })}</div>
+          <div class="inv-actions">
+            <button class="mini-btn green" data-open-case="${c.id}">${t('open_btn')}</button>
+          </div>
+        `;
+        grid.appendChild(card);
+        setImg(card.querySelector('img'), c.asset);
+        card.querySelector('[data-open-case]').addEventListener('click', () => openCaseDetail(c.id));
+      }
+    });
 
-    if (state.inventory.length === 0 && state.cases === 0) {
+    if (state.inventory.length === 0 && Object.values(state.caseInventory).every(v => !v)) {
       grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:20px;">${t('inv_empty')}</div>`;
       return;
     }
@@ -3063,7 +3085,7 @@
       card.className = 'inv-card';
       card.innerHTML = `
         <img data-asset="${def.asset}" alt="" />
-        <div style="font-weight:800;font-size:13px;">${def.name}</div>
+        <div style="font-weight:800;font-size:12px;">${def.name}</div>
         <div style="font-size:12px;color:var(--cyan);font-weight:700;">${def.price} X</div>
         <div class="inv-actions">
           <button class="mini-btn green" data-sell="${inv.uid}">${t('sell')}</button>
@@ -3138,6 +3160,76 @@
   });
 
   // =======================
+  // GLOBAL RENDER
+  // =======================
+  function renderGlobal() {
+    document.getElementById('balance-text').textContent = state.balance;
+    document.getElementById('profile-balance').textContent = state.balance;
+
+    if (tg?.initDataUnsafe?.user) {
+      const u = tg.initDataUnsafe.user;
+      const name = u.username ? '@' + u.username : (u.first_name || 'Player');
+      document.getElementById('user-name').textContent = name;
+      document.getElementById('avatar-letter').textContent = (u.first_name || 'P')[0].toUpperCase();
+      document.getElementById('user-id').textContent = 'BX' + u.id;
+    }
+
+    document.getElementById('stat-cases').textContent = state.stats.casesOpened;
+    document.getElementById('stat-upgrades').textContent = state.stats.upgrades;
+    const totalCases = Object.values(state.caseInventory).reduce((a, b) => a + (b || 0), 0);
+    document.getElementById('stat-items').textContent = state.inventory.length + totalCases;
+    document.getElementById('stat-withdrawn').textContent = state.stats.withdrawn + ' X';
+
+    const bestCard = document.getElementById('best-drop-card');
+    if (state.bestDrop) {
+      const def = ITEM_DEFS[state.bestDrop.itemId];
+      bestCard.style.display = 'block';
+      setImg(document.getElementById('best-drop-img'), def.asset);
+      document.getElementById('best-drop-name').textContent = def.name;
+      document.getElementById('best-drop-price').textContent = def.price + ' X';
+    } else {
+      bestCard.style.display = 'none';
+    }
+
+    renderCasesList();
+    renderInventory();
+    renderHistory();
+    renderCaseDetail();
+  }
+
+  // =======================
+  // MODAL HELPERS
+  // =======================
+  function setModalHTML(title, bodyHtml) {
+    const content = document.getElementById('modal-content');
+    content.innerHTML = `
+      <div class="modal-head">
+        <span>${title}</span>
+        <button class="close-btn" id="modal-close-x">×</button>
+      </div>
+      ${bodyHtml}
+    `;
+    content.scrollTop = 0;
+    const closeBtn = document.getElementById('modal-close-x');
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    return content;
+  }
+
+  function openModalCentered(title, bodyHtml) {
+    const backdrop = document.getElementById('modal-backdrop');
+    setModalHTML(title, bodyHtml);
+    backdrop.classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('modal-backdrop').classList.remove('open');
+  }
+
+  document.getElementById('modal-backdrop').addEventListener('click', e => {
+    if (e.target.id === 'modal-backdrop') closeModal();
+  });
+
+  // =======================
   // SETTINGS
   // =======================
   function renderSwatches() {
@@ -3156,12 +3248,10 @@
         const c = sw.dataset.color;
         if (sw.dataset.kind === 'accent') {
           applyAccent(c);
-          const ap = document.getElementById('accent-picker');
-          if (ap) ap.value = c;
+          document.getElementById('accent-picker').value = c;
         } else {
           applyBg(c);
-          const bp = document.getElementById('bg-picker');
-          if (bp) bp.value = c;
+          document.getElementById('bg-picker').value = c;
         }
         haptic('light');
         refreshSettingsUI();
@@ -3183,10 +3273,8 @@
       b.classList.toggle('active', b.dataset.lang === lang);
     });
 
-    const ap = document.getElementById('accent-picker');
-    if (ap) ap.value = localStorage.getItem('brainx_accent') || DEFAULT_ACCENT;
-    const bp = document.getElementById('bg-picker');
-    if (bp) bp.value = localStorage.getItem('brainx_bg') || DEFAULT_BG;
+    document.getElementById('accent-picker').value = localStorage.getItem('brainx_accent') || DEFAULT_ACCENT;
+    document.getElementById('bg-picker').value = localStorage.getItem('brainx_bg') || DEFAULT_BG;
   }
 
   document.querySelectorAll('.lang-btn').forEach(b => {
@@ -3213,9 +3301,6 @@
     haptic('success');
   });
 
-  // =======================
-  // LANGUAGE
-  // =======================
   function applyLang(newLang) {
     lang = newLang === 'en' ? 'en' : 'ru';
     localStorage.setItem('brainx_lang', lang);
@@ -3225,7 +3310,6 @@
     });
 
     renderGlobal();
-    renderCaseDetail();
     updateUpgradeUI();
     refreshSettingsUI();
   }
@@ -3233,23 +3317,13 @@
   // =======================
   // BOOT
   // =======================
-  initCaseDropGrid();
+  hydrateCoins(document);
   renderSwatches();
-
   applyAccent(localStorage.getItem('brainx_accent') || DEFAULT_ACCENT);
   applyBg(localStorage.getItem('brainx_bg') || DEFAULT_BG);
   applyLang(localStorage.getItem('brainx_lang') || 'ru');
-
   updateRing(0);
   updateUpgradeUI();
 </script>
 </body>
 </html>
-<style>
-img[src*="67.png"],
-img[src*="lagrande.png"],
-img[src*="garama.png"],
-img[src*="coin.png"] {
-  mix-blend-mode: screen;
-}
-</style>
