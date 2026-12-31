@@ -197,6 +197,124 @@
       margin-bottom: 14px;
     }
 
+    /* LIVE FEED */
+    .live-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: rgba(7, 13, 24, 0.72);
+      border: 1px solid rgba(var(--cyan-rgb), 0.16);
+      font-size: 12px;
+    }
+
+    .live-user {
+      color: var(--cyan);
+      text-decoration: none;
+      font-weight: 700;
+      max-width: 110px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* WAGER PROGRESS BAR */
+    .wager-box {
+      background: rgba(7, 13, 24, 0.75);
+      border: 1px solid rgba(var(--cyan-rgb), 0.22);
+      border-radius: 14px;
+      padding: 12px;
+      margin: 10px 0 4px;
+    }
+
+    .wager-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .wager-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .wager-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--cyan), var(--green));
+      box-shadow: 0 0 12px rgba(var(--cyan-rgb), 0.7);
+      transition: width 0.35s ease;
+    }
+
+    .wager-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.35;
+    }
+
+    /* DEPOSIT METHOD CARDS */
+    .method-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .method-card {
+      background: rgba(14, 26, 44, 0.9);
+      border: 1px solid rgba(var(--cyan-rgb), 0.25);
+      border-radius: 14px;
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .method-card.active {
+      border-color: var(--cyan);
+      background: rgba(var(--cyan-rgb), 0.16);
+      box-shadow: 0 0 16px rgba(var(--cyan-rgb), 0.3);
+    }
+
+    .method-card .m-ico {
+      font-size: 26px;
+      margin-bottom: 4px;
+    }
+
+    .method-card .m-title {
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .method-card .m-sub {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .modal-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(var(--cyan-rgb), 0.35);
+      background: rgba(7, 13, 24, 0.9);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      outline: none;
+      margin-bottom: 10px;
+    }
+
     /* CASES LIST */
     .case-hero {
       display: flex;
@@ -442,7 +560,7 @@
       background: rgba(var(--cyan-rgb), 0.16);
     }
 
-    /* BEST DROP BLOCK — ИСПРАВЛЕН */
+    /* BEST DROP BLOCK */
     .best-drop-title {
       margin: 18px 0 8px;
       font-size: 12px;
@@ -1399,18 +1517,8 @@
 
     .toast.show { opacity: 1; }
 
-    /* ОБРАБОТКА ФОНОВ КАРТИНОК */
-    .img-dark-bg {
-      mix-blend-mode: screen;
-    }
-
-    .img-white-bg {
-      background: transparent;
-      border-radius: 0;
-      padding: 0;
-      object-fit: contain;
-      box-shadow: none;
-    }
+    .img-dark-bg { mix-blend-mode: screen; }
+    .img-white-bg { background: transparent; border-radius: 0; padding: 0; object-fit: contain; box-shadow: none; }
   </style>
 </head>
 <body>
@@ -1482,7 +1590,6 @@
       Открыть из инвентаря (0)
     </button>
 
-    <!-- BEST DROP — ИСПРАВЛЕНО -->
     <div class="best-drop-title" data-i18n="best_title">ЛУЧШЕЕ ЧТО МОЖЕТ ВЫПАСТЬ</div>
     <div class="best-drop-card" id="best-drop-case-click">
       <div class="best-glow"></div>
@@ -1629,6 +1736,18 @@
           <button class="btn btn-cyan" id="btn-topup-demo" data-i18n="topup">Пополнить</button>
         </div>
       </div>
+
+      <!-- WAGER (ОТЫГРЫШ) PROGRESS -->
+      <div class="wager-box" id="wager-box">
+        <div class="wager-head">
+          <span style="color:var(--cyan);">ОТЫГРЫШ ДЛЯ ВЫВОДА</span>
+          <span id="wager-text" style="color:var(--text);">0 / 500 X</span>
+        </div>
+        <div class="wager-track">
+          <div class="wager-fill" id="wager-fill" style="width:0%;"></div>
+        </div>
+        <div class="wager-sub" id="wager-sub">Получай предметы или монеты в кейсах и апгрейде, чтобы заполнить шкалу.</div>
+      </div>
     </div>
 
     <div class="card" id="best-drop-card" style="display:none;">
@@ -1742,6 +1861,16 @@
 
 <script>
   // =======================
+  // КОНФИГ ИНТЕГРАЦИИ С БОТОМ / СЕРВЕРОМ
+  // =======================
+  const API_BASE = ''; // например: 'https://your-backend.onrender.com' (пусто = локальный режим + sendData)
+  const MIN_DEPOSIT = 50;
+  const MIN_WITHDRAW = 50;
+  const DEFAULT_WAGER_TARGET = 500;
+  const MAX_WAGER_TARGET = 1500;
+  const HOUSE_EDGE = 0.08;
+
+  // =======================
   // ASSETS
   // =======================
   const ASSETS = {
@@ -1831,10 +1960,9 @@
     });
   }
 
-  // PRELOAD
   (function preloadAssets() {
     const loader = document.getElementById('app-loader');
-    const keys = Object.keys(ASSETS).slice(0, 12); // основные, чтобы не ждать 30 картинок
+    const keys = Object.keys(ASSETS).slice(0, 12);
     const promises = keys.map(key => new Promise(resolve => {
       const info = ASSETS[key];
       const img = new Image();
@@ -1891,10 +2019,14 @@
       chance_was: 'Шанс был {n}%', ok_btn: 'Понятно',
       toast_no_x: 'Недостаточно X (нужно {n} X)', toast_no_x_short: 'Недостаточно X',
       toast_free_not_ready: 'Бесплатный кейс ещё не готов', toast_free_added: 'Бесплатный Noob Case добавлен в инвентарь',
-      toast_demo_topup: '+50 X (демо)', toast_wheel: '+5 X на баланс',
+      toast_wheel: '+5 X на баланс',
       toast_sold: 'Продано: +{n} X', toast_target_low: 'Цель не может быть дешевле ставки',
       toast_no_cases: 'Нужно {n} кейс(ов) в инвентаре', toast_min_withdraw: 'Минимум {n} X для вывода',
-      toast_withdraw: 'Выведено {n} X (демо)', toast_pick_first: 'Сначала выбери предмет или ставку',
+      toast_min_deposit: 'Минимум {n} X для пополнения',
+      toast_wager_needed: 'Сначала выполни отыгрыш: {cur} / {target} X',
+      toast_withdraw_sent: 'Заявка на вывод отправлена',
+      toast_deposit_sent: 'Заявка на пополнение отправлена',
+      toast_pick_first: 'Сначала выбери предмет или ставку',
       toast_inv_empty: 'Инвентарь пуст — открой кейс', toast_item_not_found: 'Предмет не найден',
       hist_open_inv: 'Открыто {n} {name} из инвентаря',
       hist_open_buy: 'Куплено и открыто {n} {name} за {m} X',
@@ -1904,9 +2036,9 @@
       hist_lose: 'Апгрейд LOSE: ставка {n} X (шанс {c}%)',
       hist_sell: 'Продано {name} за {p} X',
       hist_free: 'Получен бесплатный Noob Case',
-      hist_demo_topup: 'Демо-пополнение: +50 X',
-      hist_topup: 'Пополнение: +50 X',
-      hist_withdraw: 'Вывод: {n} X',
+      hist_topup_req: 'Заявка на пополнение ({method}): {n} X',
+      hist_withdraw_req: 'Заявка на вывод: {n} X',
+      hist_withdraw_item: 'Заявка на вывод: {name} ({p} X)',
       hist_wheel: 'Демо-колесо: +5 X'
     },
     en: {
@@ -1944,10 +2076,14 @@
       chance_was: 'Chance was {n}%', ok_btn: 'Got it',
       toast_no_x: 'Not enough X (need {n} X)', toast_no_x_short: 'Not enough X',
       toast_free_not_ready: 'Free case is not ready yet', toast_free_added: 'Free Noob Case added to inventory',
-      toast_demo_topup: '+50 X (demo)', toast_wheel: '+5 X to balance',
+      toast_wheel: '+5 X to balance',
       toast_sold: 'Sold: +{n} X', toast_target_low: 'Target cannot be cheaper than bet',
       toast_no_cases: 'Need {n} case(s) in inventory', toast_min_withdraw: 'Minimum {n} X to withdraw',
-      toast_withdraw: 'Withdrawn {n} X (demo)', toast_pick_first: 'Pick an item or bet first',
+      toast_min_deposit: 'Minimum {n} X to deposit',
+      toast_wager_needed: 'Complete wager first: {cur} / {target} X',
+      toast_withdraw_sent: 'Withdraw request sent',
+      toast_deposit_sent: 'Deposit request sent',
+      toast_pick_first: 'Pick an item or bet first',
       toast_inv_empty: 'Inventory is empty — open a case', toast_item_not_found: 'Item not found',
       hist_open_inv: 'Opened {n} {name} from inventory',
       hist_open_buy: 'Bought and opened {n} {name} for {m} X',
@@ -1957,9 +2093,9 @@
       hist_lose: 'Upgrade LOSE: bet {n} X (chance {c}%)',
       hist_sell: 'Sold {name} for {p} X',
       hist_free: 'Got free Noob Case',
-      hist_demo_topup: 'Demo top-up: +50 X',
-      hist_topup: 'Top-up: +50 X',
-      hist_withdraw: 'Withdrawn: {n} X',
+      hist_topup_req: 'Deposit request ({method}): {n} X',
+      hist_withdraw_req: 'Withdraw request: {n} X',
+      hist_withdraw_item: 'Withdraw request: {name} ({p} X)',
       hist_wheel: 'Demo wheel: +5 X'
     }
   };
@@ -2034,10 +2170,9 @@
   }
 
   // =======================
-  // GAME DATA — 25 БРЕЙНРОТОВ + МОНЕТЫ
+  // GAME DATA
   // =======================
   const ITEM_DEFS = {
-    // Монеты
     coins_2: { id: 'coins_2', name: '2 X', price: 2, asset: 'coin', kind: 'coins', amount: 2 },
     coins_5: { id: 'coins_5', name: '5 X', price: 5, asset: 'coin', kind: 'coins', amount: 5 },
     coins_7: { id: 'coins_7', name: '7 X', price: 7, asset: 'coin', kind: 'coins', amount: 7 },
@@ -2047,7 +2182,6 @@
     coins_100: { id: 'coins_100', name: '100 X', price: 100, asset: 'coin', kind: 'coins', amount: 100 },
     coins_250: { id: 'coins_250', name: '250 X', price: 250, asset: 'coin', kind: 'coins', amount: 250 },
 
-    // Брейнроты (25)
     spinny_hammy: { id: 'spinny_hammy', name: 'Spinny Hammy', price: 6, asset: 'spinny_hammy', kind: 'item' },
     p67: { id: 'p67', name: '67', price: 7, asset: 'p67', kind: 'item' },
     peschito: { id: 'peschito', name: 'Peschito Machito', price: 7, asset: 'peschito', kind: 'item' },
@@ -2076,12 +2210,8 @@
   };
 
   const BRAINROT_IDS = Object.keys(ITEM_DEFS).filter(k => ITEM_DEFS[k].kind === 'item');
-
   const TARGETS = BRAINROT_IDS.map(id => ITEM_DEFS[id]);
 
-  // =======================
-  // 4 КЕЙСА И ИХ ДРОПЫ
-  // =======================
   const CASES = {
     noob: {
       id: 'noob', name: 'Noob Case', price: 10, asset: 'noob_case',
@@ -2149,14 +2279,13 @@
     }
   };
 
-  const HOUSE_EDGE = 0.08;
-  const MIN_WITHDRAW = 50;
-
   // =======================
   // STATE
   // =======================
   const DEFAULT_STATE = {
     balance: 100,
+    wagerDone: 0,
+    wagerTarget: DEFAULT_WAGER_TARGET,
     caseInventory: { noob: 1, baf: 0, dragon: 0, aqua: 0 },
     inventory: [
       { uid: 'u1', itemId: 'p67' },
@@ -2177,7 +2306,12 @@
       const raw = localStorage.getItem('brainx_state_v2');
       if (!raw) return structuredClone(DEFAULT_STATE);
       const parsed = JSON.parse(raw);
-      return { ...structuredClone(DEFAULT_STATE), ...parsed };
+      return {
+        ...structuredClone(DEFAULT_STATE),
+        ...parsed,
+        wagerDone: Number(parsed.wagerDone || 0),
+        wagerTarget: Math.min(MAX_WAGER_TARGET, Number(parsed.wagerTarget || DEFAULT_WAGER_TARGET))
+      };
     } catch {
       return structuredClone(DEFAULT_STATE);
     }
@@ -2187,11 +2321,26 @@
     localStorage.setItem('brainx_state_v2', JSON.stringify(state));
   }
 
+  function addWagerProgress(amount) {
+    const val = Math.max(0, Number(amount) || 0);
+    if (val <= 0) return;
+    state.wagerDone = Math.min(state.wagerTarget, state.wagerDone + val);
+  }
+
   // =======================
   // TELEGRAM & HAPTICS
   // =======================
   const tg = window.Telegram?.WebApp;
   if (tg) { tg.ready(); tg.expand(); }
+
+  function getTgUser() {
+    const u = tg?.initDataUnsafe?.user;
+    return u ? {
+      id: u.id,
+      username: u.username || '',
+      name: [u.first_name, u.last_name].filter(Boolean).join(' ') || 'Player'
+    } : { id: 0, username: '', name: 'Player' };
+  }
 
   function haptic(type = 'light') {
     try {
@@ -2208,9 +2357,8 @@
     el.textContent = msg;
     el.classList.add('show');
     clearTimeout(el._t);
-    el._t = setTimeout(() => el.classList.remove('show'), 2000);
+    el._t = setTimeout(() => el.classList.remove('show'), 2200);
   }
-
   // =======================
   // NAVIGATION
   // =======================
@@ -2233,38 +2381,32 @@
   // =======================
   function renderCasesList() {
     const box = document.getElementById('cases-list');
-    box.innerHTML = Object.values(CASES).map(c => {
-      const best = getBestDropForCase(c.id);
-      return `
-        <div class="card" data-case-card="${c.id}">
-          <div class="case-hero" data-case-open="${c.id}">
-            <img class="case-hero-img" data-asset="${c.asset}" alt="${c.name}" />
-            <div class="case-info">
-              <h3>${c.name}</h3>
-              <p>${t('case_desc')}</p>
-              <div class="price-tag">
-                <img class="coin-ico" data-coin="1" alt="X" />
-                <span>${c.price} X</span>
-              </div>
-              <div>
-                <button class="btn btn-green" data-case-open-btn="${c.id}">${t('open_btn')}</button>
-              </div>
+    box.innerHTML = Object.values(CASES).map(c => `
+      <div class="card" data-case-card="${c.id}">
+        <div class="case-hero" data-case-open="${c.id}">
+          <img class="case-hero-img" data-asset="${c.asset}" alt="${c.name}" />
+          <div class="case-info">
+            <h3>${c.name}</h3>
+            <p>${t('case_desc')}</p>
+            <div class="price-tag">
+              <img class="coin-ico" data-coin="1" alt="X" />
+              <span>${c.price} X</span>
+            </div>
+            <div>
+              <button class="btn btn-green" data-case-open-btn="${c.id}">${t('open_btn')}</button>
             </div>
           </div>
         </div>
-      `;
-    }).join('');
+      </div>
+    `).join('');
 
-    box.querySelectorAll('img[data-asset]').forEach(img => {
-      setImg(img, img.dataset.asset);
-    });
+    box.querySelectorAll('img[data-asset]').forEach(img => setImg(img, img.dataset.asset));
     hydrateCoins(box);
 
     box.querySelectorAll('[data-case-open], [data-case-open-btn]').forEach(el => {
       el.addEventListener('click', (e) => {
         e.stopPropagation();
-        const id = el.dataset.caseOpen || el.dataset.caseOpenBtn;
-        openCaseDetail(id);
+        openCaseDetail(el.dataset.caseOpen || el.dataset.caseOpenBtn);
       });
     });
   }
@@ -2308,10 +2450,8 @@
     document.getElementById('case-detail-top-title').textContent = c.name;
     document.getElementById('case-detail-name').textContent = c.name;
 
-    const heroImg = document.getElementById('case-detail-img');
-    setImg(heroImg, c.asset);
+    setImg(document.getElementById('case-detail-img'), c.asset);
 
-    // Мультипликаторы
     document.querySelectorAll('#case-mults .case-mult').forEach(btn => {
       const m = Number(btn.dataset.mult);
       btn.classList.toggle('active', m === caseDetail.mult);
@@ -2330,10 +2470,8 @@
     invBtn.textContent = t('open_inv', { n: invCount });
     invBtn.disabled = invCount < caseDetail.mult;
 
-    const fastBtn = document.getElementById('case-fast-btn');
-    fastBtn.classList.toggle('active', caseDetail.fast);
+    document.getElementById('case-fast-btn').classList.toggle('active', caseDetail.fast);
 
-    // BEST DROP — ИСПРАВЛЕНО: динамически для каждого кейса
     const best = getBestDropForCase(c.id);
     const bestImg = document.getElementById('best-drop-img-detail');
     const bestName = document.getElementById('best-drop-name-detail');
@@ -2355,7 +2493,6 @@
       bestChance.textContent = '—';
     }
 
-    // Drops grid
     const grid = document.getElementById('case-drop-grid');
     grid.innerHTML = c.drops.map(row => {
       const def = ITEM_DEFS[row.itemId];
@@ -2370,9 +2507,7 @@
       `;
     }).join('');
 
-    grid.querySelectorAll('img[data-asset]').forEach(img => {
-      setImg(img, img.dataset.asset);
-    });
+    grid.querySelectorAll('img[data-asset]').forEach(img => setImg(img, img.dataset.asset));
     hydrateCoins(grid);
   }
 
@@ -2479,7 +2614,6 @@
 
     const track = document.getElementById('roulette-track');
     const progressEl = document.getElementById('roulette-progress');
-
     await new Promise(r => setTimeout(r, 40));
 
     for (let i = 0; i < results.length; i++) {
@@ -2557,9 +2691,7 @@
       </div>
     `);
 
-    document.querySelectorAll('#modal-content .res-card img').forEach(img => {
-      setImg(img, img.dataset.asset);
-    });
+    document.querySelectorAll('#modal-content .res-card img').forEach(img => setImg(img, img.dataset.asset));
 
     const againBtn = document.getElementById('res-again');
     const doneBtn = document.getElementById('res-done');
@@ -2572,7 +2704,6 @@
       }
       openCasesFromCase(caseId, count, false);
     });
-
     if (doneBtn) doneBtn.addEventListener('click', closeModal);
   }
 
@@ -2580,11 +2711,13 @@
     const def = ITEM_DEFS[itemId];
     if (def.kind === 'coins') {
       state.balance += def.amount;
+      addWagerProgress(def.amount);
     } else {
       state.inventory.push({
         uid: 'u' + Date.now() + Math.random().toString(36).slice(2, 6),
         itemId
       });
+      addWagerProgress(def.price);
     }
     return def;
   }
@@ -2625,7 +2758,6 @@
   function spinWheel(fast, chance, done) {
     const turns = fast ? 4 : 7;
     const duration = fast ? 2400 : 4600;
-
     const win = Math.random() * 100 < chance;
     const a = chance * 1.8;
 
@@ -2650,16 +2782,13 @@
 
     rotorEl.style.transform = `rotate(${finalAngle}deg)`;
     rotorAngle = finalAngle;
-
     setTimeout(() => done(win), duration + 140);
   }
 
   function getLeftValue() {
     if (!upgradeUI.leftItem) return 0;
     if (upgradeUI.leftItem.source === 'balance') return Number(upgradeUI.leftItem.amount) || 0;
-    if (upgradeUI.leftItem.source === 'inv') {
-      return ITEM_DEFS[upgradeUI.leftItem.itemId]?.price || 0;
-    }
+    if (upgradeUI.leftItem.source === 'inv') return ITEM_DEFS[upgradeUI.leftItem.itemId]?.price || 0;
     return 0;
   }
 
@@ -2672,13 +2801,9 @@
   function calcChance() {
     const l = getLeftValue();
     const r = getTargetValue();
-    if (l <= 0 || r <= 0) return 0;
-    if (r < l) return 0;
-
+    if (l <= 0 || r <= 0 || r < l) return 0;
     let raw = (l / r) * 100 * (1 - HOUSE_EDGE);
-    if (upgradeUI.target?.kind === 'item' && upgradeUI.target.itemId === 'garama') {
-      raw *= 0.45;
-    }
+    if (upgradeUI.target?.kind === 'item' && upgradeUI.target.itemId === 'garama') raw *= 0.45;
     return Math.max(1, Math.min(92, Math.round(raw * 10) / 10));
   }
 
@@ -2717,13 +2842,11 @@
 
       const slider = document.getElementById('balance-slider');
       const betNum = document.getElementById('bet-num');
-
       const setPct = () => {
         const pct = maxBet > 1 ? ((Number(slider.value) - 1) / (maxBet - 1)) * 100 : 100;
         slider.style.setProperty('--pct', pct + '%');
       };
       setPct();
-
       slider.addEventListener('input', () => {
         const v = Math.max(1, Math.min(maxBet, Number(slider.value) || 1));
         upgradeUI.leftItem = { source: 'balance', amount: v };
@@ -2749,14 +2872,12 @@
         <div class="slot-hint">${t('pick_target')}</div>
       `;
     }
-
     refreshChanceOnly();
   }
 
   function refreshChanceOnly() {
     const l = getLeftValue();
     const r = getTargetValue();
-
     if (l > 0 && r > 0 && r < l) {
       updateRing(0);
       chanceDisplay.textContent = '—';
@@ -2764,17 +2885,14 @@
       btnUpgrade.disabled = true;
       return;
     }
-
     chanceLabel.textContent = t('chance');
     const ch = calcChance();
     updateRing(ch);
-
     if (ch <= 0) {
       chanceDisplay.textContent = '—';
       btnUpgrade.disabled = true;
       return;
     }
-
     chanceDisplay.textContent = (Number.isInteger(ch) ? ch : ch.toFixed(1)) + '%';
     btnUpgrade.disabled = upgradeUI.busy || ch <= 0 || getLeftValue() <= 0;
   }
@@ -2783,17 +2901,15 @@
     if (upgradeUI.leftTab !== 'inventory') return;
     openInventoryPicker();
   });
-
-  rightBody.addEventListener('click', () => {
-    openTargetPicker();
-  });
+  rightBody.addEventListener('click', openTargetPicker);
 
   document.querySelectorAll('[data-left-tab]').forEach(btn => {
     btn.addEventListener('click', e => {
       e.stopPropagation();
       upgradeUI.leftTab = btn.dataset.leftTab;
-      if (upgradeUI.leftTab === 'inventory') upgradeUI.leftItem = null;
-      else upgradeUI.leftItem = { source: 'balance', amount: Math.min(state.balance, 10) || 1 };
+      upgradeUI.leftItem = upgradeUI.leftTab === 'inventory'
+        ? null
+        : { source: 'balance', amount: Math.min(state.balance, 10) || 1 };
       haptic('light');
       updateUpgradeUI();
     });
@@ -2814,16 +2930,12 @@
         </div>
       `;
     }).join('');
-
     openModalCentered(t('pick_item_title'), `<div class="picker-grid">${gridHtml}</div>`);
-
     const content = document.getElementById('modal-content');
     content.querySelectorAll('img[data-asset]').forEach(img => setImg(img, img.dataset.asset));
-
     content.querySelectorAll('.picker-item').forEach(el => {
       el.addEventListener('click', () => {
-        const uid = el.dataset.uid;
-        const found = state.inventory.find(i => i.uid === uid);
+        const found = state.inventory.find(i => i.uid === el.dataset.uid);
         if (!found) return;
         upgradeUI.leftItem = { source: 'inv', uid: found.uid, itemId: found.itemId };
         closeModal();
@@ -2847,12 +2959,9 @@
         </div>
       `;
     }).join('');
-
     openModalCentered(t('pick_target_title'), `<div class="picker-grid">${html}</div>`);
-
     const content = document.getElementById('modal-content');
     content.querySelectorAll('img[data-asset]').forEach(img => setImg(img, img.dataset.asset));
-
     content.querySelectorAll('.picker-item').forEach(el => {
       el.addEventListener('click', () => {
         if (el.dataset.locked) {
@@ -2860,8 +2969,7 @@
           haptic('error');
           return;
         }
-        const id = el.dataset.targetId;
-        upgradeUI.target = { kind: 'item', itemId: id };
+        upgradeUI.target = { kind: 'item', itemId: el.dataset.targetId };
         closeModal();
         haptic('light');
         updateUpgradeUI();
@@ -2877,22 +2985,16 @@
         toast(t('toast_pick_first'));
         return;
       }
-
       let targetVal;
       if (p === 'x2') targetVal = leftVal * 2;
       else if (p === 'x5') targetVal = leftVal * 5;
       else if (p === 'x10') targetVal = leftVal * 10;
-      else {
-        const pct = Number(p);
-        targetVal = Math.ceil(leftVal / (pct / 100));
-      }
+      else targetVal = Math.ceil(leftVal / (Number(p) / 100));
 
       const exactItem = TARGETS.find(t2 => t2.price === targetVal);
-      if (exactItem) {
-        upgradeUI.target = { kind: 'item', itemId: exactItem.id };
-      } else {
-        upgradeUI.target = { kind: 'coins', amount: Math.max(2, Math.round(targetVal)) };
-      }
+      upgradeUI.target = exactItem
+        ? { kind: 'item', itemId: exactItem.id }
+        : { kind: 'coins', amount: Math.max(2, Math.round(targetVal)) };
 
       document.querySelectorAll('.preset-btn').forEach(b => b.classList.toggle('active', b === btn));
       haptic('light');
@@ -2908,11 +3010,7 @@
   });
 
   document.getElementById('btn-upgrade-help').addEventListener('click', () => {
-    openModalCentered(t('help_title'), `
-      <div style="font-size:13px;line-height:1.55;color:var(--muted);">
-        ${t('help_body')}
-      </div>
-    `);
+    openModalCentered(t('help_title'), `<div style="font-size:13px;line-height:1.55;color:var(--muted);">${t('help_body')}</div>`);
   });
 
   btnUpgrade.addEventListener('click', () => {
@@ -2928,16 +3026,10 @@
 
     if (upgradeUI.leftItem.source === 'inv') {
       const idx = state.inventory.findIndex(i => i.uid === upgradeUI.leftItem.uid);
-      if (idx === -1) {
-        toast(t('toast_item_not_found'));
-        return;
-      }
+      if (idx === -1) { toast(t('toast_item_not_found')); return; }
       state.inventory.splice(idx, 1);
     } else {
-      if (state.balance < leftVal) {
-        toast(t('toast_no_x_short'));
-        return;
-      }
+      if (state.balance < leftVal) { toast(t('toast_no_x_short')); return; }
       state.balance -= leftVal;
     }
 
@@ -2946,10 +3038,10 @@
 
     spinWheel(upgradeUI.fast, chance, (win) => {
       state.stats.upgrades += 1;
-
       if (win) {
         if (upgradeUI.target.kind === 'coins') {
           state.balance += upgradeUI.target.amount;
+          addWagerProgress(upgradeUI.target.amount);
           addHistory(t('hist_win_coins', { n: upgradeUI.target.amount, c: chance }));
         } else {
           const def = grantItem(upgradeUI.target.itemId);
@@ -2963,7 +3055,6 @@
         haptic('error');
         showUpgradeResult(false, chance);
       }
-
       upgradeUI.leftItem = null;
       upgradeUI.target = null;
       upgradeUI.busy = false;
@@ -2992,12 +3083,9 @@
   // =======================
   setInterval(() => {
     const diff = Math.max(0, state.freeReadyAt - Date.now());
-    const h = Math.floor(diff / 3600000);
-    const m = Math.floor((diff % 3600000) / 60000);
-    const s = Math.floor((diff % 60000) / 1000);
-    document.getElementById('free-h').textContent = String(h).padStart(2, '0');
-    document.getElementById('free-m').textContent = String(m).padStart(2, '0');
-    document.getElementById('free-s').textContent = String(s).padStart(2, '0');
+    document.getElementById('free-h').textContent = String(Math.floor(diff / 3600000)).padStart(2, '0');
+    document.getElementById('free-m').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+    document.getElementById('free-s').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
   }, 1000);
 
   document.getElementById('btn-free-claim').addEventListener('click', () => {
@@ -3017,12 +3105,229 @@
 
   document.getElementById('btn-wheel-demo').addEventListener('click', () => {
     state.balance += 5;
+    addWagerProgress(5);
     addHistory(t('hist_wheel'));
     saveState();
     renderGlobal();
     haptic('success');
     toast(t('toast_wheel'));
   });
+
+  // =======================
+  // ПОПОЛНЕНИЕ (БРЕЙНРОТОМ ИЛИ ГИРСАМИ, МИН. 50 X)
+  // =======================
+  function openDepositModal() {
+    let selectedMethod = 'brainrot';
+    openModalCentered('Пополнение (мин. 50 X)', `
+      <div class="method-grid">
+        <div class="method-card active" data-dep-method="brainrot">
+          <div class="m-ico">🧠</div>
+          <div class="m-title">Брейнротом</div>
+          <div class="m-sub">Передать предмет</div>
+        </div>
+        <div class="method-card" data-dep-method="gears">
+          <div class="m-ico">⚙️</div>
+          <div class="m-title">Гирсами</div>
+          <div class="m-sub">Оплата гирсами</div>
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:6px;">Сумма в X (минимум ${MIN_DEPOSIT} X)</div>
+      <input class="modal-input" id="deposit-amount-input" type="number" min="${MIN_DEPOSIT}" value="${MIN_DEPOSIT}" />
+      <div class="modal-actions">
+        <button class="btn btn-cyan" id="confirm-deposit-btn">Отправить заявку</button>
+        <button class="btn btn-ghost" id="cancel-deposit-btn">Отмена</button>
+      </div>
+    `);
+
+    const content = document.getElementById('modal-content');
+    content.querySelectorAll('[data-dep-method]').forEach(card => {
+      card.addEventListener('click', () => {
+        selectedMethod = card.dataset.depMethod;
+        content.querySelectorAll('[data-dep-method]').forEach(c => c.classList.toggle('active', c === card));
+      });
+    });
+
+    document.getElementById('cancel-deposit-btn')?.addEventListener('click', closeModal);
+    document.getElementById('confirm-deposit-btn')?.addEventListener('click', async () => {
+      const amount = Math.floor(Number(document.getElementById('deposit-amount-input')?.value || 0));
+      if (amount < MIN_DEPOSIT) {
+        toast(t('toast_min_deposit', { n: MIN_DEPOSIT }));
+        haptic('error');
+        return;
+      }
+
+      const methodLabel = selectedMethod === 'brainrot' ? 'Брейнрот' : 'Гирсы';
+      const u = getTgUser();
+      const payload = {
+        action: 'deposit',
+        method: selectedMethod,
+        methodLabel,
+        amount,
+        userId: u.id,
+        username: u.username,
+        initData: tg?.initData || ''
+      };
+
+      if (API_BASE) {
+        try {
+          await fetch(`${API_BASE}/api/deposit`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+        } catch {}
+      } else if (tg?.sendData) {
+        tg.sendData(JSON.stringify(payload));
+      }
+
+      addHistory(t('hist_topup_req', { method: methodLabel, n: amount }));
+      saveState();
+      renderGlobal();
+      closeModal();
+      haptic('success');
+      toast(t('toast_deposit_sent'));
+    });
+  }
+
+  // =======================
+  // ВЫВОД (МИН. 50 X + ОТЫГРЫШ 500 X / МАКС 1500 X + ДВОЙНОЕ ПОДТВЕРЖДЕНИЕ)
+  // =======================
+  function openWithdrawBalanceModal() {
+    if (state.balance < MIN_WITHDRAW) {
+      toast(t('toast_min_withdraw', { n: MIN_WITHDRAW }));
+      haptic('error');
+      return;
+    }
+
+    const pct = Math.min(100, Math.round((state.wagerDone / state.wagerTarget) * 100));
+    const canWithdraw = state.wagerDone >= state.wagerTarget;
+
+    openModalCentered('Вывод баланса', `
+      <div class="wager-box" style="margin-top:0;">
+        <div class="wager-head">
+          <span style="color:var(--cyan);">ОТЫГРЫШ</span>
+          <span>${state.wagerDone} / ${state.wagerTarget} X (${pct}%)</span>
+        </div>
+        <div class="wager-track">
+          <div class="wager-fill" style="width:${pct}%;"></div>
+        </div>
+        <div class="wager-sub">
+          ${canWithdraw ? 'Отыгрыш выполнен! Можно оформлять заявку.' : 'Дозаполни отыгрыш кейсами или апгрейдом, чтобы открыть вывод.'}
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--muted);margin:10px 0 6px;">Сумма вывода (мин. ${MIN_WITHDRAW} X)</div>
+      <input class="modal-input" id="withdraw-amount-input" type="number" min="${MIN_WITHDRAW}" max="${state.balance}" value="${Math.max(MIN_WITHDRAW, state.balance)}" />
+      <div class="modal-actions">
+        <button class="btn btn-green" id="confirm-withdraw-bal-btn" ${canWithdraw ? '' : 'disabled'}>Да, вывести</button>
+        <button class="btn btn-ghost" id="cancel-withdraw-bal-btn">Отмена</button>
+      </div>
+    `);
+
+    document.getElementById('cancel-withdraw-bal-btn')?.addEventListener('click', closeModal);
+    document.getElementById('confirm-withdraw-bal-btn')?.addEventListener('click', async () => {
+      if (!canWithdraw) {
+        toast(t('toast_wager_needed', { cur: state.wagerDone, target: state.wagerTarget }));
+        return;
+      }
+      const amt = Math.floor(Number(document.getElementById('withdraw-amount-input')?.value || 0));
+      if (amt < MIN_WITHDRAW || amt > state.balance) {
+        toast(t('toast_min_withdraw', { n: MIN_WITHDRAW }));
+        return;
+      }
+
+      const u = getTgUser();
+      const payload = {
+        action: 'withdraw_balance',
+        amount: amt,
+        userId: u.id,
+        username: u.username,
+        initData: tg?.initData || ''
+      };
+
+      if (API_BASE) {
+        try {
+          await fetch(`${API_BASE}/api/withdraw`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+        } catch {}
+      } else if (tg?.sendData) {
+        tg.sendData(JSON.stringify(payload));
+      }
+
+      state.balance -= amt;
+      state.stats.withdrawn += amt;
+      state.wagerDone = 0;
+      addHistory(t('hist_withdraw_req', { n: amt }));
+      saveState();
+      renderGlobal();
+      closeModal();
+      haptic('success');
+      toast(t('toast_withdraw_sent'));
+    });
+  }
+
+  function requestItemWithdraw(uid) {
+    const inv = state.inventory.find(x => x.uid === uid);
+    const def = inv && ITEM_DEFS[inv.itemId];
+    if (!inv || !def) return;
+
+    if (state.wagerDone < state.wagerTarget) {
+      toast(t('toast_wager_needed', { cur: state.wagerDone, target: state.wagerTarget }));
+      haptic('error');
+      return;
+    }
+
+    openModalCentered('Вы точно хотите вывести?', `
+      <div style="text-align:center;margin-bottom:12px;">
+        <img id="wd-item-img" style="width:74px;height:74px;object-fit:contain;" alt="" />
+        <div style="font-size:16px;font-weight:800;margin-top:6px;">${def.name}</div>
+        <div style="font-size:13px;color:var(--cyan);font-weight:700;">${def.price} X · <code>${def.id}</code></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-green" id="confirm-wd-item-btn">Да, вывести</button>
+        <button class="btn btn-ghost" id="cancel-wd-item-btn">Отмена</button>
+      </div>
+    `);
+    setImg(document.getElementById('wd-item-img'), def.asset);
+
+    document.getElementById('cancel-wd-item-btn')?.addEventListener('click', closeModal);
+    document.getElementById('confirm-wd-item-btn')?.addEventListener('click', async () => {
+      const u = getTgUser();
+      const payload = {
+        action: 'withdraw_item',
+        itemId: def.id,
+        itemName: def.name,
+        price: def.price,
+        userId: u.id,
+        username: u.username,
+        initData: tg?.initData || ''
+      };
+
+      if (API_BASE) {
+        try {
+          await fetch(`${API_BASE}/api/withdraw`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+        } catch {}
+      } else if (tg?.sendData) {
+        tg.sendData(JSON.stringify(payload));
+      }
+
+      const idx = state.inventory.findIndex(x => x.uid === uid);
+      if (idx !== -1) state.inventory.splice(idx, 1);
+      state.stats.withdrawn += def.price;
+      addHistory(t('hist_withdraw_item', { name: def.name, p: def.price }));
+      saveState();
+      renderGlobal();
+      closeModal();
+      haptic('success');
+      toast(t('toast_withdraw_sent'));
+    });
+  }
 
   // =======================
   // PROFILE / INVENTORY / HISTORY
@@ -3079,6 +3384,7 @@
         <div style="font-size:12px;color:var(--cyan);font-weight:700;">${def.price} X</div>
         <div class="inv-actions">
           <button class="mini-btn green" data-sell="${inv.uid}">${t('sell')}</button>
+          <button class="mini-btn" data-wd="${inv.uid}">${t('withdraw')}</button>
         </div>
       `;
       grid.appendChild(card);
@@ -3094,6 +3400,7 @@
         haptic('success');
         toast(t('toast_sold', { n: def.price }));
       });
+      card.querySelector('[data-wd]').addEventListener('click', () => requestItemWithdraw(inv.uid));
     });
   }
 
@@ -3119,35 +3426,9 @@
     `).join('');
   }
 
-  document.getElementById('btn-add-coins').addEventListener('click', () => {
-    state.balance += 50;
-    addHistory(t('hist_demo_topup'));
-    saveState();
-    renderGlobal();
-    toast(t('toast_demo_topup'));
-  });
-
-  document.getElementById('btn-topup-demo').addEventListener('click', () => {
-    state.balance += 50;
-    addHistory(t('hist_topup'));
-    saveState();
-    renderGlobal();
-    toast('+50 X');
-  });
-
-  document.getElementById('btn-withdraw-demo').addEventListener('click', () => {
-    if (state.balance < MIN_WITHDRAW) {
-      toast(t('toast_min_withdraw', { n: MIN_WITHDRAW }));
-      return;
-    }
-    const amt = state.balance;
-    state.balance = 0;
-    state.stats.withdrawn += amt;
-    addHistory(t('hist_withdraw', { n: amt }));
-    saveState();
-    renderGlobal();
-    toast(t('toast_withdraw', { n: amt }));
-  });
+  document.getElementById('btn-add-coins').addEventListener('click', openDepositModal);
+  document.getElementById('btn-topup-demo').addEventListener('click', openDepositModal);
+  document.getElementById('btn-withdraw-demo').addEventListener('click', openWithdrawBalanceModal);
 
   // =======================
   // GLOBAL RENDER
@@ -3156,10 +3437,15 @@
     document.getElementById('balance-text').textContent = state.balance;
     document.getElementById('profile-balance').textContent = state.balance;
 
+    const wagerPct = Math.min(100, Math.round((state.wagerDone / state.wagerTarget) * 100));
+    const wagerTextEl = document.getElementById('wager-text');
+    const wagerFillEl = document.getElementById('wager-fill');
+    if (wagerTextEl) wagerTextEl.textContent = `${state.wagerDone} / ${state.wagerTarget} X`;
+    if (wagerFillEl) wagerFillEl.style.width = `${wagerPct}%`;
+
     if (tg?.initDataUnsafe?.user) {
       const u = tg.initDataUnsafe.user;
-      const name = u.username ? '@' + u.username : (u.first_name || 'Player');
-      document.getElementById('user-name').textContent = name;
+      document.getElementById('user-name').textContent = u.username ? '@' + u.username : (u.first_name || 'Player');
       document.getElementById('avatar-letter').textContent = (u.first_name || 'P')[0].toUpperCase();
       document.getElementById('user-id').textContent = 'BX' + u.id;
     }
@@ -3206,9 +3492,8 @@
   }
 
   function openModalCentered(title, bodyHtml) {
-    const backdrop = document.getElementById('modal-backdrop');
     setModalHTML(title, bodyHtml);
-    backdrop.classList.add('open');
+    document.getElementById('modal-backdrop').classList.add('open');
   }
 
   function closeModal() {
@@ -3223,16 +3508,12 @@
   // SETTINGS
   // =======================
   function renderSwatches() {
-    const aBox = document.getElementById('accent-swatches');
-    aBox.innerHTML = ACCENT_PRESETS.map(c =>
+    document.getElementById('accent-swatches').innerHTML = ACCENT_PRESETS.map(c =>
       `<button class="swatch" data-kind="accent" data-color="${c}" style="background:${c}"></button>`
     ).join('');
-
-    const bBox = document.getElementById('bg-swatches');
-    bBox.innerHTML = BG_PRESETS.map(c =>
+    document.getElementById('bg-swatches').innerHTML = BG_PRESETS.map(c =>
       `<button class="swatch" data-kind="bg" data-color="${c}" style="background:${c}"></button>`
     ).join('');
-
     document.querySelectorAll('.swatch').forEach(sw => {
       sw.addEventListener('click', () => {
         const c = sw.dataset.color;
@@ -3252,38 +3533,16 @@
   function refreshSettingsUI() {
     const acc = (localStorage.getItem('brainx_accent') || DEFAULT_ACCENT).toLowerCase();
     const bg = (localStorage.getItem('brainx_bg') || DEFAULT_BG).toLowerCase();
-
-    document.querySelectorAll('.swatch[data-kind="accent"]').forEach(s => {
-      s.classList.toggle('active', s.dataset.color.toLowerCase() === acc);
-    });
-    document.querySelectorAll('.swatch[data-kind="bg"]').forEach(s => {
-      s.classList.toggle('active', s.dataset.color.toLowerCase() === bg);
-    });
-    document.querySelectorAll('.lang-btn').forEach(b => {
-      b.classList.toggle('active', b.dataset.lang === lang);
-    });
-
+    document.querySelectorAll('.swatch[data-kind="accent"]').forEach(s => s.classList.toggle('active', s.dataset.color.toLowerCase() === acc));
+    document.querySelectorAll('.swatch[data-kind="bg"]').forEach(s => s.classList.toggle('active', s.dataset.color.toLowerCase() === bg));
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
     document.getElementById('accent-picker').value = localStorage.getItem('brainx_accent') || DEFAULT_ACCENT;
     document.getElementById('bg-picker').value = localStorage.getItem('brainx_bg') || DEFAULT_BG;
   }
 
-  document.querySelectorAll('.lang-btn').forEach(b => {
-    b.addEventListener('click', () => {
-      applyLang(b.dataset.lang);
-      haptic('light');
-    });
-  });
-
-  document.getElementById('accent-picker').addEventListener('input', e => {
-    applyAccent(e.target.value);
-    refreshSettingsUI();
-  });
-
-  document.getElementById('bg-picker').addEventListener('input', e => {
-    applyBg(e.target.value);
-    refreshSettingsUI();
-  });
-
+  document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => { applyLang(b.dataset.lang); haptic('light'); }));
+  document.getElementById('accent-picker').addEventListener('input', e => { applyAccent(e.target.value); refreshSettingsUI(); });
+  document.getElementById('bg-picker').addEventListener('input', e => { applyBg(e.target.value); refreshSettingsUI(); });
   document.getElementById('btn-reset-settings').addEventListener('click', () => {
     applyAccent(DEFAULT_ACCENT);
     applyBg(DEFAULT_BG);
@@ -3294,11 +3553,7 @@
   function applyLang(newLang) {
     lang = newLang === 'en' ? 'en' : 'ru';
     localStorage.setItem('brainx_lang', lang);
-
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-      el.textContent = t(el.dataset.i18n);
-    });
-
+    document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
     renderGlobal();
     updateUpgradeUI();
     refreshSettingsUI();
