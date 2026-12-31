@@ -1405,20 +1405,11 @@
     }
 
     .img-white-bg {
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 3px;
-      object-fit: contain;
-      box-shadow: 0 0 10px rgba(0, 0, 0, 0.25);
-    }
-
-    /* Для мелких монет/иконок белый фон не делаем */
-    .coin-ico.img-white-bg,
-    .brand img.img-white-bg {
       background: transparent;
-      padding: 0;
-      box-shadow: none;
       border-radius: 0;
+      padding: 0;
+      object-fit: contain;
+      box-shadow: none;
     }
   </style>
 </head>
@@ -1819,7 +1810,6 @@
     el.decoding = 'async';
     el.classList.remove('img-dark-bg', 'img-white-bg');
     if (info.darkBg) el.classList.add('img-dark-bg');
-    else el.classList.add('img-white-bg');
 
     const candidates = [info.primary, ...(info.alts || []), info.fallback];
     let idx = 0;
