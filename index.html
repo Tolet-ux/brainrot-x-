@@ -442,7 +442,7 @@
       background: rgba(var(--cyan-rgb), 0.16);
     }
 
-    /* BEST DROP BLOCK */
+    /* BEST DROP BLOCK — ИСПРАВЛЕН */
     .best-drop-title {
       margin: 18px 0 8px;
       font-size: 12px;
@@ -1411,286 +1411,6 @@
       object-fit: contain;
       box-shadow: none;
     }
-
-    /* ===== LIVE FEED (ADD-ON) ===== */
-    .live-feed {
-      position: relative;
-      z-index: 39;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      background: rgba(7, 12, 20, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(var(--cyan-rgb), 0.12);
-      box-shadow: 0 4px 16px rgba(var(--cyan-rgb), 0.06);
-    }
-
-    .live-feed-head {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      color: var(--green);
-      flex-shrink: 0;
-      white-space: nowrap;
-    }
-
-    .live-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 8px var(--green);
-      animation: livePulse 1.4s ease-in-out infinite;
-    }
-
-    @keyframes livePulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.5; transform: scale(0.8); }
-    }
-
-    .live-track-wrap {
-      flex: 1;
-      overflow: hidden;
-      height: 40px;
-      position: relative;
-      mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
-      -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
-    }
-
-    .live-track {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      height: 100%;
-      width: max-content;
-      will-change: transform;
-    }
-
-    .live-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 8px 4px 4px;
-      border-radius: 10px;
-      border: 1px solid rgba(var(--cyan-rgb), 0.18);
-      background: rgba(13, 25, 42, 0.9);
-      cursor: pointer;
-      flex-shrink: 0;
-      height: 34px;
-      transition: border-color 0.15s, box-shadow 0.15s;
-    }
-
-    .live-item:active {
-      border-color: var(--cyan);
-      box-shadow: 0 0 12px rgba(var(--cyan-rgb), 0.35);
-    }
-
-    .live-item.rare {
-      border-color: rgba(251, 191, 36, 0.5);
-      box-shadow: 0 0 10px rgba(251, 191, 36, 0.2);
-    }
-
-    .live-avatar {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--cyan), var(--blue));
-      color: #fff;
-      font-size: 11px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .live-name {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text);
-      max-width: 70px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .live-item-img {
-      width: 28px;
-      height: 28px;
-      object-fit: contain;
-      flex-shrink: 0;
-    }
-
-    .live-price {
-      font-size: 10px;
-      font-weight: 800;
-      color: var(--cyan);
-      white-space: nowrap;
-    }
-
-    /* ===== PLAYER PROFILE MODAL (ADD-ON) ===== */
-    .pp-wrap { display: flex; flex-direction: column; gap: 12px; }
-
-    .pp-top {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, rgba(var(--cyan-rgb), 0.12), rgba(var(--cyan-rgb), 0.04));
-      border: 1px solid rgba(var(--cyan-rgb), 0.3);
-    }
-
-    .pp-avatar {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--cyan), var(--blue));
-      color: #fff;
-      font-size: 24px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 20px rgba(var(--cyan-rgb), 0.5);
-      flex-shrink: 0;
-    }
-
-    .pp-name { font-size: 17px; font-weight: 900; }
-    .pp-id { font-size: 11px; color: var(--muted); margin-top: 2px; }
-
-    .pp-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .pp-stat {
-      background: rgba(11, 20, 34, 0.9);
-      border: 1px solid rgba(var(--cyan-rgb), 0.2);
-      border-radius: 12px;
-      padding: 10px 6px;
-      text-align: center;
-    }
-
-    .pp-stat-val { font-size: 17px; font-weight: 900; color: var(--cyan); }
-    .pp-stat-label { font-size: 9px; color: var(--muted); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.5px; }
-
-    .pp-best {
-      padding: 12px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, rgba(251, 191, 36, 0.12), rgba(var(--cyan-rgb), 0.05));
-      border: 1px solid rgba(251, 191, 36, 0.45);
-    }
-
-    .pp-best-label {
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      color: var(--gold);
-      margin-bottom: 8px;
-    }
-
-    .pp-best-row { display: flex; align-items: center; gap: 10px; }
-
-    .pp-best-row img {
-      width: 52px;
-      height: 52px;
-      object-fit: contain;
-      filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.5));
-    }
-
-    .pp-best-name { font-size: 14px; font-weight: 800; color: #fef3c7; }
-    .pp-best-price { font-size: 12px; font-weight: 800; color: var(--cyan); margin-top: 2px; }
-
-    .pp-recent { display: flex; flex-direction: column; gap: 6px; }
-
-    .pp-recent-label {
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      color: var(--muted);
-      text-transform: uppercase;
-    }
-
-    .pp-recent-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 10px;
-      border-radius: 10px;
-      background: rgba(11, 20, 34, 0.7);
-      border: 1px solid rgba(var(--cyan-rgb), 0.12);
-      font-size: 12px;
-    }
-
-    .pp-recent-row img { width: 26px; height: 26px; object-fit: contain; }
-    .pp-recent-row .pp-recent-name { flex: 1; font-weight: 700; }
-    .pp-recent-row .pp-recent-price { color: var(--cyan); font-weight: 800; font-size: 11px; }
-
-    /* ===== TOP PLAYERS (ADD-ON) ===== */
-    .player-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      width: 100%;
-      padding: 10px;
-      border-radius: 12px;
-      border: 1px solid rgba(var(--cyan-rgb), 0.14);
-      background: rgba(11, 20, 34, 0.7);
-      color: var(--text);
-      cursor: pointer;
-      margin-bottom: 6px;
-      transition: border-color 0.15s, box-shadow 0.15s;
-      text-align: left;
-    }
-
-    .player-row:active {
-      border-color: var(--cyan);
-      box-shadow: 0 0 12px rgba(var(--cyan-rgb), 0.3);
-    }
-
-    .player-rank {
-      font-size: 13px;
-      font-weight: 900;
-      color: var(--gold);
-      width: 26px;
-      flex-shrink: 0;
-    }
-
-    .player-avatar {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--cyan), var(--blue));
-      color: #fff;
-      font-size: 13px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .player-name {
-      flex: 1;
-      font-size: 13px;
-      font-weight: 800;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .player-cases {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-      white-space: nowrap;
-    }
   </style>
 </head>
 <body>
@@ -1714,17 +1434,6 @@
       <button class="plus-btn" id="btn-add-coins" title="+">+</button>
     </div>
   </header>
-
-  <!-- LIVE DROPS (ADD-ON) -->
-  <div class="live-feed" id="live-feed">
-    <div class="live-feed-head">
-      <span class="live-dot"></span>
-      <span data-i18n="live_drops">LIVE</span>
-    </div>
-    <div class="live-track-wrap">
-      <div class="live-track" id="live-track"></div>
-    </div>
-  </div>
 
   <!-- VIEW: CASES -->
   <section class="view active" id="view-cases">
@@ -1773,6 +1482,7 @@
       Открыть из инвентаря (0)
     </button>
 
+    <!-- BEST DROP — ИСПРАВЛЕНО -->
     <div class="best-drop-title" data-i18n="best_title">ЛУЧШЕЕ ЧТО МОЖЕТ ВЫПАСТЬ</div>
     <div class="best-drop-card" id="best-drop-case-click">
       <div class="best-glow"></div>
@@ -1951,12 +1661,6 @@
       </div>
     </div>
 
-    <!-- TOP PLAYERS (ADD-ON) -->
-    <div class="card">
-      <div class="settings-label" data-i18n="top_players">ТОП ИГРОКИ</div>
-      <div id="players-list"></div>
-    </div>
-
     <div style="display:flex;gap:8px;margin-bottom:12px;">
       <button class="btn btn-cyan" style="flex:1;" id="tab-inv-btn" data-i18n="inv_tab2">Инвентарь</button>
       <button class="btn btn-ghost" style="flex:1;" id="tab-hist-btn" data-i18n="hist_tab">История</button>
@@ -2130,7 +1834,7 @@
   // PRELOAD
   (function preloadAssets() {
     const loader = document.getElementById('app-loader');
-    const keys = Object.keys(ASSETS).slice(0, 12);
+    const keys = Object.keys(ASSETS).slice(0, 12); // основные, чтобы не ждать 30 картинок
     const promises = keys.map(key => new Promise(resolve => {
       const info = ASSETS[key];
       const img = new Image();
@@ -2203,17 +1907,7 @@
       hist_demo_topup: 'Демо-пополнение: +50 X',
       hist_topup: 'Пополнение: +50 X',
       hist_withdraw: 'Вывод: {n} X',
-      hist_wheel: 'Демо-колесо: +5 X',
-      // ADD-ON
-      live_drops: 'LIVE',
-      top_players: 'ТОП ИГРОКИ',
-      player_profile: 'Профиль игрока',
-      add_friend: 'Добавить в друзья',
-      recent_drops: 'Последние дропы',
-      friend_sent: 'Заявка отправлена (демо)',
-      cases_short: 'кейсов',
-      upgrades_short: 'апгрейдов',
-      balance_short: 'баланс'
+      hist_wheel: 'Демо-колесо: +5 X'
     },
     en: {
       nav_cases: 'Cases', nav_upgrade: 'Upgrade', nav_free: 'Free', nav_profile: 'Profile', nav_settings: 'Settings',
@@ -2266,17 +1960,7 @@
       hist_demo_topup: 'Demo top-up: +50 X',
       hist_topup: 'Top-up: +50 X',
       hist_withdraw: 'Withdrawn: {n} X',
-      hist_wheel: 'Demo wheel: +5 X',
-      // ADD-ON
-      live_drops: 'LIVE',
-      top_players: 'TOP PLAYERS',
-      player_profile: 'Player profile',
-      add_friend: 'Add friend',
-      recent_drops: 'Recent drops',
-      friend_sent: 'Friend request sent (demo)',
-      cases_short: 'cases',
-      upgrades_short: 'upgrades',
-      balance_short: 'balance'
+      hist_wheel: 'Demo wheel: +5 X'
     }
   };
 
@@ -2350,9 +2034,10 @@
   }
 
   // =======================
-  // GAME DATA
+  // GAME DATA — 25 БРЕЙНРОТОВ + МОНЕТЫ
   // =======================
   const ITEM_DEFS = {
+    // Монеты
     coins_2: { id: 'coins_2', name: '2 X', price: 2, asset: 'coin', kind: 'coins', amount: 2 },
     coins_5: { id: 'coins_5', name: '5 X', price: 5, asset: 'coin', kind: 'coins', amount: 5 },
     coins_7: { id: 'coins_7', name: '7 X', price: 7, asset: 'coin', kind: 'coins', amount: 7 },
@@ -2362,6 +2047,7 @@
     coins_100: { id: 'coins_100', name: '100 X', price: 100, asset: 'coin', kind: 'coins', amount: 100 },
     coins_250: { id: 'coins_250', name: '250 X', price: 250, asset: 'coin', kind: 'coins', amount: 250 },
 
+    // Брейнроты (25)
     spinny_hammy: { id: 'spinny_hammy', name: 'Spinny Hammy', price: 6, asset: 'spinny_hammy', kind: 'item' },
     p67: { id: 'p67', name: '67', price: 7, asset: 'p67', kind: 'item' },
     peschito: { id: 'peschito', name: 'Peschito Machito', price: 7, asset: 'peschito', kind: 'item' },
@@ -2390,10 +2076,11 @@
   };
 
   const BRAINROT_IDS = Object.keys(ITEM_DEFS).filter(k => ITEM_DEFS[k].kind === 'item');
+
   const TARGETS = BRAINROT_IDS.map(id => ITEM_DEFS[id]);
 
   // =======================
-  // CASES
+  // 4 КЕЙСА И ИХ ДРОПЫ
   // =======================
   const CASES = {
     noob: {
@@ -2525,42 +2212,6 @@
   }
 
   // =======================
-  // MODAL HELPERS (restored)
-  // =======================
-  function openModalCentered(title, html, opts = {}) {
-    const backdrop = document.getElementById('modal-backdrop');
-    const content = document.getElementById('modal-content');
-    window.__modalLocked = !!opts.locked;
-
-    const closeBtn = opts.locked ? '' : `<button class="close-btn" id="modal-close-x">✕</button>`;
-
-    content.innerHTML = `
-      <div class="modal-head">
-        <span>${title}</span>
-        ${closeBtn}
-      </div>
-      <div class="modal-body">${html}</div>
-    `;
-
-    backdrop.classList.add('open');
-
-    const cb = document.getElementById('modal-close-x');
-    if (cb) cb.addEventListener('click', closeModal);
-
-    hydrateCoins(content);
-    content.scrollTop = 0;
-  }
-
-  function closeModal() {
-    if (window.__modalLocked) return;
-    const backdrop = document.getElementById('modal-backdrop');
-    const content = document.getElementById('modal-content');
-    backdrop.classList.remove('open');
-    content.innerHTML = '';
-    window.__modalLocked = false;
-  }
-
-  // =======================
   // NAVIGATION
   // =======================
   function setView(viewId, navTab) {
@@ -2660,6 +2311,7 @@
     const heroImg = document.getElementById('case-detail-img');
     setImg(heroImg, c.asset);
 
+    // Мультипликаторы
     document.querySelectorAll('#case-mults .case-mult').forEach(btn => {
       const m = Number(btn.dataset.mult);
       btn.classList.toggle('active', m === caseDetail.mult);
@@ -2681,6 +2333,7 @@
     const fastBtn = document.getElementById('case-fast-btn');
     fastBtn.classList.toggle('active', caseDetail.fast);
 
+    // BEST DROP — ИСПРАВЛЕНО: динамически для каждого кейса
     const best = getBestDropForCase(c.id);
     const bestImg = document.getElementById('best-drop-img-detail');
     const bestName = document.getElementById('best-drop-name-detail');
@@ -2702,6 +2355,7 @@
       bestChance.textContent = '—';
     }
 
+    // Drops grid
     const grid = document.getElementById('case-drop-grid');
     grid.innerHTML = c.drops.map(row => {
       const def = ITEM_DEFS[row.itemId];
@@ -2821,7 +2475,7 @@
       <div id="roulette-progress" style="text-align:center;color:var(--muted);font-size:12px;font-weight:700;padding:4px 0;">
         ${t('spinning')}
       </div>
-    `, { locked: true });
+    `);
 
     const track = document.getElementById('roulette-track');
     const progressEl = document.getElementById('roulette-progress');
@@ -2932,23 +2586,6 @@
         itemId
       });
     }
-    // LIVE FEED (ADD-ON)
-    try {
-      if (typeof pushLiveDrop === 'function') {
-        const meName = document.getElementById('user-name')?.textContent || '@You';
-        const meLetter = document.getElementById('avatar-letter')?.textContent || 'Y';
-        pushLiveDrop({
-          playerId: 'me',
-          playerName: meName,
-          letter: meLetter,
-          itemId: itemId,
-          itemName: def.name,
-          itemAsset: def.asset,
-          itemPrice: def.price,
-          rare: def.price >= 200
-        });
-      }
-    } catch (e) {}
     return def;
   }
 
@@ -3353,20 +2990,15 @@
   // =======================
   // FREE TAB
   // =======================
-  function updateFreeTimer() {
+  setInterval(() => {
     const diff = Math.max(0, state.freeReadyAt - Date.now());
     const h = Math.floor(diff / 3600000);
     const m = Math.floor((diff % 3600000) / 60000);
     const s = Math.floor((diff % 60000) / 1000);
-    const he = document.getElementById('free-h');
-    if (he) he.textContent = String(h).padStart(2, '0');
-    const me = document.getElementById('free-m');
-    if (me) me.textContent = String(m).padStart(2, '0');
-    const se = document.getElementById('free-s');
-    if (se) se.textContent = String(s).padStart(2, '0');
-  }
-
-  setInterval(updateFreeTimer, 1000);
+    document.getElementById('free-h').textContent = String(h).padStart(2, '0');
+    document.getElementById('free-m').textContent = String(m).padStart(2, '0');
+    document.getElementById('free-s').textContent = String(s).padStart(2, '0');
+  }, 1000);
 
   document.getElementById('btn-free-claim').addEventListener('click', () => {
     if (Date.now() < state.freeReadyAt) {
@@ -3518,7 +3150,7 @@
   });
 
   // =======================
-  // GLOBAL RENDER (completed)
+  // GLOBAL RENDER
   // =======================
   function renderGlobal() {
     document.getElementById('balance-text').textContent = state.balance;
@@ -3534,360 +3166,154 @@
 
     document.getElementById('stat-cases').textContent = state.stats.casesOpened;
     document.getElementById('stat-upgrades').textContent = state.stats.upgrades;
-
-    const invCount = state.inventory.length +
-      Object.values(state.caseInventory).reduce((s, v) => s + v, 0);
-    document.getElementById('stat-items').textContent = invCount;
+    const totalCases = Object.values(state.caseInventory).reduce((a, b) => a + (b || 0), 0);
+    document.getElementById('stat-items').textContent = state.inventory.length + totalCases;
     document.getElementById('stat-withdrawn').textContent = state.stats.withdrawn + ' X';
 
-    // Best drop card in profile
     const bestCard = document.getElementById('best-drop-card');
-    const bestDef = state.bestDrop ? ITEM_DEFS[state.bestDrop.itemId] : null;
-    if (bestCard) {
-      if (bestDef) {
-        bestCard.style.display = 'block';
-        setImg(document.getElementById('best-drop-img'), bestDef.asset);
-        document.getElementById('best-drop-name').textContent = bestDef.name;
-        document.getElementById('best-drop-price').textContent = bestDef.price + ' X';
-      } else {
-        bestCard.style.display = 'none';
-      }
+    if (state.bestDrop) {
+      const def = ITEM_DEFS[state.bestDrop.itemId];
+      bestCard.style.display = 'block';
+      setImg(document.getElementById('best-drop-img'), def.asset);
+      document.getElementById('best-drop-name').textContent = def.name;
+      document.getElementById('best-drop-price').textContent = def.price + ' X';
+    } else {
+      bestCard.style.display = 'none';
     }
 
+    renderCasesList();
     renderInventory();
     renderHistory();
-
-    if (document.getElementById('view-case-detail').classList.contains('active')) {
-      renderCaseDetail();
-    }
+    renderCaseDetail();
   }
 
   // =======================
-  // I18N APPLY (ADD-ON)
+  // MODAL HELPERS
   // =======================
-  function applyI18n() {
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-      const key = el.dataset.i18n;
-      const val = t(key);
-      if (val && val !== key) el.textContent = val;
-    });
-    document.querySelectorAll('.lang-btn').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.lang === lang);
-    });
+  function setModalHTML(title, bodyHtml) {
+    const content = document.getElementById('modal-content');
+    content.innerHTML = `
+      <div class="modal-head">
+        <span>${title}</span>
+        <button class="close-btn" id="modal-close-x">×</button>
+      </div>
+      ${bodyHtml}
+    `;
+    content.scrollTop = 0;
+    const closeBtn = document.getElementById('modal-close-x');
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    return content;
   }
 
+  function openModalCentered(title, bodyHtml) {
+    const backdrop = document.getElementById('modal-backdrop');
+    setModalHTML(title, bodyHtml);
+    backdrop.classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('modal-backdrop').classList.remove('open');
+  }
+
+  document.getElementById('modal-backdrop').addEventListener('click', e => {
+    if (e.target.id === 'modal-backdrop') closeModal();
+  });
+
   // =======================
-  // SETTINGS RENDER (ADD-ON)
+  // SETTINGS
   // =======================
   function renderSwatches() {
-    const accent = localStorage.getItem('brainx_accent') || DEFAULT_ACCENT;
-    const bg = localStorage.getItem('brainx_bg') || DEFAULT_BG;
-
-    const accentBox = document.getElementById('accent-swatches');
-    accentBox.innerHTML = ACCENT_PRESETS.map(c =>
-      `<div class="swatch ${c.toLowerCase() === accent.toLowerCase() ? 'active' : ''}" style="background:${c}" data-accent="${c}"></div>`
+    const aBox = document.getElementById('accent-swatches');
+    aBox.innerHTML = ACCENT_PRESETS.map(c =>
+      `<button class="swatch" data-kind="accent" data-color="${c}" style="background:${c}"></button>`
     ).join('');
-    accentBox.querySelectorAll('.swatch').forEach(sw => {
-      sw.addEventListener('click', () => {
-        applyAccent(sw.dataset.accent);
-        document.getElementById('accent-picker').value = sw.dataset.accent;
-        renderSwatches();
-        haptic('light');
-      });
-    });
 
-    const bgBox = document.getElementById('bg-swatches');
-    bgBox.innerHTML = BG_PRESETS.map(c =>
-      `<div class="swatch ${c.toLowerCase() === bg.toLowerCase() ? 'active' : ''}" style="background:${c}" data-bg="${c}"></div>`
+    const bBox = document.getElementById('bg-swatches');
+    bBox.innerHTML = BG_PRESETS.map(c =>
+      `<button class="swatch" data-kind="bg" data-color="${c}" style="background:${c}"></button>`
     ).join('');
-    bgBox.querySelectorAll('.swatch').forEach(sw => {
+
+    document.querySelectorAll('.swatch').forEach(sw => {
       sw.addEventListener('click', () => {
-        applyBg(sw.dataset.bg);
-        document.getElementById('bg-picker').value = sw.dataset.bg;
-        renderSwatches();
-        haptic('light');
-      });
-    });
-  }
-
-  function setupSettingsListeners() {
-    document.getElementById('accent-picker').addEventListener('input', e => {
-      applyAccent(e.target.value);
-      renderSwatches();
-    });
-    document.getElementById('bg-picker').addEventListener('input', e => {
-      applyBg(e.target.value);
-      renderSwatches();
-    });
-
-    document.querySelectorAll('.lang-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        lang = btn.dataset.lang;
-        localStorage.setItem('brainx_lang', lang);
-        applyI18n();
-        renderCasesList();
-        renderGlobal();
-        if (document.getElementById('view-case-detail').classList.contains('active')) {
-          renderCaseDetail();
+        const c = sw.dataset.color;
+        if (sw.dataset.kind === 'accent') {
+          applyAccent(c);
+          document.getElementById('accent-picker').value = c;
+        } else {
+          applyBg(c);
+          document.getElementById('bg-picker').value = c;
         }
         haptic('light');
-      });
-    });
-
-    document.getElementById('btn-reset-settings').addEventListener('click', () => {
-      applyAccent(DEFAULT_ACCENT);
-      applyBg(DEFAULT_BG);
-      document.getElementById('accent-picker').value = DEFAULT_ACCENT;
-      document.getElementById('bg-picker').value = DEFAULT_BG;
-      renderSwatches();
-      haptic('light');
-      toast(lang === 'ru' ? 'Настройки сброшены' : 'Settings reset');
-    });
-  }
-
-  // =======================
-  // LIVE FEED + PLAYER PROFILES (ADD-ON)
-  // =======================
-  const BOT_PLAYERS = [
-    { id: 'BX100001', name: '@Alex',   letter: 'A', balance: 1250, casesOpened: 245, upgrades: 67,  bestDrop: 'dragon_aquanini' },
-    { id: 'BX100002', name: '@Masha',  letter: 'M', balance: 890,  casesOpened: 132, upgrades: 41,  bestDrop: 'hydra' },
-    { id: 'BX100003', name: '@Dima',   letter: 'D', balance: 340,  casesOpened: 78,  upgrades: 19,  bestDrop: 'cerberus' },
-    { id: 'BX100004', name: '@Kira',   letter: 'K', balance: 2100, casesOpened: 401, upgrades: 128, bestDrop: 'dragon_cannelloni' },
-    { id: 'BX100005', name: '@Sanya',  letter: 'S', balance: 560,  casesOpened: 95,  upgrades: 33,  bestDrop: 'fragola' },
-    { id: 'BX100006', name: '@Nikita', letter: 'N', balance: 1450, casesOpened: 289, upgrades: 74,  bestDrop: 'pretzo_robo' },
-    { id: 'BX100007', name: '@Lera',   letter: 'L', balance: 720,  casesOpened: 156, upgrades: 52,  bestDrop: 'capitano_moby' },
-    { id: 'BX100008', name: '@Vlad',   letter: 'V', balance: 1980, casesOpened: 367, upgrades: 111, bestDrop: 'tralaledon' }
-  ];
-
-  let liveFeed = [];
-  const LIVE_MAX = 12;
-
-  function pickRandom(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
-
-  function makeBotDrop() {
-    const player = pickRandom(BOT_PLAYERS);
-    const c = CASES[pickRandom(Object.keys(CASES))];
-    const total = c.drops.reduce((s, d) => s + d.weight, 0);
-    let r = Math.random() * total;
-    let chosen = c.drops[0];
-    for (const d of c.drops) { r -= d.weight; if (r <= 0) { chosen = d; break; } }
-    const def = ITEM_DEFS[chosen.itemId];
-    return {
-      playerId: player.id,
-      playerName: player.name,
-      letter: player.letter,
-      itemId: chosen.itemId,
-      itemName: def.name,
-      itemAsset: def.asset,
-      itemPrice: def.price,
-      rare: def.price >= 200
-    };
-  }
-
-  function renderLiveTrack() {
-    const track = document.getElementById('live-track');
-    if (!track) return;
-    const html = liveFeed.map(it => `
-      <button class="live-item ${it.rare ? 'rare' : ''}" data-player-id="${it.playerId}">
-        <span class="live-avatar">${it.letter}</span>
-        <span class="live-name">${it.playerName}</span>
-        <img class="live-item-img" data-asset="${it.itemAsset}" alt="" />
-        <span class="live-price">${it.itemPrice} X</span>
-      </button>
-    `).join('');
-    track.innerHTML = html + html;
-    track.style.transform = `translateX(${-liveOffset}px)`;
-    track.querySelectorAll('img[data-asset]').forEach(img => setImg(img, img.dataset.asset));
-    track.querySelectorAll('.live-item').forEach(el => {
-      el.addEventListener('click', () => {
-        haptic('light');
-        openPlayerProfile(el.dataset.playerId);
+        refreshSettingsUI();
       });
     });
   }
 
-  function pushLiveDrop(item) {
-    liveFeed.unshift(item);
-    if (liveFeed.length > LIVE_MAX) liveFeed.pop();
-    renderLiveTrack();
-  }
+  function refreshSettingsUI() {
+    const acc = (localStorage.getItem('brainx_accent') || DEFAULT_ACCENT).toLowerCase();
+    const bg = (localStorage.getItem('brainx_bg') || DEFAULT_BG).toLowerCase();
 
-  function startLiveFeed() {
-    liveFeed = [];
-    for (let i = 0; i < LIVE_MAX; i++) liveFeed.push(makeBotDrop());
-    renderLiveTrack();
-    setInterval(() => pushLiveDrop(makeBotDrop()), 4500);
-  }
-
-  // JS-driven marquee (smooth, doesn't restart on updates)
-  let liveOffset = 0;
-  function animateLive() {
-    const track = document.getElementById('live-track');
-    if (!track) {
-      requestAnimationFrame(animateLive);
-      return;
-    }
-    const halfWidth = track.scrollWidth / 2;
-    if (halfWidth > 0) {
-      liveOffset += 0.6;
-      if (liveOffset >= halfWidth) liveOffset -= halfWidth;
-      track.style.transform = `translateX(${-liveOffset}px)`;
-    }
-    requestAnimationFrame(animateLive);
-  }
-
-  // --- Player profile modal ---
-  function openPlayerProfile(playerId) {
-    const player = BOT_PLAYERS.find(p => p.id === playerId);
-
-    // Self profile (clicked own drop in live feed)
-    if (playerId === 'me' || !player) {
-      const meName = document.getElementById('user-name')?.textContent || '@Player';
-      const meId = document.getElementById('user-id')?.textContent || 'BX000000';
-      const meLetter = document.getElementById('avatar-letter')?.textContent || 'P';
-      const bestDef = state.bestDrop ? ITEM_DEFS[state.bestDrop.itemId] : null;
-
-      openModalCentered(t('player_profile'), `
-        <div class="pp-wrap">
-          <div class="pp-top">
-            <div class="pp-avatar">${meLetter}</div>
-            <div>
-              <div class="pp-name">${meName}</div>
-              <div class="pp-id">ID: ${meId}</div>
-            </div>
-          </div>
-          <div class="pp-stats">
-            <div class="pp-stat"><div class="pp-stat-val">${state.stats.casesOpened}</div><div class="pp-stat-label">${t('cases_short')}</div></div>
-            <div class="pp-stat"><div class="pp-stat-val">${state.stats.upgrades}</div><div class="pp-stat-label">${t('upgrades_short')}</div></div>
-            <div class="pp-stat"><div class="pp-stat-val">${state.balance}</div><div class="pp-stat-label">${t('balance_short')}</div></div>
-          </div>
-          ${bestDef ? `
-          <div class="pp-best">
-            <div class="pp-best-label">${t('best_drop')}</div>
-            <div class="pp-best-row">
-              <img data-asset="${bestDef.asset}" alt="" />
-              <div>
-                <div class="pp-best-name">${bestDef.name}</div>
-                <div class="pp-best-price">${bestDef.price} X</div>
-              </div>
-            </div>
-          </div>` : ''}
-          <button class="btn btn-ghost btn-block" id="pp-close">${t('ok_btn')}</button>
-        </div>
-      `);
-      const c = document.getElementById('modal-content');
-      c.querySelectorAll('img[data-asset]').forEach(img => setImg(img, img.dataset.asset));
-      document.getElementById('pp-close')?.addEventListener('click', closeModal);
-      return;
-    }
-
-    // Bot profile
-    const bestDef = player.bestDrop ? ITEM_DEFS[player.bestDrop] : null;
-    const recent = [];
-    for (let i = 0; i < 3; i++) {
-      const c = CASES[pickRandom(Object.keys(CASES))];
-      recent.push(pickRandom(c.drops).itemId);
-    }
-    const recentHtml = recent.map(id => {
-      const def = ITEM_DEFS[id];
-      return `
-        <div class="pp-recent-row">
-          <img data-asset="${def.asset}" alt="" />
-          <span class="pp-recent-name">${def.name}</span>
-          <span class="pp-recent-price">${def.price} X</span>
-        </div>`;
-    }).join('');
-
-    openModalCentered(t('player_profile'), `
-      <div class="pp-wrap">
-        <div class="pp-top">
-          <div class="pp-avatar">${player.letter}</div>
-          <div>
-            <div class="pp-name">${player.name}</div>
-            <div class="pp-id">ID: ${player.id}</div>
-          </div>
-        </div>
-        <div class="pp-stats">
-          <div class="pp-stat"><div class="pp-stat-val">${player.casesOpened}</div><div class="pp-stat-label">${t('cases_short')}</div></div>
-          <div class="pp-stat"><div class="pp-stat-val">${player.upgrades}</div><div class="pp-stat-label">${t('upgrades_short')}</div></div>
-          <div class="pp-stat"><div class="pp-stat-val">${player.balance}</div><div class="pp-stat-label">${t('balance_short')}</div></div>
-        </div>
-        ${bestDef ? `
-        <div class="pp-best">
-          <div class="pp-best-label">${t('best_drop')}</div>
-          <div class="pp-best-row">
-            <img data-asset="${bestDef.asset}" alt="" />
-            <div>
-              <div class="pp-best-name">${bestDef.name}</div>
-              <div class="pp-best-price">${bestDef.price} X</div>
-            </div>
-          </div>
-        </div>` : ''}
-        <div class="pp-recent">
-          <div class="pp-recent-label">${t('recent_drops')}</div>
-          ${recentHtml}
-        </div>
-        <button class="btn btn-cyan btn-block" id="pp-add-friend">${t('add_friend')}</button>
-      </div>
-    `);
-
-    const content = document.getElementById('modal-content');
-    content.querySelectorAll('img[data-asset]').forEach(img => setImg(img, img.dataset.asset));
-    document.getElementById('pp-add-friend')?.addEventListener('click', () => {
-      haptic('success');
-      toast(t('friend_sent'));
+    document.querySelectorAll('.swatch[data-kind="accent"]').forEach(s => {
+      s.classList.toggle('active', s.dataset.color.toLowerCase() === acc);
     });
-  }
-
-  // --- Top players list in profile ---
-  function renderTopPlayers() {
-    const box = document.getElementById('players-list');
-    if (!box) return;
-    const sorted = [...BOT_PLAYERS].sort((a, b) => b.casesOpened - a.casesOpened).slice(0, 5);
-    box.innerHTML = sorted.map((p, i) => `
-      <button class="player-row" data-player-id="${p.id}">
-        <span class="player-rank">#${i + 1}</span>
-        <span class="player-avatar">${p.letter}</span>
-        <span class="player-name">${p.name}</span>
-        <span class="player-cases">${p.casesOpened} ${t('cases_short')}</span>
-      </button>
-    `).join('');
-    box.querySelectorAll('.player-row').forEach(el => {
-      el.addEventListener('click', () => {
-        haptic('light');
-        openPlayerProfile(el.dataset.playerId);
-      });
+    document.querySelectorAll('.swatch[data-kind="bg"]').forEach(s => {
+      s.classList.toggle('active', s.dataset.color.toLowerCase() === bg);
     });
-  }
+    document.querySelectorAll('.lang-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.lang === lang);
+    });
 
-  // =======================
-  // INIT (ADD-ON)
-  // =======================
-  (function init() {
-    // apply saved settings
-    applyAccent(localStorage.getItem('brainx_accent') || DEFAULT_ACCENT);
-    applyBg(localStorage.getItem('brainx_bg') || DEFAULT_BG);
     document.getElementById('accent-picker').value = localStorage.getItem('brainx_accent') || DEFAULT_ACCENT;
     document.getElementById('bg-picker').value = localStorage.getItem('brainx_bg') || DEFAULT_BG;
+  }
 
-    applyI18n();
-    renderSwatches();
-    setupSettingsListeners();
-    renderCasesList();
-    renderGlobal();
-    updateFreeTimer();
-    updateUpgradeUI();
-
-    // live feed + top players
-    startLiveFeed();
-    renderTopPlayers();
-    requestAnimationFrame(animateLive);
-
-    // modal backdrop click to close
-    document.getElementById('modal-backdrop').addEventListener('click', (e) => {
-      if (e.target === e.currentTarget) closeModal();
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      applyLang(b.dataset.lang);
+      haptic('light');
     });
-  })();
+  });
+
+  document.getElementById('accent-picker').addEventListener('input', e => {
+    applyAccent(e.target.value);
+    refreshSettingsUI();
+  });
+
+  document.getElementById('bg-picker').addEventListener('input', e => {
+    applyBg(e.target.value);
+    refreshSettingsUI();
+  });
+
+  document.getElementById('btn-reset-settings').addEventListener('click', () => {
+    applyAccent(DEFAULT_ACCENT);
+    applyBg(DEFAULT_BG);
+    applyLang('ru');
+    haptic('success');
+  });
+
+  function applyLang(newLang) {
+    lang = newLang === 'en' ? 'en' : 'ru';
+    localStorage.setItem('brainx_lang', lang);
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      el.textContent = t(el.dataset.i18n);
+    });
+
+    renderGlobal();
+    updateUpgradeUI();
+    refreshSettingsUI();
+  }
+
+  // =======================
+  // BOOT
+  // =======================
+  hydrateCoins(document);
+  renderSwatches();
+  applyAccent(localStorage.getItem('brainx_accent') || DEFAULT_ACCENT);
+  applyBg(localStorage.getItem('brainx_bg') || DEFAULT_BG);
+  applyLang(localStorage.getItem('brainx_lang') || 'ru');
+  updateRing(0);
+  updateUpgradeUI();
 </script>
 </body>
 </html>
