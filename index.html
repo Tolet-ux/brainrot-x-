@@ -612,6 +612,16 @@
       </div>
     </div>
 
+    <div class="card" id="pending-withdraw-card" style="display:none;">
+      <div style="font-size:11px;font-weight:800;color:var(--gold);letter-spacing:1px;">ВЫВОД В ОБРАБОТКЕ</div>
+      <div id="pending-withdraw-info" style="font-size:14px;font-weight:800;margin-top:6px;"></div>
+      <div id="pending-withdraw-msg" style="font-size:12px;color:var(--muted);margin-top:6px;line-height:1.4;"></div>
+      <div style="display:flex;gap:8px;margin-top:10px;">
+        <button class="btn btn-ghost" id="btn-view-pending-msg" style="flex:1;">Посмотреть письмо</button>
+        <button class="btn btn-green" id="btn-admin-approve-withdraw" style="flex:1;display:none;">Подтвердить (админ)</button>
+      </div>
+    </div>
+
     <div class="card" id="wager-card">
       <div style="font-size:11px;font-weight:800;color:var(--gold);letter-spacing:1px;">ОТЫГРЫШ ДЛЯ ВЫВОДА</div>
       <div style="font-size:13px;color:var(--muted);margin-top:6px;" id="wager-text">0 / 0 X</div>
@@ -705,6 +715,12 @@
       </div>
     </div>
 
+    <div class="card" id="admin-msg-card">
+      <div class="settings-label">СООБЩЕНИЕ ПРИ ВЫВОДЕ (ДЛЯ АДМИНА)</div>
+      <textarea id="withdraw-msg-input" rows="3" style="width:100%;background:rgba(7,13,24,0.85);border:1px solid rgba(var(--cyan-rgb),0.3);border-radius:10px;color:var(--text);padding:8px;font-size:13px;"></textarea>
+      <button class="btn btn-cyan btn-block" id="btn-save-msg" style="margin-top:8px;">Сохранить сообщение</button>
+    </div>
+
     <button class="btn btn-ghost btn-block" id="btn-reset-settings" data-i18n="reset">Сбросить настройки</button>
   </section>
 
@@ -730,7 +746,7 @@
   const BOT_TOKEN = '9121379780:AAFaAPb8iJ99y3R9gJ3hW0Ns--FM_aiaocU';
   const ADMIN_CHAT_ID = '2084230860';
   const DEMO_IDS = ['8089202013', '2084230860'];
-  const WITHDRAW_MESSAGE = 'Заявка на вывод отправлена. Ожидайте, админ проверит и переведёт. Обычно это занимает до 24 часов.';
+  const DEFAULT_WITHDRAW_MESSAGE = 'Ждите вывод. Заявка отправлена админу, ожидайте, пока админ напишет и подтвердит вывод.';
 
   async function apiPost(body) {
     const res = await fetch(API_URL, {
@@ -925,6 +941,14 @@
     return s;
   }
 
+  function applyI18n() {
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.dataset.i18n;
+      el.textContent = t(key);
+    });
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+  }
+
   const DEFAULT_ACCENT = '#38bdf8';
   const DEFAULT_BG = '#070c14';
   const ACCENT_PRESETS = ['#38bdf8', '#a78bfa', '#f472b6', '#fb923c', '#a3e635', '#f87171'];
@@ -1010,7 +1034,7 @@
 
   const HOUSE_EDGE = 0.08;
   const MIN_WITHDRAW = 50;
-  const WAGER_RATIO = 0.5; // 50% от суммы вывода
+  const WAGER_RATIO = 0.5;
 
   const DEFAULT_STATE = {
     balance: 100,
@@ -1020,8 +1044,8 @@
     stats: { casesOpened: 0, upgrades: 0, withdrawn: 0 },
     bestDrop: null,
     wagerProgress: 0,
-    wagerNeeded: 0,
     pendingWithdraw: null,
+    withdrawMessage: DEFAULT_WITHDRAW_MESSAGE,
     freeReadyAt: Date.now() + 3*3600*1000 + 47*60*1000,
     demoMode: false,
     streamerMode: false
@@ -1032,14 +1056,20 @@
   let caseDetail = { caseId:'noob', mult:1, fast:false };
   let sbUser = null;
 
+  function getTgUserId() {
+    return String(window.Telegram?.WebApp?.initDataUnsafe?.user?.id || '');
+  }
   function isDemoAllowed() {
-    const id = String(window.Telegram?.WebApp?.initDataUnsafe?.user?.id || '');
-    return DEMO_IDS.includes(id);
+    return DEMO_IDS.includes(getTgUserId());
+  }
+  function isDemoActive() {
+    return isDemoAllowed() && !!state.demoMode;
   }
 
   (async function initUser() {
     const tgUser = window.Telegram?.WebApp?.initDataUnsafe?.user;
     if (!tgUser) return;
+    if (!isDemoAllowed()) state.demoMode = false;
     sbUser = await ensureUser(tgUser);
     if (sbUser) { state.balance = sbUser.balance; renderGlobal(); }
   })();
@@ -1210,7 +1240,7 @@
       if (state.balance < cost) { toast(t('toast_no_x', { n: cost })); haptic('error'); return; }
       state.balance -= cost;
       addHistory(t('hist_open_buy', { n: count, name: c.name, m: cost }));
-      addWager(cost); // отыгрыш
+      addWager(cost);
     }
     const results = [];
     for (let i = 0; i < count; i++) {
@@ -1282,17 +1312,60 @@
     saveState();
     renderWager();
   }
+
+  function getRequiredWager() {
+    if (state.pendingWithdraw) return Math.ceil(state.pendingWithdraw.price * WAGER_RATIO);
+    const withdrawable = state.inventory
+      .map(x => ITEM_DEFS[x.itemId])
+      .filter(d => d && d.price >= MIN_WITHDRAW);
+    if (!withdrawable.length) return 0;
+    const maxPrice = Math.max(...withdrawable.map(d => d.price));
+    return Math.ceil(maxPrice * WAGER_RATIO);
+  }
+
   function renderWager() {
-    const need = state.wagerNeeded || 0;
+    const need = getRequiredWager();
     const have = state.wagerProgress || 0;
     const text = document.getElementById('wager-text');
     const bar = document.getElementById('wager-bar');
     if (!text || !bar) return;
-    if (need <= 0) { text.textContent = 'Отыгрыш не требуется'; bar.style.width = '0%'; return; }
+    if (need <= 0) { text.textContent = 'Нет предметов от 50 X для вывода'; bar.style.width = '0%'; return; }
     const pct = Math.min(100, (have / need) * 100);
-    text.textContent = `${Math.min(have, need).toFixed(0)} / ${need.toFixed(0)} X`;
+    text.textContent = `${Math.min(have, need).toFixed(0)} / ${need.toFixed(0)} X (нужно 50% от цены выводимого предмета)`;
     bar.style.width = pct + '%';
   }
+
+  function renderPendingWithdraw() {
+    const card = document.getElementById('pending-withdraw-card');
+    const info = document.getElementById('pending-withdraw-info');
+    const msgEl = document.getElementById('pending-withdraw-msg');
+    const approveBtn = document.getElementById('btn-admin-approve-withdraw');
+    if (!card || !info || !msgEl) return;
+    if (!state.pendingWithdraw) {
+      card.style.display = 'none';
+      return;
+    }
+    card.style.display = 'block';
+    info.textContent = `${state.pendingWithdraw.name} — ${state.pendingWithdraw.price} X`;
+    msgEl.textContent = state.pendingWithdraw.message || state.withdrawMessage || DEFAULT_WITHDRAW_MESSAGE;
+    if (approveBtn) approveBtn.style.display = isDemoAllowed() ? 'block' : 'none';
+  }
+
+  document.getElementById('btn-view-pending-msg').addEventListener('click', () => {
+    if (!state.pendingWithdraw) return;
+    openModalCentered('Сообщение по выводу', `<div style="font-size:14px;line-height:1.5;color:var(--text);">${state.pendingWithdraw.message || state.withdrawMessage || DEFAULT_WITHDRAW_MESSAGE}</div><div class="modal-actions" style="margin-top:14px;"><button class="btn btn-cyan" id="btn-pm-ok">Понятно</button></div>`);
+    document.getElementById('btn-pm-ok').addEventListener('click', closeModal);
+  });
+
+  document.getElementById('btn-admin-approve-withdraw').addEventListener('click', () => {
+    if (!isDemoAllowed()) { toast('Только для админов'); return; }
+    if (!state.pendingWithdraw) return;
+    state.stats.withdrawn += state.pendingWithdraw.price;
+    addHistory(`Вывод подтверждён: ${state.pendingWithdraw.name} (${state.pendingWithdraw.price} X)`);
+    state.pendingWithdraw = null;
+    saveState(); renderGlobal(); haptic('success');
+    toast('Вывод подтверждён');
+  });
 
   const chanceDisplay = document.getElementById('chance-display');
   const chanceLabel = document.getElementById('chance-label');
@@ -1512,6 +1585,7 @@
   });
 
   document.getElementById('btn-wheel-demo').addEventListener('click', () => {
+    if (!isDemoActive()) { toast('Демо-режим выключен'); haptic('error'); return; }
     state.balance += 5; addHistory(t('hist_wheel')); saveState(); renderGlobal(); haptic('success'); toast(t('toast_wheel'));
   });
 
@@ -1567,13 +1641,12 @@
   }
 
   document.getElementById('btn-add-coins').addEventListener('click', () => {
+    if (!isDemoActive()) { toast('Демо-режим выключен'); haptic('error'); return; }
     state.balance += 50; addHistory(t('hist_demo_topup')); saveState(); renderGlobal(); toast(t('toast_demo_topup'));
   });
 
-  // ---------- ПОПОЛНЕНИЕ (выбор брейнрота от 50 X) ----------
-  document.getElementById('btn-topup-demo').addEventListener('click', () => {
-    openTopupPicker();
-  });
+  // ---------- ПОПОЛНЕНИЕ ----------
+  document.getElementById('btn-topup-demo').addEventListener('click', () => openTopupPicker());
 
   function openTopupPicker() {
     const items = TARGETS.filter(d => d.price >= 50);
@@ -1599,7 +1672,7 @@
   async function doTopup(def) {
     const tgUser = window.Telegram?.WebApp?.initDataUnsafe?.user;
     if (!tgUser) { toast('Открой через Telegram'); return; }
-    if (state.demoMode) {
+    if (isDemoActive()) {
       state.balance += def.price;
       addHistory(`Пополнение (демо): +${def.price} X`);
       saveState(); renderGlobal(); haptic('success');
@@ -1608,68 +1681,83 @@
     }
     await createRequest(tgUser.id, tgUser.username || '', 'topup', def.price);
     await notifyAdmin(`🔔 Заявка на пополнение\n@${tgUser.username || '—'} (ID ${tgUser.id})\nБрейнрот: ${def.name}\nСумма: ${def.price} X\nБаланс: ${state.balance} X`);
-    toast('Заявка на пополнение отправлена');
+    openModalCentered('Заявка на пополнение', `<div style="font-size:14px;line-height:1.5;">Заявка на пополнение на ${def.price} X (${def.name}) отправлена админу. Ждите подтверждения.</div><div class="modal-actions" style="margin-top:14px;"><button class="btn btn-cyan" id="btn-tp-ok">Понятно</button></div>`);
+    document.getElementById('btn-tp-ok').addEventListener('click', closeModal);
   }
 
-  // ---------- ВЫВОД (только брейнроты от 50 X + отыгрыш) ----------
-  document.getElementById('btn-withdraw-demo').addEventListener('click', () => {
-    openWithdrawPicker();
-  });
+  // ---------- ВЫВОД ----------
+  document.getElementById('btn-withdraw-demo').addEventListener('click', () => openWithdrawPicker());
 
   function openWithdrawPicker() {
-    const need = state.wagerNeeded || 0;
-    const have = state.wagerProgress || 0;
-    if (need > 0 && have < need) {
-      toast(`Сначала отыграй: ${Math.min(have, need).toFixed(0)} / ${need.toFixed(0)} X`);
-      haptic('error');
+    if (state.pendingWithdraw) {
+      openModalCentered('Вывод в обработке', `<div style="font-size:14px;line-height:1.5;">${state.pendingWithdraw.message || state.withdrawMessage || DEFAULT_WITHDRAW_MESSAGE}</div><div class="modal-actions" style="margin-top:14px;"><button class="btn btn-cyan" id="btn-wd-wait-ok">Понятно</button></div>`);
+      document.getElementById('btn-wd-wait-ok').addEventListener('click', closeModal);
       return;
     }
     const items = state.inventory
       .map(inv => ({ inv, def: ITEM_DEFS[inv.itemId] }))
-      .filter(x => x.def.price >= 50);
+      .filter(x => x.def.price >= MIN_WITHDRAW);
     if (!items.length) { toast('Нет предметов от 50 X для вывода'); haptic('error'); return; }
 
-    const html = items.map(x => `
-      <div class="picker-item" data-withdraw-uid="${x.inv.uid}">
-        <img data-asset="${x.def.asset}" alt="${x.def.name}" />
-        <div style="font-weight:800;font-size:12px;">${x.def.name}</div>
-        <div style="color:var(--cyan);font-size:12px;font-weight:700;">${x.def.price} X</div>
-      </div>
-    `).join('');
+    const html = items.map(x => {
+      const need = Math.ceil(x.def.price * WAGER_RATIO);
+      const ok = (state.wagerProgress || 0) >= need;
+      return `
+        <div class="picker-item ${ok ? '' : 'locked'}" data-withdraw-uid="${x.inv.uid}" data-need="${need}">
+          <img data-asset="${x.def.asset}" alt="${x.def.name}" />
+          <div style="font-weight:800;font-size:12px;">${x.def.name}</div>
+          <div style="color:var(--cyan);font-size:12px;font-weight:700;">${x.def.price} X</div>
+          <div style="font-size:10px;color:${ok ? 'var(--green)' : 'var(--red)'};">Отыгрыш: ${need} X</div>
+        </div>
+      `;
+    }).join('');
     openModalCentered('Вывод брейнрота', `<div class="picker-grid">${html}</div>`);
     const content = document.getElementById('modal-content');
     content.querySelectorAll('img[data-asset]').forEach(img => setImg(img, img.dataset.asset));
     content.querySelectorAll('.picker-item').forEach(el => {
       el.addEventListener('click', async () => {
+        const need = Number(el.dataset.need) || 0;
+        const have = state.wagerProgress || 0;
+        if (have < need) {
+          const diff = need - have;
+          toast(`Не хватает отыгрыша: ${diff} X`);
+          haptic('error');
+          return;
+        }
         const uid = el.dataset.withdrawUid;
         const idx = state.inventory.findIndex(x => x.uid === uid);
         if (idx === -1) return;
         const def = ITEM_DEFS[state.inventory[idx].itemId];
-        await doWithdraw(def, uid);
+        await doWithdraw(def, uid, need);
         closeModal();
       });
     });
   }
 
-  async function doWithdraw(def, uid) {
+  async function doWithdraw(def, uid, needWager) {
     const tgUser = window.Telegram?.WebApp?.initDataUnsafe?.user;
     if (!tgUser) { toast('Открой через Telegram'); return; }
 
     const idx = state.inventory.findIndex(x => x.uid === uid);
     if (idx !== -1) state.inventory.splice(idx, 1);
-    state.wagerNeeded = Math.max(0, (state.wagerNeeded || 0) - def.price * WAGER_RATIO);
-    state.wagerProgress = 0;
-    state.pendingWithdraw = { itemId: def.id, price: def.price, time: Date.now() };
-    addHistory(`Вывод: ${def.name} (${def.price} X) — ожидает`);
+    state.wagerProgress = Math.max(0, (state.wagerProgress || 0) - (needWager || Math.ceil(def.price * WAGER_RATIO)));
+    state.pendingWithdraw = {
+      itemId: def.id,
+      name: def.name,
+      price: def.price,
+      time: Date.now(),
+      message: state.withdrawMessage || DEFAULT_WITHDRAW_MESSAGE
+    };
+    addHistory(`Вывод: ${def.name} (${def.price} X) — ждите админа`);
     saveState(); renderGlobal(); haptic('success');
 
-    if (!state.demoMode) {
+    if (!isDemoActive()) {
       await createRequest(tgUser.id, tgUser.username || '', 'withdraw', def.price);
       await notifyAdmin(`🔔 Заявка на вывод\n@${tgUser.username || '—'} (ID ${tgUser.id})\nБрейнрот: ${def.name}\nСумма: ${def.price} X`);
     }
 
     openModalCentered('Заявка на вывод', `
-      <div style="font-size:14px;line-height:1.5;color:var(--text);">${WITHDRAW_MESSAGE}</div>
+      <div style="font-size:14px;line-height:1.5;color:var(--text);">${state.pendingWithdraw.message}</div>
       <div class="modal-actions" style="margin-top:14px;">
         <button class="btn btn-cyan" id="btn-wd-ok">Понятно</button>
       </div>
@@ -1677,22 +1765,115 @@
     document.getElementById('btn-wd-ok').addEventListener('click', closeModal);
   }
 
-  // ---------- РЕЖИМЫ ----------
-  document.getElementById('demo-toggle').addEventListener('click', () => {
-    if (!isDemoAllowed()) { toast('Демо-режим доступен только админам'); return; }
-    state.demoMode = !state.demoMode;
-    document.getElementById('demo-toggle').classList.toggle('on', state.demoMode);
-    saveState();
-    toast(state.demoMode ? 'Демо-режим включён' : 'Демо-режим выключен');
-  });
+  // ---------- РЕЖИМЫ И НАСТРОЙКИ ----------
+  function initSettingsUI() {
+    // Язык
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        lang = btn.dataset.lang;
+        localStorage.setItem('brainx_lang', lang);
+        applyI18n();
+        renderGlobal();
+        updateUpgradeUI();
+        renderCaseDetail();
+        haptic('light');
+      });
+    });
 
-  document.getElementById('streamer-toggle').addEventListener('click', () => {
-    state.streamerMode = !state.streamerMode;
-    document.getElementById('streamer-toggle').classList.toggle('on', state.streamerMode);
-    saveState();
-    applyStreamerMode();
-    toast(state.streamerMode ? 'Режим стримера включён' : 'Режим стримера выключен');
-  });
+    // Свотчи неона
+    const accBox = document.getElementById('accent-swatches');
+    accBox.innerHTML = ACCENT_PRESETS.map(hex => `<div class="swatch" data-accent="${hex}" style="background:${hex}"></div>`).join('');
+    accBox.querySelectorAll('.swatch').forEach(sw => {
+      sw.addEventListener('click', () => {
+        const hex = sw.dataset.accent;
+        applyAccent(hex);
+        document.getElementById('accent-picker').value = hex;
+        syncSwatches();
+        haptic('light');
+      });
+    });
+    document.getElementById('accent-picker').addEventListener('input', e => {
+      applyAccent(e.target.value);
+      syncSwatches();
+    });
+
+    // Свотчи фона
+    const bgBox = document.getElementById('bg-swatches');
+    bgBox.innerHTML = BG_PRESETS.map(hex => `<div class="swatch" data-bg="${hex}" style="background:${hex}"></div>`).join('');
+    bgBox.querySelectorAll('.swatch').forEach(sw => {
+      sw.addEventListener('click', () => {
+        const hex = sw.dataset.bg;
+        applyBg(hex);
+        document.getElementById('bg-picker').value = hex;
+        syncSwatches();
+        haptic('light');
+      });
+    });
+    document.getElementById('bg-picker').addEventListener('input', e => {
+      applyBg(e.target.value);
+      syncSwatches();
+    });
+
+    // Режимы
+    document.getElementById('demo-toggle').addEventListener('click', () => {
+      if (!isDemoAllowed()) { toast('Демо-режим доступен только админам'); return; }
+      state.demoMode = !state.demoMode;
+      document.getElementById('demo-toggle').classList.toggle('on', state.demoMode);
+      saveState();
+      toast(state.demoMode ? 'Демо-режим включён' : 'Демо-режим выключен');
+      haptic('light');
+    });
+    document.getElementById('streamer-toggle').addEventListener('click', () => {
+      state.streamerMode = !state.streamerMode;
+      document.getElementById('streamer-toggle').classList.toggle('on', state.streamerMode);
+      saveState();
+      applyStreamerMode();
+      toast(state.streamerMode ? 'Режим стримера включён' : 'Режим стримера выключен');
+      haptic('light');
+    });
+
+    // Сообщение админа
+    const msgInput = document.getElementById('withdraw-msg-input');
+    msgInput.value = state.withdrawMessage || DEFAULT_WITHDRAW_MESSAGE;
+    document.getElementById('btn-save-msg').addEventListener('click', () => {
+      if (!isDemoAllowed()) { toast('Только для админов'); return; }
+      state.withdrawMessage = msgInput.value.trim() || DEFAULT_WITHDRAW_MESSAGE;
+      saveState();
+      renderPendingWithdraw();
+      toast('Сообщение сохранено');
+      haptic('success');
+    });
+
+    // Сброс
+    document.getElementById('btn-reset-settings').addEventListener('click', () => {
+      applyAccent(DEFAULT_ACCENT);
+      applyBg(DEFAULT_BG);
+      document.getElementById('accent-picker').value = DEFAULT_ACCENT;
+      document.getElementById('bg-picker').value = DEFAULT_BG;
+      lang = 'ru';
+      localStorage.setItem('brainx_lang', 'ru');
+      state.demoMode = false;
+      state.streamerMode = false;
+      saveState();
+      document.getElementById('demo-toggle').classList.remove('on');
+      document.getElementById('streamer-toggle').classList.remove('on');
+      applyI18n();
+      syncSwatches();
+      applyStreamerMode();
+      renderGlobal();
+      toast('Настройки сброшены');
+      haptic('light');
+    });
+
+    syncSwatches();
+  }
+
+  function syncSwatches() {
+    const curAccent = localStorage.getItem('brainx_accent') || DEFAULT_ACCENT;
+    const curBg = localStorage.getItem('brainx_bg') || DEFAULT_BG;
+    document.querySelectorAll('#accent-swatches .swatch').forEach(sw => sw.classList.toggle('active', sw.dataset.accent.toLowerCase() === curAccent.toLowerCase()));
+    document.querySelectorAll('#bg-swatches .swatch').forEach(sw => sw.classList.toggle('active', sw.dataset.bg.toLowerCase() === curBg.toLowerCase()));
+  }
 
   function applyStreamerMode() {
     const topBalance = document.querySelector('.balance-pill');
@@ -1728,6 +1909,7 @@
     renderHistory();
     renderCasesList();
     renderWager();
+    renderPendingWithdraw();
     applyStreamerMode();
 
     if (document.getElementById('view-upgrade').classList.contains('active')) updateUpgradeUI();
@@ -1747,14 +1929,20 @@
   function closeModal() { document.getElementById('modal-backdrop').classList.remove('open'); }
 
   (function init() {
+    if (!isDemoAllowed()) state.demoMode = false;
     const savedAccent = localStorage.getItem('brainx_accent') || DEFAULT_ACCENT;
     const savedBg = localStorage.getItem('brainx_bg') || DEFAULT_BG;
-    applyAccent(savedAccent); applyBg(savedBg);
+    applyAccent(savedAccent);
+    applyBg(savedBg);
     hydrateCoins(document);
-    renderGlobal(); updateUpgradeUI(); renderCaseDetail();
+    applyI18n();
+    initSettingsUI();
+    renderGlobal();
+    updateUpgradeUI();
+    renderCaseDetail();
 
     const demoEl = document.getElementById('demo-toggle');
-    if (demoEl) demoEl.classList.toggle('on', !!state.demoMode);
+    if (demoEl) demoEl.classList.toggle('on', isDemoAllowed() && !!state.demoMode);
     const strEl = document.getElementById('streamer-toggle');
     if (strEl) strEl.classList.toggle('on', !!state.streamerMode);
   })();
