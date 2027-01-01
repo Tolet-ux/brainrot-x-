@@ -197,7 +197,6 @@
       margin-bottom: 14px;
     }
 
-    /* CASES LIST */
     .case-hero {
       display: flex;
       gap: 14px;
@@ -272,7 +271,6 @@
 
     .btn-block { width: 100%; }
 
-    /* CASE DETAIL */
     .case-detail-top {
       display: flex;
       align-items: center;
@@ -442,7 +440,6 @@
       background: rgba(var(--cyan-rgb), 0.16);
     }
 
-    /* BEST DROP BLOCK — ИСПРАВЛЕН */
     .best-drop-title {
       margin: 18px 0 8px;
       font-size: 12px;
@@ -601,7 +598,6 @@
       transform: rotate(45deg);
     }
 
-    /* UPGRADER */
     .upgrader-head {
       display: flex;
       align-items: center;
@@ -1014,7 +1010,6 @@
       border-color: rgba(52, 211, 153, 0.5);
     }
 
-    /* SETTINGS */
     .settings-label {
       font-size: 12px;
       font-weight: 800;
@@ -1093,7 +1088,6 @@
       box-shadow: 0 0 14px rgba(var(--cyan-rgb), 0.35);
     }
 
-    /* BOTTOM NAV */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -1146,7 +1140,6 @@
       box-shadow: 0 0 12px var(--cyan);
     }
 
-    /* MODALS */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1267,7 +1260,6 @@
       border-radius: 6px;
     }
 
-    /* CASE ROULETTE */
     .roulette-viewport {
       overflow: hidden;
       position: relative;
@@ -1323,7 +1315,6 @@
       color: var(--cyan);
     }
 
-    /* RESULT CARDS */
     .res-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -1399,7 +1390,6 @@
 
     .toast.show { opacity: 1; }
 
-    /* ОБРАБОТКА ФОНОВ КАРТИНОК */
     .img-dark-bg {
       mix-blend-mode: screen;
     }
@@ -1410,6 +1400,14 @@
       padding: 0;
       object-fit: contain;
       box-shadow: none;
+    }
+
+    .coin-ico.img-white-bg,
+    .brand img.img-white-bg {
+      background: transparent;
+      padding: 0;
+      box-shadow: none;
+      border-radius: 0;
     }
   </style>
 </head>
@@ -1435,13 +1433,11 @@
     </div>
   </header>
 
-  <!-- VIEW: CASES -->
   <section class="view active" id="view-cases">
     <div class="section-title" data-i18n="cases_title">Кейсы</div>
     <div id="cases-list"></div>
   </section>
 
-  <!-- VIEW: CASE DETAIL -->
   <section class="view" id="view-case-detail">
     <div class="case-detail-top">
       <button class="case-back-btn" id="btn-case-back">←</button>
@@ -1482,7 +1478,6 @@
       Открыть из инвентаря (0)
     </button>
 
-    <!-- BEST DROP — ИСПРАВЛЕНО -->
     <div class="best-drop-title" data-i18n="best_title">ЛУЧШЕЕ ЧТО МОЖЕТ ВЫПАСТЬ</div>
     <div class="best-drop-card" id="best-drop-case-click">
       <div class="best-glow"></div>
@@ -1501,7 +1496,6 @@
     <div class="case-drop-grid" id="case-drop-grid"></div>
   </section>
 
-  <!-- VIEW: UPGRADER -->
   <section class="view" id="view-upgrade">
     <div class="upgrader-head">
       <div class="section-title" style="margin:0;">
@@ -1581,7 +1575,6 @@
     </div>
   </section>
 
-  <!-- VIEW: FREE -->
   <section class="view" id="view-free">
     <div class="section-title" data-i18n="free_title">Бесплатно</div>
 
@@ -1604,7 +1597,6 @@
     </div>
   </section>
 
-  <!-- VIEW: PROFILE -->
   <section class="view" id="view-profile">
     <div class="section-title" data-i18n="profile_title">Профиль</div>
 
@@ -1677,7 +1669,6 @@
     </div>
   </section>
 
-  <!-- VIEW: SETTINGS -->
   <section class="view" id="view-settings">
     <div class="section-title" data-i18n="settings_title">Настройки</div>
 
@@ -1741,6 +1732,55 @@
 <div class="toast" id="toast"></div>
 
 <script>
+  // =======================
+  // GOOGLE SHEETS API
+  // =======================
+  const API_URL = 'https://script.google.com/macros/s/AKfycbxHDSgCYVRErp9Jy1_pAsFfwztq81LIXGLy1wvrTSY891VI4XAQUsRSD4iNQBzGZHMC/exec';
+  const BOT_TOKEN = '9121379780:AAFaAPb8iJ99y3R9gJ3hW0Ns--FM_aiaocU';
+  const ADMIN_CHAT_ID = '2084230860';
+
+  async function apiPost(body) {
+    const res = await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(body)
+    });
+    return res.json();
+  }
+
+  async function ensureUser(tgUser) {
+    if (!tgUser) return null;
+    return apiPost({
+      action: 'ensureUser',
+      telegram_id: tgUser.id,
+      username: tgUser.username || '',
+      first_name: tgUser.first_name || ''
+    });
+  }
+
+  async function setBalance(tgId, balance) {
+    return apiPost({ action: 'setBalance', telegram_id: tgId, balance });
+  }
+
+  async function addLog(tgId, username, action, amount, details) {
+    return apiPost({ action: 'addLog', telegram_id: tgId, username, action, amount, details });
+  }
+
+  async function createRequest(tgId, username, type, amount) {
+    return apiPost({ action: 'createRequest', telegram_id: tgId, username, type, amount });
+  }
+
+  async function notifyAdmin(text) {
+    if (!BOT_TOKEN || !ADMIN_CHAT_ID) return;
+    try {
+      await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ chat_id: ADMIN_CHAT_ID, text, parse_mode: 'HTML' })
+      });
+    } catch {}
+  }
+
   // =======================
   // ASSETS
   // =======================
@@ -1809,7 +1849,10 @@
     const info = ASSETS[key];
     el.decoding = 'async';
     el.classList.remove('img-dark-bg', 'img-white-bg');
-    if (info.darkBg) el.classList.add('img-dark-bg');
+
+    if (key === 'coin') {
+      el.classList.add('img-white-bg');
+    }
 
     const candidates = [info.primary, ...(info.alts || []), info.fallback];
     let idx = 0;
@@ -1831,10 +1874,9 @@
     });
   }
 
-  // PRELOAD
   (function preloadAssets() {
     const loader = document.getElementById('app-loader');
-    const keys = Object.keys(ASSETS).slice(0, 12); // основные, чтобы не ждать 30 картинок
+    const keys = Object.keys(ASSETS).slice(0, 12);
     const promises = keys.map(key => new Promise(resolve => {
       const info = ASSETS[key];
       const img = new Image();
@@ -1976,9 +2018,6 @@
     return s;
   }
 
-  // =======================
-  // COLORS
-  // =======================
   const DEFAULT_ACCENT = '#38bdf8';
   const DEFAULT_BG = '#070c14';
   const ACCENT_PRESETS = ['#38bdf8', '#a78bfa', '#f472b6', '#fb923c', '#a3e635', '#f87171'];
@@ -2033,11 +2072,7 @@
     localStorage.setItem('brainx_bg', hex);
   }
 
-  // =======================
-  // GAME DATA — 25 БРЕЙНРОТОВ + МОНЕТЫ
-  // =======================
   const ITEM_DEFS = {
-    // Монеты
     coins_2: { id: 'coins_2', name: '2 X', price: 2, asset: 'coin', kind: 'coins', amount: 2 },
     coins_5: { id: 'coins_5', name: '5 X', price: 5, asset: 'coin', kind: 'coins', amount: 5 },
     coins_7: { id: 'coins_7', name: '7 X', price: 7, asset: 'coin', kind: 'coins', amount: 7 },
@@ -2047,7 +2082,6 @@
     coins_100: { id: 'coins_100', name: '100 X', price: 100, asset: 'coin', kind: 'coins', amount: 100 },
     coins_250: { id: 'coins_250', name: '250 X', price: 250, asset: 'coin', kind: 'coins', amount: 250 },
 
-    // Брейнроты (25)
     spinny_hammy: { id: 'spinny_hammy', name: 'Spinny Hammy', price: 6, asset: 'spinny_hammy', kind: 'item' },
     p67: { id: 'p67', name: '67', price: 7, asset: 'p67', kind: 'item' },
     peschito: { id: 'peschito', name: 'Peschito Machito', price: 7, asset: 'peschito', kind: 'item' },
@@ -2076,12 +2110,8 @@
   };
 
   const BRAINROT_IDS = Object.keys(ITEM_DEFS).filter(k => ITEM_DEFS[k].kind === 'item');
-
   const TARGETS = BRAINROT_IDS.map(id => ITEM_DEFS[id]);
 
-  // =======================
-  // 4 КЕЙСА И ИХ ДРОПЫ
-  // =======================
   const CASES = {
     noob: {
       id: 'noob', name: 'Noob Case', price: 10, asset: 'noob_case',
@@ -2152,9 +2182,6 @@
   const HOUSE_EDGE = 0.08;
   const MIN_WITHDRAW = 50;
 
-  // =======================
-  // STATE
-  // =======================
   const DEFAULT_STATE = {
     balance: 100,
     caseInventory: { noob: 1, baf: 0, dragon: 0, aqua: 0 },
@@ -2171,6 +2198,17 @@
   let state = loadState();
   let upgradeUI = { leftTab: 'inventory', leftItem: null, target: null, fast: false, busy: false };
   let caseDetail = { caseId: 'noob', mult: 1, fast: false };
+  let sbUser = null;
+
+  (async function initUser() {
+    const tgUser = window.Telegram?.WebApp?.initDataUnsafe?.user;
+    if (!tgUser) return;
+    sbUser = await ensureUser(tgUser);
+    if (sbUser) {
+      state.balance = sbUser.balance;
+      renderGlobal();
+    }
+  })();
 
   function loadState() {
     try {
@@ -2187,9 +2225,6 @@
     localStorage.setItem('brainx_state_v2', JSON.stringify(state));
   }
 
-  // =======================
-  // TELEGRAM & HAPTICS
-  // =======================
   const tg = window.Telegram?.WebApp;
   if (tg) { tg.ready(); tg.expand(); }
 
@@ -2211,9 +2246,6 @@
     el._t = setTimeout(() => el.classList.remove('show'), 2000);
   }
 
-  // =======================
-  // NAVIGATION
-  // =======================
   function setView(viewId, navTab) {
     document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === viewId));
     document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === navTab));
@@ -2228,13 +2260,9 @@
     });
   });
 
-  // =======================
-  // CASES LIST
-  // =======================
   function renderCasesList() {
     const box = document.getElementById('cases-list');
     box.innerHTML = Object.values(CASES).map(c => {
-      const best = getBestDropForCase(c.id);
       return `
         <div class="card" data-case-card="${c.id}">
           <div class="case-hero" data-case-open="${c.id}">
@@ -2288,9 +2316,6 @@
     };
   }
 
-  // =======================
-  // CASE DETAIL
-  // =======================
   function openCaseDetail(caseId) {
     caseDetail.caseId = caseId;
     caseDetail.mult = 1;
@@ -2311,7 +2336,6 @@
     const heroImg = document.getElementById('case-detail-img');
     setImg(heroImg, c.asset);
 
-    // Мультипликаторы
     document.querySelectorAll('#case-mults .case-mult').forEach(btn => {
       const m = Number(btn.dataset.mult);
       btn.classList.toggle('active', m === caseDetail.mult);
@@ -2333,7 +2357,6 @@
     const fastBtn = document.getElementById('case-fast-btn');
     fastBtn.classList.toggle('active', caseDetail.fast);
 
-    // BEST DROP — ИСПРАВЛЕНО: динамически для каждого кейса
     const best = getBestDropForCase(c.id);
     const bestImg = document.getElementById('best-drop-img-detail');
     const bestName = document.getElementById('best-drop-name-detail');
@@ -2355,7 +2378,6 @@
       bestChance.textContent = '—';
     }
 
-    // Drops grid
     const grid = document.getElementById('case-drop-grid');
     grid.innerHTML = c.drops.map(row => {
       const def = ITEM_DEFS[row.itemId];
@@ -2410,9 +2432,6 @@
     return '#94a3b8';
   }
 
-  // =======================
-  // CASE OPENING & ROULETTE
-  // =======================
   function pickWeightedDrop(caseId) {
     const c = CASES[caseId];
     const total = c.drops.reduce((s, d) => s + d.weight, 0);
@@ -2460,6 +2479,12 @@
     saveState();
     renderGlobal();
     haptic('success');
+
+    const tgUser = window.Telegram?.WebApp?.initDataUnsafe?.user;
+    if (tgUser) {
+      addLog(tgUser.id, tgUser.username || '', 'case_open', cost, `${c.name} x${count}`);
+    }
+
     runCaseRouletteSequence(caseId, results);
   }
 
@@ -2597,9 +2622,6 @@
     }
   }
 
-  // =======================
-  // UPGRADER
-  // =======================
   const chanceDisplay = document.getElementById('chance-display');
   const chanceLabel = document.getElementById('chance-label');
   const btnUpgrade = document.getElementById('btn-do-upgrade');
@@ -2964,6 +2986,11 @@
         showUpgradeResult(false, chance);
       }
 
+      const tgUser = window.Telegram?.WebApp?.initDataUnsafe?.user;
+      if (tgUser) {
+        addLog(tgUser.id, tgUser.username || '', win ? 'upgrade_win' : 'upgrade_lose', leftVal, `chance ${chance}%`);
+      }
+
       upgradeUI.leftItem = null;
       upgradeUI.target = null;
       upgradeUI.busy = false;
@@ -2987,9 +3014,6 @@
     document.getElementById('btn-result-ok').addEventListener('click', closeModal);
   }
 
-  // =======================
-  // FREE TAB
-  // =======================
   setInterval(() => {
     const diff = Math.max(0, state.freeReadyAt - Date.now());
     const h = Math.floor(diff / 3600000);
@@ -3024,9 +3048,6 @@
     toast(t('toast_wheel'));
   });
 
-  // =======================
-  // PROFILE / INVENTORY / HISTORY
-  // =======================
   document.getElementById('tab-inv-btn').addEventListener('click', () => {
     document.getElementById('inventory-section').style.display = 'block';
     document.getElementById('history-section').style.display = 'none';
@@ -3093,6 +3114,11 @@
         renderGlobal();
         haptic('success');
         toast(t('toast_sold', { n: def.price }));
+
+        const tgUser = window.Telegram?.WebApp?.initDataUnsafe?.user;
+        if (tgUser) {
+          addLog(tgUser.id, tgUser.username || '', 'sell', def.price, def.name);
+        }
       });
     });
   }
@@ -3127,31 +3153,37 @@
     toast(t('toast_demo_topup'));
   });
 
-  document.getElementById('btn-topup-demo').addEventListener('click', () => {
-    state.balance += 50;
-    addHistory(t('hist_topup'));
-    saveState();
-    renderGlobal();
-    toast('+50 X');
+  document.getElementById('btn-topup-demo').addEventListener('click', async () => {
+    const tgUser = window.Telegram?.WebApp?.initDataUnsafe?.user;
+    if (!tgUser) { toast('Открой через Telegram'); return; }
+    await createRequest(tgUser.id, tgUser.username || '', 'topup', 50);
+    await addLog(tgUser.id, tgUser.username || '', 'topup_request', 50, 'Заявка на пополнение');
+    await notifyAdmin(`🔔 Заявка на пополнение\n@${tgUser.username || '—'} (ID ${tgUser.id})\nСумма: 50 X\nБаланс: ${state.balance} X`);
+    toast('Заявка на пополнение отправлена');
   });
 
-  document.getElementById('btn-withdraw-demo').addEventListener('click', () => {
+  document.getElementById('btn-withdraw-demo').addEventListener('click', async () => {
+    const tgUser = window.Telegram?.WebApp?.initDataUnsafe?.user;
+    if (!tgUser) { toast('Открой через Telegram'); return; }
     if (state.balance < MIN_WITHDRAW) {
       toast(t('toast_min_withdraw', { n: MIN_WITHDRAW }));
       return;
     }
-    const amt = state.balance;
-    state.balance = 0;
-    state.stats.withdrawn += amt;
-    addHistory(t('hist_withdraw', { n: amt }));
-    saveState();
-    renderGlobal();
-    toast(t('toast_withdraw', { n: amt }));
+    const amount = state.balance;
+    await createRequest(tgUser.id, tgUser.username || '', 'withdraw', amount);
+    await addLog(tgUser.id, tgUser.username || '', 'withdraw_request', amount, 'Заявка на вывод');
+    await notifyAdmin(`🔔 Заявка на вывод\n@${tgUser.username || '—'} (ID ${tgUser.id})\nСумма: ${amount} X\nБаланс: ${state.balance} X`);
+    toast('Заявка на вывод отправлена');
   });
 
-  // =======================
-  // GLOBAL RENDER
-  // =======================
+  let _lastSyncedBalance = null;
+  function syncBalance() {
+    if (!sbUser) return;
+    if (_lastSyncedBalance === state.balance) return;
+    _lastSyncedBalance = state.balance;
+    setBalance(sbUser.telegram_id, state.balance).catch(() => {});
+  }
+
   function renderGlobal() {
     document.getElementById('balance-text').textContent = state.balance;
     document.getElementById('profile-balance').textContent = state.balance;
@@ -3160,160 +3192,62 @@
       const u = tg.initDataUnsafe.user;
       const name = u.username ? '@' + u.username : (u.first_name || 'Player');
       document.getElementById('user-name').textContent = name;
+      document.getElementById('user-id').textContent = u.id;
       document.getElementById('avatar-letter').textContent = (u.first_name || 'P')[0].toUpperCase();
-      document.getElementById('user-id').textContent = 'BX' + u.id;
     }
 
     document.getElementById('stat-cases').textContent = state.stats.casesOpened;
     document.getElementById('stat-upgrades').textContent = state.stats.upgrades;
-    const totalCases = Object.values(state.caseInventory).reduce((a, b) => a + (b || 0), 0);
-    document.getElementById('stat-items').textContent = state.inventory.length + totalCases;
+    document.getElementById('stat-items').textContent = state.inventory.length;
     document.getElementById('stat-withdrawn').textContent = state.stats.withdrawn + ' X';
 
-    const bestCard = document.getElementById('best-drop-card');
-    if (state.bestDrop) {
-      const def = ITEM_DEFS[state.bestDrop.itemId];
-      bestCard.style.display = 'block';
-      setImg(document.getElementById('best-drop-img'), def.asset);
-      document.getElementById('best-drop-name').textContent = def.name;
-      document.getElementById('best-drop-price').textContent = def.price + ' X';
-    } else {
-      bestCard.style.display = 'none';
-    }
-
-    renderCasesList();
     renderInventory();
     renderHistory();
-    renderCaseDetail();
+    renderCasesList();
+
+    if (document.getElementById('view-upgrade').classList.contains('active')) {
+      updateUpgradeUI();
+    }
+    if (document.getElementById('view-case-detail').classList.contains('active')) {
+      renderCaseDetail();
+    }
+
+    syncBalance();
   }
 
-  // =======================
-  // MODAL HELPERS
-  // =======================
-  function setModalHTML(title, bodyHtml) {
+  function openModalCentered(title, html) {
+    const backdrop = document.getElementById('modal-backdrop');
     const content = document.getElementById('modal-content');
     content.innerHTML = `
       <div class="modal-head">
         <span>${title}</span>
-        <button class="close-btn" id="modal-close-x">×</button>
+        <button class="close-btn" id="modal-close-btn">×</button>
       </div>
-      ${bodyHtml}
+      ${html}
     `;
-    content.scrollTop = 0;
-    const closeBtn = document.getElementById('modal-close-x');
-    if (closeBtn) closeBtn.addEventListener('click', closeModal);
-    return content;
-  }
-
-  function openModalCentered(title, bodyHtml) {
-    const backdrop = document.getElementById('modal-backdrop');
-    setModalHTML(title, bodyHtml);
     backdrop.classList.add('open');
+    document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeModal();
+    }, { once: true });
   }
 
   function closeModal() {
     document.getElementById('modal-backdrop').classList.remove('open');
   }
 
-  document.getElementById('modal-backdrop').addEventListener('click', e => {
-    if (e.target.id === 'modal-backdrop') closeModal();
-  });
+  // INIT
+  (function init() {
+    const savedAccent = localStorage.getItem('brainx_accent') || DEFAULT_ACCENT;
+    const savedBg = localStorage.getItem('brainx_bg') || DEFAULT_BG;
+    applyAccent(savedAccent);
+    applyBg(savedBg);
 
-  // =======================
-  // SETTINGS
-  // =======================
-  function renderSwatches() {
-    const aBox = document.getElementById('accent-swatches');
-    aBox.innerHTML = ACCENT_PRESETS.map(c =>
-      `<button class="swatch" data-kind="accent" data-color="${c}" style="background:${c}"></button>`
-    ).join('');
-
-    const bBox = document.getElementById('bg-swatches');
-    bBox.innerHTML = BG_PRESETS.map(c =>
-      `<button class="swatch" data-kind="bg" data-color="${c}" style="background:${c}"></button>`
-    ).join('');
-
-    document.querySelectorAll('.swatch').forEach(sw => {
-      sw.addEventListener('click', () => {
-        const c = sw.dataset.color;
-        if (sw.dataset.kind === 'accent') {
-          applyAccent(c);
-          document.getElementById('accent-picker').value = c;
-        } else {
-          applyBg(c);
-          document.getElementById('bg-picker').value = c;
-        }
-        haptic('light');
-        refreshSettingsUI();
-      });
-    });
-  }
-
-  function refreshSettingsUI() {
-    const acc = (localStorage.getItem('brainx_accent') || DEFAULT_ACCENT).toLowerCase();
-    const bg = (localStorage.getItem('brainx_bg') || DEFAULT_BG).toLowerCase();
-
-    document.querySelectorAll('.swatch[data-kind="accent"]').forEach(s => {
-      s.classList.toggle('active', s.dataset.color.toLowerCase() === acc);
-    });
-    document.querySelectorAll('.swatch[data-kind="bg"]').forEach(s => {
-      s.classList.toggle('active', s.dataset.color.toLowerCase() === bg);
-    });
-    document.querySelectorAll('.lang-btn').forEach(b => {
-      b.classList.toggle('active', b.dataset.lang === lang);
-    });
-
-    document.getElementById('accent-picker').value = localStorage.getItem('brainx_accent') || DEFAULT_ACCENT;
-    document.getElementById('bg-picker').value = localStorage.getItem('brainx_bg') || DEFAULT_BG;
-  }
-
-  document.querySelectorAll('.lang-btn').forEach(b => {
-    b.addEventListener('click', () => {
-      applyLang(b.dataset.lang);
-      haptic('light');
-    });
-  });
-
-  document.getElementById('accent-picker').addEventListener('input', e => {
-    applyAccent(e.target.value);
-    refreshSettingsUI();
-  });
-
-  document.getElementById('bg-picker').addEventListener('input', e => {
-    applyBg(e.target.value);
-    refreshSettingsUI();
-  });
-
-  document.getElementById('btn-reset-settings').addEventListener('click', () => {
-    applyAccent(DEFAULT_ACCENT);
-    applyBg(DEFAULT_BG);
-    applyLang('ru');
-    haptic('success');
-  });
-
-  function applyLang(newLang) {
-    lang = newLang === 'en' ? 'en' : 'ru';
-    localStorage.setItem('brainx_lang', lang);
-
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-      el.textContent = t(el.dataset.i18n);
-    });
-
+    hydrateCoins(document);
     renderGlobal();
     updateUpgradeUI();
-    refreshSettingsUI();
-  }
-
-  // =======================
-  // BOOT
-  // =======================
-  hydrateCoins(document);
-  renderSwatches();
-  applyAccent(localStorage.getItem('brainx_accent') || DEFAULT_ACCENT);
-  applyBg(localStorage.getItem('brainx_bg') || DEFAULT_BG);
-  applyLang(localStorage.getItem('brainx_lang') || 'ru');
-  updateRing(0);
-  updateUpgradeUI();
+    renderCaseDetail();
+  })();
 </script>
 </body>
 </html>
