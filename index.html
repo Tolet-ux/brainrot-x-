@@ -1385,7 +1385,7 @@
     if (!text || !bar) return;
     if (need <= 0) { text.textContent = 'Нет предметов от 50 X для вывода'; bar.style.width = '0%'; return; }
     const pct = Math.min(100, (have / need) * 100);
-    text.textContent = `${Math.min(have, need).toFixed(0)} / ${need.toFixed(0)} X (полный отыгрыш в апгрейдере)`;
+    text.textContent = `${Math.min(have, need).toFixed(0)} / ${need.toFixed(0)} X (только за выигранные апгрейды)`;
     bar.style.width = pct + '%';
   }
 
@@ -1698,17 +1698,16 @@
       const idx = state.inventory.findIndex(i => i.uid === upgradeUI.leftItem.uid);
       if (idx === -1) { toast(t('toast_item_not_found')); return; }
       state.inventory.splice(idx, 1);
-      addWager(leftVal);
     } else {
       if (state.balance < leftVal) { toast(t('toast_no_x_short')); return; }
       state.balance -= leftVal;
-      addWager(leftVal);
       syncBalance();
     }
     upgradeUI.busy = true; btnUpgrade.disabled = true;
     spinWheel(upgradeUI.fast, chance, (win) => {
       state.stats.upgrades += 1;
       if (win) {
+        addWager(leftVal);
         if (upgradeUI.target.kind === 'coins') { state.balance += upgradeUI.target.amount; addHistory(t('hist_win_coins', { n: upgradeUI.target.amount, c: chance })); }
         else { const def = grantItem(upgradeUI.target.itemId); addHistory(t('hist_win_item', { name: def.name, p: def.price, c: chance })); updateBestDrop(upgradeUI.target.itemId); }
         haptic('success'); showUpgradeResult(true, chance);
