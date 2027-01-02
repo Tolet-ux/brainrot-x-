@@ -1060,12 +1060,12 @@
 
   const HOUSE_EDGE = 0.08;
   const MIN_WITHDRAW = 50;
-  const WAGER_RATIO = 1; // 1:1 для вывода брейнрота
+  const REQUIRED_WAGER = 5000; // полный отыгрыш 5000 X перед выводом
 
   const DEFAULT_STATE = {
-    balance: 100,
-    caseInventory: { noob: 1, baf: 0, dragon: 0, aqua: 0 },
-    inventory: [ { uid:'u1', itemId:'p67' }, { uid:'u2', itemId:'lagrande' } ],
+    balance: 0,
+    caseInventory: { noob: 0, baf: 0, dragon: 0, aqua: 0 },
+    inventory: [],
     history: [],
     stats: { casesOpened: 0, upgrades: 0, withdrawn: 0 },
     bestDrop: null,
@@ -1098,6 +1098,18 @@
       const raw = localStorage.getItem('brainx_state_v2');
       if (!raw) return structuredClone(DEFAULT_STATE);
       const parsed = JSON.parse(raw);
+      // Миграция стартового набора: раньше новичок получал 100 X, Noob Case и 2 брейнрота.
+      // Если состояние осталось ровно стартовым — сбрасываем в пустой старт.
+      const untouchedOldStart =
+        Number(parsed.balance) === 100 &&
+        parsed.caseInventory && Number(parsed.caseInventory.noob) === 1 &&
+        !parsed.caseInventory.baf && !parsed.caseInventory.dragon && !parsed.caseInventory.aqua &&
+        Array.isArray(parsed.inventory) && parsed.inventory.length === 2 &&
+        parsed.inventory[0]?.itemId === 'p67' && parsed.inventory[1]?.itemId === 'lagrande' &&
+        (!parsed.history || parsed.history.length === 0) &&
+        (!parsed.stats || (!parsed.stats.casesOpened && !parsed.stats.upgrades && !parsed.stats.withdrawn)) &&
+        !parsed.pendingWithdraw && !(Number(parsed.wagerProgress) > 0) && !parsed.bestDrop;
+      if (untouchedOldStart) return structuredClone(DEFAULT_STATE);
       return { ...structuredClone(DEFAULT_STATE), ...parsed };
     } catch { return structuredClone(DEFAULT_STATE); }
   }
@@ -1362,15 +1374,7 @@
   }
 
   function getRequiredWager() {
-    if (state.pendingWithdraw && state.pendingWithdraw.type !== 'topup') {
-      return Math.ceil(state.pendingWithdraw.price * WAGER_RATIO);
-    }
-    const withdrawable = state.inventory
-      .map(x => ITEM_DEFS[x.itemId])
-      .filter(d => d && d.price >= MIN_WITHDRAW);
-    if (!withdrawable.length) return 0;
-    const maxPrice = Math.max(...withdrawable.map(d => d.price));
-    return Math.ceil(maxPrice * WAGER_RATIO);
+    return REQUIRED_WAGER;
   }
 
   function renderWager() {
@@ -1381,12 +1385,22 @@
     if (!text || !bar) return;
     if (need <= 0) { text.textContent = 'Нет предметов от 50 X для вывода'; bar.style.width = '0%'; return; }
     const pct = Math.min(100, (have / need) * 100);
-    text.textContent = `${Math.min(have, need).toFixed(0)} / ${need.toFixed(0)} X (отыгрыш 1:1 в апгрейдере)`;
+    text.textContent = `${Math.min(have, need).toFixed(0)} / ${need.toFixed(0)} X (полный отыгрыш в апгрейдере)`;
     bar.style.width = pct + '%';
   }
 
+  function normalizeStatus(raw) {
+    if (raw === true) return 'true';
+    if (raw === false) return 'false';
+    const s = String(raw == null ? '' : raw).trim().toLowerCase();
+    if (!s || s === 'pending') return 'pending';
+    if (s === 'true' || s === '1' || s === 'done' || s === 'истина' || s === 'да') return 'true';
+    if (s === 'false' || s === '0' || s === 'canceled' || s === 'cancelled' || s === 'ложь' || s === 'нет') return 'false';
+    return s;
+  }
+
   function statusLabel(status) {
-    const s = String(status || '').toLowerCase();
+    const s = normalizeStatus(status);
     if (s === 'pending') return { text: 'Ожидайте, заявка обрабатывается', color: 'var(--gold)' };
     if (s === 'true' || s === '1' || s === 'done') return { text: '✅ Заявка выполнена', color: 'var(--green)' };
     if (s === 'false' || s === '0' || s === 'canceled') return { text: '❌ Заявка отменена', color: 'var(--red)' };
@@ -1453,7 +1467,7 @@
     state.processedRequests.push(id);
     if (state.processedRequests.length > 100) state.processedRequests.shift();
 
-    const status = String(req.status || '').toLowerCase();
+    const status = normalizeStatus(req.status);
     const type = req.type || localPw?.type || 'withdraw';
     const amount = Number(req.amount || localPw?.price || 0) || 0;
 
@@ -1494,7 +1508,7 @@
 
       const res = await getRequestStatus(tgId, pw.id);
       if (!res || !res.ok) return;
-      const status = String(res.status || '').toLowerCase();
+      const status = normalizeStatus(res.status);
       if (status === 'pending' || status === 'none') return;
 
       applyRequestResult(res, pw);
@@ -2070,7 +2084,8 @@
       try {
         const req = await getRequestStatus(String(tgUser.id));
         if (req && req.ok && req.status && req.status !== 'none') {
-          if (req.status === 'pending') {
+          const reqStatus = normalizeStatus(req.status);
+          if (reqStatus === 'pending') {
             state.pendingWithdraw = {
               id: req.id,
               type: req.type,
